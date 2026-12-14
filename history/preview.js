@@ -13,7 +13,7 @@
  }
  function update(){
   if(notice.hidden||!tour.hidden)return;
-  movie.src='anapa-surf.mp4';
+  movie.src='anapa-surf.mp4?v=1892-1991';
   if(start){movie.controls=false;start.hidden=false}
   tour.hidden=false;
   for(const item of $('allMap').children)if(item!==tour)item.inert=true;

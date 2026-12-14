@@ -8892,7 +8892,7 @@ function searchList(){
  let q=norm($('queryA').value),box=$('resultsA');box.replaceChildren();
  let matches=s=>q.split(' ').every(v=>norm(s).includes(v));
  function item(a,b,fn){let t=button(box,a,fn,'itemA');if(b)write('small',b,'',t)}
- if(!q||matches('Анапа сто лет у моря экскурсия фильм 1892 1991'))item('Анапа · Сто лет у моря','Экскурсия по городу · 1892–1991',()=>openCF(true));
+ if(!q||matches('Анапа сквозь время сто лет у моря экскурсия фильм 1892 1991'))item('Сто лет у моря','Экскурсия по городу · 1892–1991',()=>openCF(true));
  if(!q||matches('Позднесоветская Анапа микрорайоны 1985 1986 1987 1988 1989 1990 1991'))item('Позднесоветская Анапа','21 остановка · 1985–1991',()=>lateWalk());
  if(q)for(const [i,v]of lateWalks.entries()){
   const entry=v.stages.find(s=>s[0]===v.year&&matches(v.name+' '+s[1]+' '+s[0]))||v.stages.find(s=>matches(s[1]+' '+s[0]));
@@ -13390,7 +13390,7 @@ function saveFrame(view){
    for(const [t,col]of [[0,'#0e161de0'],[.205,'#0e161d00'],[.83,'#0e161d00'],[1,'#0e161dca']])fade.addColorStop(t,col);
    g.fillStyle=fade;g.fillRect(0,0,w,h);
    g.fillStyle='#ffda99';g.font='600 '+size+'px Arial, sans-serif';
-   g.fillText(sideBySide?'ЖИВАЯ АНАПА    /    '+compare.a+' — '+compare.b+'    /    РЕКОНСТРУКЦИЯ':frame?'ЖИВАЯ АНАПА    /    АЭРОФОТОСЪЁМКА':'ЖИВАЯ АНАПА    /    '+year+'    /    РЕКОНСТРУКЦИЯ',gap,gap+size,w-gap*2);
+   g.fillText(sideBySide?'АНАПА СКВОЗЬ ВРЕМЯ    /    '+compare.a+' — '+compare.b+'    /    РЕКОНСТРУКЦИЯ':frame?'АНАПА СКВОЗЬ ВРЕМЯ    /    АЭРОФОТОСЪЁМКА':'АНАПА СКВОЗЬ ВРЕМЯ    /    '+year+'    /    РЕКОНСТРУКЦИЯ',gap,gap+size,w-gap*2);
    g.fillStyle='#fff9ed';g.font=Math.round(2.42*size)+'px Georgia, serif';
    g.fillText(cv?cv[2]:sideBySide?place.name:$('cardA').querySelector('h2').textContent,gap,gap+3.99*size,w-gap*2)
   }
@@ -13430,7 +13430,7 @@ function saveDuo(v,q,btn){
  const ctx=c.getContext('2d',{alpha:false});
  ctx.fillStyle='#19282b';ctx.fillRect(0,0,c.width,c.height);
  ctx.fillStyle='#f0c482';ctx.font='bold '+Math.round(unit*21)+'px Arial, sans-serif';
- ctx.fillText('ЖИВАЯ АНАПА    /    СРАВНЕНИЕ    /    РЕКОНСТРУКЦИЯ',padding,40*unit,c.width-2*padding);
+ ctx.fillText('АНАПА СКВОЗЬ ВРЕМЯ    /    СРАВНЕНИЕ    /    РЕКОНСТРУКЦИЯ',padding,40*unit,c.width-2*padding);
  ctx.fillStyle='#fff4dd';ctx.font=Math.round(unit*48)+'px Georgia, serif';
  ctx.fillText(v.name,padding,head-21*unit,c.width-2*padding);
  [q.a,q.b].forEach((yr,i)=>{
