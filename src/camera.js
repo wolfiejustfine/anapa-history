@@ -43,7 +43,7 @@ import { pointOfInterest, stops } from './stories.js'
 import { T, V, strip, pi } from './kit.js'
 import { southLimit, site, level, axis, garden, rail, mix, clamp } from './site.js'
 import { mapped } from './geography.js'
-import { places, sand, pavement, decks, beachSide } from './explore.js'
+import { places, sand, pavement, forecourt, decks, beachSide } from './explore.js'
 import { floor } from './district.js'
 import { quayY } from './port-path.js'
 import { plan, audit, lift, blocked, boomLimit } from './flight.js'
@@ -62,6 +62,7 @@ import {
   world,
 } from './district.js'
 import { Ride, approach } from './ride.js'
+import { aheadOnWalk } from './outings.js'
 import { cycleModel } from './cycle-model.js'
 import { FreeFlight, viewpoint } from './free-flight.js'
 import { followCamera } from './follow-camera.js'
@@ -272,6 +273,7 @@ export function navigation(camera, scene, canvas, ui, audio, traffic) {
     }
     for (const trail of [
       northWalk,
+      forecourt,
       pavement,
       sidewalk,
       alley,
@@ -283,7 +285,11 @@ export function navigation(camera, scene, canvas, ui, audio, traffic) {
           [u, v] = trail[i]
         const strip = new T.Mesh(tile, path.material)
         strip.position.set((x + u) / 2, 0.035, (z + v) / 2)
-        strip.scale.set(Math.hypot(u - x, v - z), 1, trail === pavement ? 1.12 : 2.1)
+        strip.scale.set(
+          Math.hypot(u - x, v - z),
+          1,
+          trail === pavement ? 1.12 : trail === forecourt ? 1.54 : 2.1,
+        )
         strip.rotation.y = Math.atan2(z - v, u - x)
         quarter.add(strip)
       }
@@ -822,7 +828,7 @@ export function navigation(camera, scene, canvas, ui, audio, traffic) {
     clear,
     enter,
     follow(on, path) {
-      autoPath = path === oldTown ? oldTown : path === trail ? trail : harborRoute
+      autoPath = path ?? harborRoute
       clear()
       pilot.reset()
       pilot.keys.add('KeyW')
@@ -869,6 +875,28 @@ export function navigation(camera, scene, canvas, ui, audio, traffic) {
       if (name === 'pier' || name === 'shore') harborOverview(beachOrbit)
       if (name === 'bridge') harborOverview({ ...beachOrbit, target: [2418, -19, -663], distance: 125 })
       animate(true, { ...locations.get(name) })
+      return !!flight
+    },
+    outing(r) {
+      if (mode !== 'mini' || !mapped) return false
+      if (r.cycle) {
+        home()
+        animate(true, approach())
+        if (flight) flight.mountBike = true
+      } else {
+        const [[x, z], [u, v]] = r.points
+        if (r.key === 'pier') harborOverview(beachOrbit)
+        else home()
+        animate(true, {
+          ...start(),
+          x,
+          z,
+          y: site.eye + floor(x, z),
+          yaw: Math.atan2(x - u, z - v),
+          pitch: 0.01,
+          fov: 66,
+        })
+      }
       return !!flight
     },
     begin(z, dir) {
@@ -955,8 +983,10 @@ export function navigation(camera, scene, canvas, ui, audio, traffic) {
         apply({ ...pos, yaw, pitch, fov: mix(high.fov, low.fov, k) })
         if (u >= 1) {
           mode = down ? 'walk' : 'mini'
+          const mountBike = flight.mountBike
           flight = null
           ui.show(mode)
+          if (mountBike) mount()
         }
         audio.update(k, 0)
       } else if (mode === 'walk') {
@@ -986,9 +1016,12 @@ export function navigation(camera, scene, canvas, ui, audio, traffic) {
           const q = nearest(p.x, p.z, autoPath)
           if (q.dist > 5 || q.remaining < 2.1 || seating) following = false
           else {
-            const to = (autoPath === oldTown ? nextStep : autoPath === trail ? along : atDistance)(
-              q.at + Math.max(1.45, 3.55 - q.dist),
-            )
+            const custom = autoPath !== oldTown && autoPath !== trail && autoPath !== harborRoute
+            const to = custom
+              ? aheadOnWalk(autoPath, q)
+              : (autoPath === oldTown ? nextStep : autoPath === trail ? along : atDistance)(
+                  q.at + Math.max(1.45, 3.55 - q.dist),
+                )
             const diff =
               (autoPath === oldTown && q.remaining < 3.65
                 ? gateFront.yaw

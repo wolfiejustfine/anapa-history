@@ -19,7 +19,7 @@ const label = (x, z, title, angle = 0, size = 3.95, color = '#354750') =>
   `<text transform="translate(${x},${z}) rotate(${angle})" y=".34em" font-size="${size}" fill="${color}">${title}</text>`
 const land = (f, fill) =>
   polygon([...ribbon(f), [340, mapped ? 412 : 232], [340, mapped ? -200 : -232]], fill)
-import { beachAccess, sand, pavement } from './explore.js'
+import { beachAccess, sand, pavement, forecourt } from './explore.js'
 import { northWalk } from './district.js'
 import { hotelId, veranda, sideBlock } from './krepost.js'
 const roadLabels = [
@@ -93,6 +93,7 @@ export function planSVG(full, route) {
     layers += polygon(veranda, 'url(#hatch' + id + ')', '#b15728')
     layers +=
       path(northWalk, '#fdf1dd', 1.8) +
+      path(forecourt, '#fffae7', 1.65) +
       path(pavement, '#fffae7', 1.45) +
       polygon(
         [

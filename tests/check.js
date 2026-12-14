@@ -30,7 +30,7 @@ export function check() {
   }
   const pass =
     !trips.failures.length &&
-    trips.used.arc + trips.used.coastal === 216 &&
+    Object.values(trips.used).reduce((sum, n) => sum + n, 0) === 216 &&
     contacts > 0 &&
     slip < 1e-6 &&
     spacing > 0.72

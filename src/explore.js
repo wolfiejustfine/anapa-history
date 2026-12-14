@@ -8,6 +8,12 @@ import { hotelStop } from './krepost.js'
 // Offset the mapped carriageway to the western pavement. The two end points
 // overlap the Krepostnaya and museum walks. No new crossing of live traffic.
 const [, , corner] = lines[38627134]
+// Paving beside the rounded corner, connected to the western pavement.
+export const forecourt = [
+  [73.54, -47.6],
+  [73.73, -36.16],
+  [75.36, -33.95],
+]
 export const pavement = [
   [75.36, -33.95],
   [corner[0] - 4.08, corner[1]],
@@ -58,6 +64,11 @@ export function exploreStep(x, z, base) {
     distance = Math.max(0, q.dist - w)
   }
   if (x > 67 && x < 86 && z > -38 && z < 44) include(nearest(x, z, pavement), 0.56)
+  if (x > 72 && x < 77 && z >= -49 && z < -32) {
+    include(nearest(x, z, forecourt), z > -35 ? 0.53 : 0.77)
+    if (z >= -47.6 && z <= -36.16)
+      include({ u: clamp(x, 73.6, 75.32), v: z, dist: Math.abs(x - clamp(x, 73.6, 75.32)) })
+  }
   if (!beachSide(x, z)) return base
   for (const [path, w] of decks) include(nearest(x, z, path), w)
   if (x > 2018 && x < 2302 && z > -712) {

@@ -326,7 +326,7 @@ export function audit(high) {
       if ((z >= 13 && z <= 23 && x > site.cycle[0] - 0.75) || Math.hypot(x, z) < 3) continue
       let trip = plan(high, { x, z, y: level(z) + site.eye })
       if (!trip || !clearPath([...trip.path].reverse())) failures.push([x, z])
-      else used[trip.kind]++
+      else used[trip.kind] = (used[trip.kind] ?? 0) + 1
     }
   return { used, failures, volumes: solids.length }
 }

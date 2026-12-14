@@ -116,6 +116,23 @@ for (const o of scene.children) {
 }
 quality.set(q)
 let last = performance.now()
+// Keep the route and camera when the driver drops a busy WebGL context.
+const recovering = document.createElement('div')
+recovering.id = 'recovering'
+recovering.setAttribute('role', 'status')
+recovering.textContent = 'Восстанавливаем 3D-сцену…'
+canvas.addEventListener('webglcontextlost', (event) => {
+  event.preventDefault()
+  nav.clear()
+  document.body.append(recovering)
+})
+canvas.addEventListener('webglcontextrestored', () => {
+  quality.set(0)
+  const control = document.getElementById('quality')
+  if (control) control.value = '0'
+  last = performance.now()
+  recovering.remove()
+})
 document.addEventListener('visibilitychange', () => {
   last = performance.now()
 })
@@ -156,6 +173,7 @@ if (params.has('debug'))
     return result
   }
 renderer.setAnimationLoop((t) => {
+  if (recovering.isConnected || renderer.getContext().isContextLost()) return
   const elapsed = Math.max(0, (t - last) * 0.001)
   const dt = Math.min(0.09, elapsed)
   last = t

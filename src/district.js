@@ -105,8 +105,9 @@ export function districtHint({ x, z, yaw }, route) {
     dir = Math.atan2(x - tx, z - tz) - yaw
   const arrow = Math.cos(dir) < -0.7 ? '↓' : Math.sin(dir) > 0.43 ? '←' : Math.sin(dir) < -0.43 ? '→' : '↑'
   if (q.dist > 4) return 'Вернитесь на маршрут · ' + Math.round(q.dist) + ' м'
-  const label =
-    route === historyRoute
+  const label = route.label
+    ? route.label(q)
+    : route === historyRoute
       ? q.at < 14
         ? 'К Горгиппии'
         : q.remaining > 88
@@ -135,7 +136,8 @@ export function districtHint({ x, z, yaw }, route) {
                   : x < 165
                     ? 'К скверу'
                     : 'К крыльцу'
-  return arrow + ' ' + label + ' · ' + Math.round(q.remaining + q.dist) + '\u00a0м'
+  const meters = route.cycle ? q.remaining : q.remaining + q.dist
+  return arrow + ' ' + label + ' · ' + Math.round(meters) + '\u00a0м'
 }
 export function floor(x, z) {
   if (inPort(x, z)) return grade(x) + deckHeight(x, z)
@@ -196,10 +198,7 @@ export function districtStep(x, z, coast) {
       }
       if (best[1] < -128 && best[0] > 74) {
         const Z = best[1]
-        best[0] = Math.min(
-          best[0],
-          75.72 + Math.max(0, -130.6 - Z) * 0.395 + Math.max(0, -135.2 - Z) * 0.19,
-        )
+        best[0] = Math.min(best[0], 75.72 + Math.max(0, -130.6 - Z) * 0.395 + Math.max(0, -135.2 - Z) * 0.19)
       }
       if (z < -68) include(clamp(x, -16.9, -12.06), clamp(z, -128, -76))
       for (const [a, b] of parkLights.slice(0, 4)) {

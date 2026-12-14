@@ -7,6 +7,7 @@ import { planSVG, locate } from './plan.js'
 import { historyRoute, historicZone, isFort } from './antique-path.js'
 import { centralRoute } from './central-path.js'
 import { portRoute } from './port-path.js'
+import { outings } from './outings.js'
 import { highRoute, museumRoute, northRoute, arrived, nearest, districtHint, inTown } from './district.js'
 const routes = [
   { name: 'От велосипеда к Крепостной', points: [24, 0, -31], end: 'Крепостная' },
@@ -72,6 +73,22 @@ export function guide(params, nav, ui, camera, canvas, overhead) {
  <label><output id="zoomRead">1.0×</output><input id="zoom" type="range" min="1" max="3" step=".1" value="1" aria-label="Приближение"></label>
  ${button('grid', 'Сетка третей', 'grid')}<button id="snapshot" class="main">Снять PNG</button></div>`,
   )
+  if (mapped) {
+    const buttons = (cycling) => outings
+      .filter((r) => !!r.cycle === cycling)
+      .map((r) => {
+        const length = nearest(...r.points[0], r.points).length
+        return `<button data-outing="${r.key}">${r.name}<span>${Math.round(length)} м</span></button>`
+      })
+      .join('')
+    el('starts').insertAdjacentHTML(
+      'afterbegin',
+      `
+      <section id="outings"><h3>На велосипеде</h3>${buttons(true)}
+      <h3>Пешком</h3>${buttons(false)}</section>
+      <h3>Места на карте</h3>`,
+    )
+  }
   const quiz = makeTrail(ui, nav, distance)
   const task = el('task'),
     quest = el('quest')
@@ -355,12 +372,12 @@ export function guide(params, nav, ui, camera, canvas, overhead) {
     toggleMini(false)
     dialog.close()
   }
-  for (const b of dialog.querySelectorAll('[data-trip]'))
+  for (const b of dialog.querySelectorAll('[data-trip], [data-outing]'))
     b.onclick = () => {
-      const r = routes[b.dataset.trip],
+      const r = b.dataset.outing ? outings.find((o) => o.key === b.dataset.outing) : routes[b.dataset.trip],
         start = r.points[0],
         end = r.points.at(-1)
-      if (!nav.begin(start, r.district ? 1 : Math.sign(end - start))) {
+      if (!(r.key ? nav.outing(r) : nav.begin(start, r.district ? 1 : Math.sign(end - start)))) {
         b.textContent = 'Выберите другую точку'
         return
       }
@@ -466,6 +483,10 @@ export function guide(params, nav, ui, camera, canvas, overhead) {
     }, 'image/png')
   }
   toggleMini(false)
+  if (mapped && !hud.hidden && nav.pose.mode === 'mini') {
+    const r = outings.find((o) => o.key === params.get('tour'))
+    if (r) dialog.querySelector(`[data-outing="${r.key}"]`).click()
+  }
   if (
     nav.pose.mode !== 'free' &&
     params.get('map') === '1' &&
@@ -521,7 +542,10 @@ export function guide(params, nav, ui, camera, canvas, overhead) {
       if (brand && brand.textContent !== zone) brand.textContent = zone
     }
     const offer =
-      (trip === historyRoute || trip === centralRoute || trip === portRoute) &&
+      (trip === historyRoute ||
+        trip === centralRoute ||
+        trip === portRoute ||
+        (!!trip?.key && !trip.cycle)) &&
       pose.mode === 'walk' &&
       !pose.room &&
       !pose.riding &&
@@ -539,11 +563,16 @@ export function guide(params, nav, ui, camera, canvas, overhead) {
     }
     if (hint.hidden !== !trip) hint.hidden = !trip
     if (trip?.district) {
-      if (stage === 1 && arrived(nearest(pose.x, pose.z, trip.points))) {
+      if (stage === 1 && (!trip.cycle || pose.riding) && arrived(nearest(pose.x, pose.z, trip.points))) {
         stage = 2
-        nav.follow(false)
+        if (!trip.cycle) nav.follow(false)
       }
-      const msg = stage === 2 ? trip.finish : districtHint(pose, trip)
+      const msg =
+        stage === 2
+          ? trip.finish
+          : trip.cycle && !pose.riding
+            ? 'Сядьте на велосипед'
+            : districtHint(pose, trip)
       if (msg !== lastHint) hint.textContent = lastHint = msg
     } else if (trip && inTown(pose.x, pose.z)) {
       hint.textContent = lastHint = 'Вернитесь к набережной'

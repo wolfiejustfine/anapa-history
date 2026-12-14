@@ -3,8 +3,21 @@ import { site, level, axis, rail, mix, clamp } from './site.js'
 import { resolve } from './walk.js'
 import { blocked } from './flight.js'
 import { turn } from './avatar.js'
+import { mapped } from './geography.js'
+import { route, grade, atDistance } from './port-path.js'
+import { nearest } from './polyline.js'
 
+// End the ride on the upper landing, before the flight of steps to the port.
+export const cycleLimit = route.find(([x]) => x >= 866)[0] - 4
+const onQuay = (z) => mapped && z < -142
+export const rideHeight = (x, z) => (onQuay(z) ? grade(x) : level(z))
 const groundClear = (x, z) => {
+  if (onQuay(z)) {
+    if (x > cycleLimit) return false
+    const q = nearest(x, z, route)
+    if (q.dist <= (x > 859 ? 1.12 : 2.32)) return !blocked({ x, y: site.eye + grade(x), z })
+    if (z < -148) return false
+  }
   const [u, v] = resolve(x, z, false)
   return Math.hypot(u - x, v - z) < 0.003 && !blocked({ x, y: level(z) + site.eye, z })
 }
@@ -17,7 +30,7 @@ function fits(x, z, yaw) {
   return true
 }
 function nearTraffic(x, z, yaw, traffic) {
-  for (const pool of [traffic.people, traffic.riders]) {
+  for (const pool of [traffic.people, traffic.riders, traffic.port || []]) {
     for (const person of pool) {
       const riding = person.travel !== undefined
       let dx = (riding ? person.position.x : person.x) - x,
@@ -108,7 +121,7 @@ export class Ride {
         Object.assign(p, {
           x,
           z,
-          y: level(z) + site.eye,
+          y: rideHeight(x, z) + site.eye,
           yaw: Math.atan2(x - this.x, z - this.z),
           pitch: -0.39,
           fov: 68,
@@ -120,12 +133,18 @@ export class Ride {
     return false
   }
   place(p) {
-    const dz = 0.56 * c(this.yaw)
-    const front = level(this.z + dz),
-      back = level(this.z - dz)
+    const dz = 0.56 * c(this.yaw),
+      dx = 0.56 * s(this.yaw)
+    const front = rideHeight(this.x + dx, this.z + dz),
+      back = rideHeight(this.x - dx, this.z - dz)
     this.y = (front + back) * 0.5
     this.slope = Math.atan2(front - back, 1.12)
-    Object.assign(p, { x: this.x, z: this.z, y: level(this.z) + site.eye, yaw: this.yaw - pi + this.look })
+    Object.assign(p, {
+      x: this.x,
+      z: this.z,
+      y: rideHeight(this.x, this.z) + site.eye,
+      yaw: this.yaw - pi + this.look,
+    })
   }
   step(p, dt, player, traffic, looking) {
     const key = (name) => Number(player.keys.has(name))
@@ -147,7 +166,14 @@ export class Ride {
       // Gently track bends when riding parallel to the sea. Steering always overrides.
       let steer = input * (0.57 - 0.045 * this.speed)
       const sign = c(this.yaw) > 0 ? 1 : -1
-      if (!input && this.speed > 0.05) {
+      if (!input && this.speed > 0.05 && onQuay(this.z)) {
+        const q = nearest(this.x, this.z, route)
+        const heading = atDistance(q.at).yaw + pi
+        const direction = c(heading - this.yaw) > 0 ? 1 : -1
+        const ahead = atDistance(q.at + direction * 3.65)
+        const delta = turn(Math.atan2(ahead.x - this.x, ahead.z - this.z) - this.yaw)
+        if (Math.abs(delta) < 1.02) steer = clamp(delta * 0.77, -0.4, 0.4)
+      } else if (!input && this.speed > 0.05) {
         const ahead = this.z + sign * 3.1
         const edge = rail(ahead) + clamp(this.x - rail(this.z), 1.96, 4.52)
         const delta = turn(Math.atan2(edge - this.x, sign * 3.1) - this.yaw)
@@ -162,7 +188,11 @@ export class Ride {
         z = this.z + ds * c(yaw)
       const clear = fits(x, z, yaw)
       if (!clear || (ds > 0 && nearTraffic(x, z, yaw, traffic))) {
-        this.reason = clear ? 'Уступите дорогу' : 'Край дорожки · Поверните руль'
+        this.reason = clear
+          ? 'Уступите дорогу'
+          : onQuay(z) && x > cycleLimit - 2
+            ? 'Впереди лестница · Сойдите'
+            : 'Край дорожки · Поверните руль'
         this.speed = 0
         if (fits(this.x, this.z, yaw)) this.yaw = yaw
         continue

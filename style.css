@@ -526,6 +526,15 @@ footer {
   align-items: center;
   gap: 9px;
 }
+#recovering {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: #102738;
+  color: #fff;
+}
 #ridePanel {
   position: absolute;
   right: var(--gap);
@@ -629,10 +638,11 @@ footer {
 }
 @media (pointer: coarse) and (min-height: 501px) {
   #rideTip {
-    bottom: auto;
-    top: calc(var(--gap) + 118px);
-    left: var(--gap);
-    transform: none;
+    bottom: 177px;
+    max-width: calc(100vw - 24px);
+    white-space: normal;
+    text-align: center;
+    width: max-content;
   }
 }
 
@@ -955,6 +965,15 @@ footer {
 }
 #routePanel button:hover {
   background: #104c4c;
+}
+#routePanel [data-outing] {
+  justify-content: space-between;
+}
+#routePanel [data-outing$="-ride"] {
+  background: #205570;
+}
+#routePanel [data-outing$="-ride"]:hover {
+  background: #163f56;
 }
 #routePanel button span {
   font-size: 12px;
