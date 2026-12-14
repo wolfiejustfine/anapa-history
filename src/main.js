@@ -9,7 +9,7 @@ import { grade } from './port-path.js'
 import { coast } from './coast.js'
 import { lighthouse } from './tower.js'
 import { town } from './town.js'
-import { gardenLife, park } from './garden.js'
+import { gardenLife, park, foliageDetail } from './garden.js'
 import { highBank } from './high-bank.js'
 import { street } from './street.js'
 import { activity } from './life.js'
@@ -71,6 +71,7 @@ cafeRoom('')
 if (mapped) buildLand(scene, b)
 buildClearance(b)
 b.finish()
+const updateFoliage = foliageDetail(scene)
 const audio = sound()
 const animate = activity(scene, audio)
 const light = illumination(scene, camera, optics),
@@ -160,6 +161,7 @@ renderer.setAnimationLoop((t) => {
   last = t
   time.value += dt
   nav.frame(t, dt)
+  updateFoliage(camera, q)
   sky.state.height = camera.position.y
   sky.frame(elapsed)
   if (mapped) {

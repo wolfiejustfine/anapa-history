@@ -1,7 +1,7 @@
-import { T, V, s, c, pi, tau, cream, gold, iron, stone, gloss, standard, Batch } from './kit.js'
+import { T, V, s, c, pi, tau, cream, gold, iron, stone, gloss, standard, Batch, texture } from './kit.js'
 import { mapped } from './geography.js'
 import { site, level, axis, rail, garden, rest, rand, pick, clamp } from './site.js'
-const bronze = '#73503a',
+const bronze = '#a86d3e',
   wood = '#db8032'
 import { globe } from './lights.js'
 import { resortSeats, parkLights } from './district.js'
@@ -25,6 +25,15 @@ function lantern(b, x, z, a, detail) {
         gloss,
       )
     b.ball(iron, 0, 0.91, 0, 0.106, 0.135, 0.106, 0, gloss)
+    if (detail) {
+      for (let y of [0.19, 0.75, 1.05, 2.84, 3.42])
+        b.cyl(bronze, 0, y, 0, y < 1 ? 0.144 : 0.086, 0.021, undefined, 16, 0, gloss)
+      for (let j of [-1, 1]) {
+        b.hoop(iron, 0.106 * j, 3.219, 0, 0.054, 0.068, 0.017, 0, 18, gloss)
+        b.ball(bronze, 0.106 * j, 3.219, 0, 0.024, 0.024, 0.024, 0, gloss)
+        b.rod(iron, [0.08 * j, 3.16, 0], [0.08 * j, 3.04, 0], 0.018)
+      }
+    }
     for (let j of [-1, 0, 1]) {
       const u = j * 0.355,
         y = j ? 3.29 : 3.54
@@ -128,6 +137,24 @@ function fences(b, sea) {
     })
   }
 }
+const oak = new T.MeshPhongMaterial({
+  shininess: 26,
+  specular: 0x70401d,
+  map: texture(512, (g, n) => {
+    g.fillStyle = '#fff8ec'
+    g.fillRect(0, 0, n, n)
+    for (let i = 0; i < 92; i++) {
+      g.beginPath()
+      for (let u = 0; u <= n; u += 4) {
+        const v = 6 * i + 8 * s(u * 0.018 + i * 0.1) + 2 * c(u * 0.061 + i)
+        g.lineTo(u, v)
+      }
+      g.lineWidth = 1.6 + c(i)
+      g.strokeStyle = i % 3 ? '#94360835' : '#aa4b235e'
+      g.stroke()
+    }
+  }),
+})
 function bench(b, [x, z]) {
   b.local(x, level(z), z, -pi / 2, () => {
     b.ao(0, 0, 2.86, 1.19)
@@ -140,6 +167,8 @@ function bench(b, [x, z]) {
         2.12,
         0.049,
         0.081,
+        0,
+        oak,
       )
     for (let i = 0; i < 5; i++) {
       b.box(
@@ -151,6 +180,7 @@ function bench(b, [x, z]) {
         0.081,
         0.049,
         [-0.27, 0, 0],
+        oak,
       )
       for (let x of [-0.9, 0.9]) b.ball(iron, x, 0.579 + i * 0.091, -0.204 - i * 0.026, 0.012)
     }

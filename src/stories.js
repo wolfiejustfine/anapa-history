@@ -1,6 +1,7 @@
 import { siteUV } from './antique-path.js'
 import { axis } from './site.js'
 import { blocks, mapped } from './geography.js'
+import { hotelId, entrance } from './krepost.js'
 export const stops = [
   {
     title: 'Краеведческий музей',
@@ -52,10 +53,10 @@ export const stops = [
   {
     title: 'Отель «Маяк»',
     label: 'Об отеле',
-    id: '223519320',
+    id: hotelId,
     z: -31,
     where: 'Крепостная, 1А',
-    copy: 'От поворота на Крепостную посмотрите в сторону города. На углу за деревьями виден светлый корпус с длинными рядами балконов. На старых фотографиях его можно узнать по вывеске «Боспор».',
+    copy: 'На углу с Лечебной посмотрите вверх. По обе стороны скруглённого фасада видны круглые окна четвёртого этажа. На старых снимках над ними была вывеска «Боспор». Вход в гостиницу выходит на Крепостную. Его легко узнать по круглому козырьку у края длинного навеса.',
     detail:
       'Гостиница находится на Крепостной. Одноимённый санаторий расположен дальше по берегу, на Кирова, 2. Сведения о номерах и доступности смотрите по ссылке.',
     url: 'https://hotels.tinkoff.ru/travel/hotels/new/hotels/1454027/',
@@ -126,8 +127,7 @@ export const stops = [
     z: -644,
     where: 'Устье реки · Центральный пляж',
     copy: 'Здесь через песчаную полосу проходит русло Анапки. Деревянный пешеходный мост соединяет берега.',
-    detail:
-      'Здесь заканчивается прогулка от порта. Обернитесь, чтобы пройти вдоль пляжа в обратную сторону.',
+    detail: 'Здесь заканчивается прогулка от порта. Обернитесь, чтобы пройти вдоль пляжа в обратную сторону.',
     url: 'https://www.openstreetmap.org/way/121216084',
     source: 'Мост на карте',
   },
@@ -170,6 +170,7 @@ export function pointOfInterest(z, x = -10) {
     return -1
   }
   if (mapped && z < -167) return x > 910 ? 7 : z < -374 ? 6 : -1
+  if (mapped && x > 72 && x < 78 && z >= -65 && z < -24) return 4
   if (mapped && z < -26) {
     if (x > 70 && z < -124) return 2
     if (x < -10 && z >= -133 && z < -81) return 2
@@ -185,8 +186,8 @@ export function pins() {
         ? { x: place[0], z: place[1] }
         : onCoast
           ? { x: axis(165.8), z: 165.8 }
-          : id === '223519320'
-            ? { x: 36, z: -42 }
+          : id === hotelId
+            ? { x: entrance[0], z: entrance[1] }
             : blocks.find((b) => b.id === id) || { x: 0, z: 0 }
       return `<g transform="translate(${x},${z}) rotate(35)" data-place="${i}" role="button" aria-label="${title}" tabindex="0" class="mapPin"><title>${title}</title><circle r="8" cy="-9" fill="transparent"/><path d="M0 -1L-3 -5A5.2 5.2 0 1 1 3 -5Z" fill="#115f61" stroke="white" stroke-width=".58"/><text fill="white" font-size="5" y="-7.4">${i + 1}</text></g>`
     })

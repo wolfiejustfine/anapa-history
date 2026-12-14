@@ -24,11 +24,11 @@ export function lighthouse(b) {
       g.fillRect(rand(0, n), rand(0, n), rand(1, 6), rand(1, 3))
     }
   })
-  plaster.repeat.set(mapped ? 12 : 6, mapped ? 2.45 : 1.55)
+  plaster.repeat.set(mapped ? 7 : 5, mapped ? 1.22 : 0.91)
   const wall = new T.MeshPhongMaterial({
     map: plaster,
     bumpMap: plaster,
-    bumpScale: 0.061,
+    bumpScale: 0.079,
     specular: 0x090604,
   })
   wall.onBeforeCompile = (shader) => {
@@ -64,7 +64,7 @@ export function lighthouse(b) {
     emissive: 0xc4050a,
     emissiveIntensity: 0.47,
     transparent: true,
-    opacity: 0.12,
+    opacity: 0.075,
     depthWrite: false,
     shininess: 110,
     specular: 0xffffff,
@@ -235,10 +235,16 @@ export function lighthouse(b) {
       })
     for (let y of [13, 14.08, 15.1]) b.hoop(gold, 0, y, 0, 1.47, 1.47, 0.038, [pi / 2, 0, 0], 48, gloss)
     b.cyl(iron, 0, 13.14, 0, 0.69, 0.45)
+    const ruby = new T.MeshPhongMaterial({
+      emissive: 0xb60601,
+      emissiveIntensity: 0.64,
+      specular: 0xffc089,
+      shininess: 72,
+    })
     b.ball(0xffffff, 0, 14.06, 0, 0.861, 1, 0.861, 0, lens)
     for (let i = -6; i <= 6; i++) {
       const r = 0.9 * Math.sqrt(1 - (i * 0.145) ** 2)
-      b.hoop('#ad080b', 0, 14.06 + i * 0.145, 0, r, r, 0.055, [pi / 2, 0, 0], 40, gloss)
+      b.hoop('#ad080b', 0, 14.06 + i * 0.145, 0, r, r, 0.055, [pi / 2, 0, 0], 40, ruby)
     }
     for (let a = 0; a < 4; a++)
       b.local(0, 0, 0, (a * pi) / 2, () => {

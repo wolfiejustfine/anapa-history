@@ -2,6 +2,8 @@ import { T, s, c, pi, col, surface, texture } from './kit.js'
 import { clamp, cliff, level, shore, site, mix, rail } from './site.js'
 import { mapped } from './geography.js'
 import { noise as baseNoise } from './details.js'
+import { outcrop, wetLimestone } from './breakers.js'
+import { tuft, reed, sprig, velvet } from './botany.js'
 // Correlated faults, beds and eroded ledges. Each seam is shared with the next layer.
 function limestone() {
   let seed = 807
@@ -44,7 +46,7 @@ function limestone() {
     flatShading: true,
   })
 }
-export function strata(scene, b) {
+export function strata(scene, b, tide) {
   const pos = [],
     rgb = [],
     uv = [],
@@ -69,8 +71,7 @@ export function strata(scene, b) {
       cliff(z) -
       span * face +
       beach * (face - Math.pow(f, 42)) +
-      Math.sin(pi * f) *
-        ((mapped ? 2.12 : 0.87) * cut + 0.115 * s(z * 3.8 + 3 * f) + 0.093 * c(z * 6.6 - f))
+      Math.sin(pi * f) * ((mapped ? 2.12 : 0.87) * cut + 0.115 * s(z * 3.8 + 3 * f) + 0.093 * c(z * 6.6 - f))
     )
   }
   const N = bands * 4 + 2
@@ -125,12 +126,7 @@ export function strata(scene, b) {
       const a = idx[i] * 3,
         u = idx[i + 1] * 3,
         v = idx[i + 2] * 3
-      if (
-        pos[a + 2] < 94 ||
-        pos[a + 2] > 345 ||
-        pos[a + 1] > site.sea + 1.6 ||
-        pos[a + 1] < site.sea - 0.05
-      )
+      if (pos[a + 2] < 94 || pos[a + 2] > 345 || pos[a + 1] > site.sea + 1.6 || pos[a + 1] < site.sea - 0.05)
         continue
       const extent = Math.abs(pos[u] - pos[a]) + Math.abs(pos[v] - pos[a])
       if (extent < 0.24) continue
@@ -147,7 +143,10 @@ export function strata(scene, b) {
       }
     }
   }
-  surface(scene, pos, idx, limestone(), uv, rgb)
+  const chalk = limestone()
+  surface(scene, pos, idx, chalk, uv, rgb)
+  const shapes = [outcrop(1), outcrop(3), outcrop(5)]
+  const rock = wetLimestone(chalk.map)
   for (let i = 0; i < (mapped ? 7490 : 4950); i++) {
     const noise = i < 4950 ? baseNoise : southernNoise
     let z = i < 4950 ? noise() * 270 - 135 : 135 + noise() * 206,
@@ -160,6 +159,22 @@ export function strata(scene, b) {
         : level(z) +
           site.sea * f +
           (0.78 * s(0.37 * z) + 0.36 * s(0.61 * z) + 0.114 * s(z * 2.3)) * Math.sin(Math.PI * f)
+    if (base && r > 0.34) {
+      tide.record(x, z, r)
+      b.add(
+        shapes[i % 3],
+        ['#aa9077', '#ceb293', '#ceb99b', '#a6958e'][i % 4],
+        x,
+        y,
+        z,
+        r * 1.13,
+        r,
+        r * 1.21,
+        [0.2 * s(z * 0.4), noise() * 4.6, -0.23],
+        rock,
+      )
+      continue
+    }
     b.rock(
       base ? ['#83654e', '#ab8b72', '#bbaa92', '#675453'][i % 4] : tones[i % bands],
       x,
@@ -184,6 +199,25 @@ export function strata(scene, b) {
         F = f + 0.019 * s(k * 1.07)
       const X = cross(Z, F) - 0.13,
         Y = level(Z) + F * site.sea + tilt * s(pi * F)
+      if (green && Math.abs(z) < 87) {
+        const h = size * (0.8 + 0.18 * c(k * 3.1))
+        b.add(sprig, k % 2 ? '#82922e' : '#c1ab36', X, Y, Z, size, h, size * 1.18, k, velvet)
+        for (let l = 0; l < 3; l++) {
+          const a = k * 2.39 + l * 2.09
+          b.add(
+            tuft,
+            l === 1 ? '#c29c36' : '#d9bb4a',
+            X + 0.6 * size * c(a),
+            Y + 0.22 * h,
+            Z + 0.7 * size * s(a),
+            0.51 * size,
+            h * (0.74 + 0.23 * s(a)),
+            0.57 * size,
+            [0.35 * c(a), a, 0.53],
+            reed,
+          )
+        }
+      }
       b.rock(
         green ? ['#8f922c', '#76832a', '#977f27', '#b79b37'][k % 4] : '#dfbb94',
         X,
@@ -201,8 +235,10 @@ export function strata(scene, b) {
     const z = i < 96 ? 117 * s(i * 2.4) : 213 + 96 * s(i * 2.4),
       x = shore(z) - 3 + 3.4 * c(i * 1.36),
       r = 0.56 + 1.6 * (0.5 + 0.5 * c(1.47 * i)) ** 3
-    b.rock(
-      i % 2 ? '#8f7764' : '#b99477',
+    tide.record(x, z, r * 0.93)
+    b.add(
+      shapes[i % 3],
+      i % 2 ? '#bfab98' : '#d6b895',
       x,
       site.sea + 0.26,
       z,
@@ -210,7 +246,7 @@ export function strata(scene, b) {
       r * 1.19,
       r * 0.87,
       [0.3, c(i), -0.36],
-      true,
+      rock,
     )
   }
   for (let i = 0; i < 4900; i++) {

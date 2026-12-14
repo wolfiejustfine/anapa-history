@@ -38,6 +38,35 @@ export function roofHeight(x, z) {
   return top
 }
 let ceiling = 0
+// Slice the concave footprint at every bend, pairing intersections in each
+// strip so the courtyard and recessed entrance stay open to the camera.
+function buildingSlices(plan, bound, register) {
+  const rows = [...new Set(plan.map((p) => p[1]))].sort((a, b) => a - b)
+  for (let i = 1; i < rows.length; i++) {
+    const lo = rows[i - 1],
+      hi = rows[i]
+    const edges = plan.flatMap(([x, z], k) => {
+      const [u, v] = plan[(k + 1) % plan.length]
+      if (Math.min(z, v) > lo || Math.max(z, v) < hi) return []
+      return [(y) => x + ((u - x) * (y - z)) / (v - z)]
+    })
+    edges.sort((a, b) => a((lo + hi) / 2) - b((lo + hi) / 2))
+    const count = Math.ceil((hi - lo) / 0.45)
+    for (let j = 0; j < count; j++) {
+      const a = lo + ((hi - lo) * j) / count,
+        b = lo + ((hi - lo) * (j + 1)) / count
+      for (let k = 1; k < edges.length; k += 2) {
+        const xs = [edges[k - 1](a), edges[k - 1](b), edges[k](a), edges[k](b)]
+        register(
+          new T.Box3(
+            V(Math.min(...xs) - padding, bound.min.y, a - padding),
+            V(Math.max(...xs) + padding, bound.max.y, b + padding),
+          ),
+        )
+      }
+    }
+  }
+}
 // World-space bounds are derived from the exact instance transforms, including rotated branches.
 export function buildClearance(batch) {
   solids.length = 0
@@ -80,7 +109,9 @@ export function buildClearance(batch) {
       }
       const center = bound.getCenter(v)
       const extent = Math.max(bound.max.x - bound.min.x, bound.max.z - bound.min.z)
-      if (
+      if (geo.userData.hull) {
+        buildingSlices(geo.userData.hull, bound, register)
+      } else if (
         harbor &&
         extent > 1 &&
         (geo.userData.plan || geo.type === 'BoxGeometry') &&

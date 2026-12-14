@@ -1,6 +1,8 @@
 import { T, V, s, c, pi, tau, cream, gold, iron, stone, gloss, standard, Batch, col } from './kit.js'
 import { site, level, axis, garden, road, rand, pick, clamp } from './site.js'
-import { seasideHotel, coastalCanopy } from './facades.js'
+import { coastalCanopy } from './facades.js'
+import { hotelId, sideHeight } from './krepost.js'
+import { seasideHotel } from './hotel.js'
 import { mapped, blocks, cafeCanopy } from './geography.js'
 import { plaster, facade } from './details.js'
 import { windows } from './lights.js'
@@ -60,8 +62,7 @@ function villa(b, x, z, w, d, floors, color, detail, cottage = false) {
         b.box(cream, 0, h - 0.39, r + 0.024, l + 0.075, 0.081, 0.133)
         for (let i = -1; i <= 1; i += 2) {
           b.box(trim, i * (l / 2 - 0.138), h / 2, r + 0.035, 0.236, h, 0.127)
-          for (let a of [0.44, h - 0.51])
-            b.box(stone, i * (l / 2 - 0.138), a, r + 0.043, 0.313, 0.191, 0.197)
+          for (let a of [0.44, h - 0.51]) b.box(stone, i * (l / 2 - 0.138), a, r + 0.043, 0.313, 0.191, 0.197)
         }
         if (Math.abs(z) < 35)
           for (let x = -l / 2 + 0.24; x < l / 2; x += 0.42)
@@ -200,8 +201,7 @@ export function town(scene, b) {
     grounds(b)
     for (const { p, id, n, x, z, w, d } of blocks) {
       const isMuseum = id === '134399487'
-      const floors =
-        n || (low.has(+id) ? 1 : id === '223519320' ? 5 : w * d > 370 ? 3 : w * d > 130 ? 2 : 1)
+      const floors = n || (low.has(+id) ? 1 : id === '223519440' ? 2 : w * d > 370 ? 3 : w * d > 130 ? 2 : 1)
       const tint = roofs[id] || terra,
         detailed = x < 62 && Math.abs(z) < 60
       const winding = p.reduce(
@@ -210,10 +210,20 @@ export function town(scene, b) {
       )
       const outline = new T.Shape(p.map(([a, v]) => new T.Vector2(a, -v)))
       const shell = new T.ExtrudeGeometry(outline, {
-        depth: id === '223519432' ? 4.48 : id === '223519454' ? 7.88 : isMuseum ? 5.7 : floors * 3.4,
+        depth:
+          id === hotelId
+            ? sideHeight + 0.1
+            : id === '223519432'
+              ? 4.48
+              : id === '223519454'
+                ? 7.88
+                : isMuseum
+                  ? 5.7
+                  : floors * 3.4,
         bevelEnabled: false,
       }).rotateX(-Math.PI / 2)
       shell.userData.osm = id
+      if (id === hotelId) shell.userData.hull = p
       const baseColor = coral(id)
         ? '#e5ebf5'
         : x - w * 0.5 >= 182 || z > 157
@@ -229,8 +239,8 @@ export function town(scene, b) {
             ? '#edb265'
             : isMuseum
               ? '#ffcdab'
-              : id === '223519320'
-                ? '#efdac5'
+              : id === hotelId
+                ? '#fff7ed'
                 : id === '223519457'
                   ? '#ffcf85'
                   : baseColor,
@@ -243,6 +253,10 @@ export function town(scene, b) {
         0,
         plaster,
       )
+      if (id === hotelId) {
+        seasideHotel(b, hip)
+        continue
+      }
       if (resort(b, id, hip)) continue
       if (isMuseum) {
         hip(b, p, 5.6, '#904434', true)
@@ -272,10 +286,6 @@ export function town(scene, b) {
                 b.box(cream, X, 1.8 + 3.4 * f, 0.18, 0.086, 2.4, 0.12)
               }
             }
-            return
-          }
-          if (id === '223519320') {
-            seasideHotel(b, L, H, edge)
             return
           }
           if (id === '223519457' && L > 6 && (Math.sin(edge) < -0.8 || Math.cos(edge) > 0.8))

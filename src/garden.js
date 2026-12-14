@@ -15,6 +15,9 @@ const leaves = new T.MeshLambertMaterial({ vertexColors: true })
 leaves.onBeforeCompile = (shader) => {
   shader.uniforms.seconds = time
   shader.uniforms.gust = air.gust
+  shader.uniforms.solar = air.solar
+  shader.uniforms.night = air.night
+  shader.uniforms.cover = air.overcast
   shader.vertexShader =
     'uniform float seconds, gust; varying vec3 vLeaf;\n' +
     shader.vertexShader.replace(
@@ -25,14 +28,25 @@ leaves.onBeforeCompile = (shader) => {
  transformed.x+=(.028*gust)*position.y*sin(seconds*1.35+instanceMatrix[3].x*1.7+instanceMatrix[3].z); `,
     )
   shader.fragmentShader =
-    'varying vec3 vLeaf;\n' +
-    shader.fragmentShader.replace(
-      '#include <color_fragment>',
-      `
+    'varying vec3 vLeaf;uniform vec3 solar;uniform float night,cover;\n' +
+    shader.fragmentShader
+      .replace(
+        '#include <color_fragment>',
+        `
  #include <color_fragment>
  float dapple=sin(vLeaf.x*44.+vLeaf.y*20.)*cos(vLeaf.z*53.);
- diffuseColor.rgb*=1.+.145*dapple;`,
-    )
+ diffuseColor.rgb*=1.+.18*dapple;`,
+      )
+      .replace(
+        '#include <opaque_fragment>',
+        `
+      vec3 sunRay=normalize(mat3(viewMatrix)*solar);
+      float edge=pow(1.-clamp(dot(normal,normalize(vViewPosition)),0.,1.),2.);
+      float light=smoothstep(-.4,.74,dot(sunRay,normal));
+      float wrap=(1.-night)*(1.-cover)*(.24+.76*light)*(.7+.3*dapple);
+      outgoingLight+=wrap*diffuseColor.rgb*vec3(1.52,1.01,.26)*(.23+.94*edge);
+      #include <opaque_fragment>`,
+      )
 }
 function foliageGeo(k) {
   const g = new T.IcosahedronGeometry(1, k),
@@ -53,6 +67,57 @@ function foliageGeo(k) {
 const tuft = foliageGeo(1),
   leaf = foliageGeo(0),
   bush = foliageGeo(3)
+
+// Sprays are an extra layer over solid crowns. Keep the underlying silhouettes
+// at all distances, and skip individual needles below a few screen pixels.
+export function foliageDetail(scene) {
+  const layers = scene.children
+    .filter((o) => o.isInstancedMesh && (o.geometry === sprig || o.geometry === needles))
+    .map((mesh) => {
+      const m = mesh.instanceMatrix,
+        tint = mesh.instanceColor
+      m.setUsage(T.DynamicDrawUsage)
+      tint.setUsage(T.DynamicDrawUsage)
+      const source = m.array.slice(),
+        colors = tint.array.slice()
+      const sizes = new Float32Array(mesh.count)
+      for (let i = 0; i < sizes.length; i++) {
+        const k = i * 16
+        sizes[i] = Math.hypot(source[k], source[k + 1], source[k + 2])
+      }
+      return { mesh, source, colors, sizes }
+    })
+  const prev = V()
+  let lastScale = -1
+  return (camera, quality) => {
+    const scale = camera.projectionMatrix.elements[5] * (quality === 0 ? 34 : quality === 1 ? 61 : 94)
+    if (Math.abs(scale - lastScale) < lastScale * 0.06 && prev.distanceToSquared(camera.position) < 16) return
+    prev.copy(camera.position)
+    lastScale = scale
+    for (const { mesh, source, colors, sizes } of layers) {
+      const m = mesh.instanceMatrix,
+        tint = mesh.instanceColor
+      let n = 0
+      for (let i = 0; i < sizes.length; i++) {
+        const k = i * 16
+        const dx = source[k + 12] - prev.x,
+          dy = source[k + 13] - prev.y,
+          dz = source[k + 14] - prev.z
+        const range = 12 + scale * sizes[i]
+        if (dx * dx + dy * dy + dz * dz > range * range) continue
+        for (let j = 0; j < 16; j++) m.array[n * 16 + j] = source[k + j]
+        for (let j = 0; j < 3; j++) tint.array[n * 3 + j] = colors[i * 3 + j]
+        n++
+      }
+      mesh.count = n
+      for (const attr of [m, tint]) {
+        attr.clearUpdateRanges()
+        if (n) attr.addUpdateRange(0, n * attr.itemSize)
+        attr.needsUpdate = true
+      }
+    }
+  }
+}
 export const crown = (b, x, y, z, w, h, d, color, geo = tuft) => {
   const yaw = rand(0, tau)
   if ((w > 1.15 || geo === leaf) && Math.abs(z) < 84 && x < 77) {
@@ -164,15 +229,17 @@ function flower(b, x, y, z, k, lavender = false) {
         h = rand(0.21, 0.57)
       b.rod('#4d762f', [x, y, z], [x + u, y + h, z + v], 0.007, 0.004, 4)
       for (let i = 0; i < 4; i++)
-        b.rock(
+        b.add(
+          bloom,
           pick(['#8848b2', '#b75ad3', '#eb9dff', '#ac6ceb']),
           x + u * (1 + i * 0.068),
           y + h + i * 0.042,
           z + v * (1 + i * 0.068),
-          0.029 - i * 0.003,
-          0.043,
-          0.027,
-          [v * 2, 0, -u * 2],
+          0.041 - i * 0.004,
+          0.062,
+          0.04 - i * 0.004,
+          [v * 2, i * 2.4, -u * 2],
+          velvet,
         )
     }
     return
@@ -431,16 +498,7 @@ export function gardenLife(scene, b) {
         0.16 + Math.abs(c(a)) * 0.422,
         Math.atan2(-0.81 * s(a), r * c(a)),
       )
-      b.box(
-        cream,
-        X,
-        0.27,
-        Z,
-        0.27,
-        0.078,
-        0.16 + Math.abs(c(a)) * 0.422,
-        Math.atan2(-0.81 * s(a), r * c(a)),
-      )
+      b.box(cream, X, 0.27, Z, 0.27, 0.078, 0.16 + Math.abs(c(a)) * 0.422, Math.atan2(-0.81 * s(a), r * c(a)))
     }
     for (let j = 0; j < 89; j++) {
       const a = rand(0, tau),
@@ -448,15 +506,9 @@ export function gardenLife(scene, b) {
         X = x + 0.68 * c(a) * l,
         Z = z + (r - 0.12) * s(a) * l
       crown(b, X, 0.348, Z, 0.32, 0.282, 0.374, pick(herbs))
+      b.add(sprig, j % 3 ? '#659334' : '#41903b', X, 0.37, Z, 0.34, 0.305, 0.38, a, velvet)
       if (j % 2 === 0)
-        flower(
-          b,
-          X,
-          0.517,
-          Z,
-          pick(['#ed1136', '#ff3038', '#ff4161']),
-          Math.abs(Z - z) > 1.24 || j % 7 === 0,
-        )
+        flower(b, X, 0.586, Z, pick(['#ed1136', '#ff3038', '#ff4161']), Math.abs(Z - z) > 1.24 || j % 7 === 0)
     }
   }
 }
@@ -523,7 +575,7 @@ export function park(b) {
       [83.85, -114, 7.3],
       [84.1, -86, 9.6],
       [84.6, -65.1, 10.4],
-      [70.7, -51, 10.1],
+      [49.5, -56.75, 7.4],
       [12.5, -39, 8.7],
     ])
       pine(b, x, z, h)
@@ -538,7 +590,7 @@ export function park(b) {
       [73.25, -89, 4.5],
       [84, -106, 5.26],
       [84.6, -62, 5.83],
-      [71.9, -55, 5.26],
+      [57.9, -59, 5.26],
       [15, -37, 6.1],
     ])
       spire(b, x, z, h)
@@ -551,7 +603,7 @@ export function park(b) {
       [71.36, -95, 0.31, 22, 32],
       [84, -123, 1, 69, 72],
       [13, -36.74, 5.6, 0, 9],
-      [26, -35.24, 17, 0, 26],
+      [26, -34.83, 13, -0.15, 26],
     ]) {
       for (let i = 0; i < count; i++) {
         const X = x + (dx * i) / count,

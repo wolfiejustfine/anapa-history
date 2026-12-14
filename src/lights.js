@@ -194,6 +194,14 @@ export function illumination(scene, camera, { lens, rings, slit }) {
   const center = V(0, 14.06 + towerExtension, 0),
     lampHalos = halo(scene, 0xffbc62, [...posts, ...quayLights], 3.8)
   const beacon = halo(scene, 0xff491b, [center], 7.8)
+  // Place the glow on the seaward panes. Keep depth testing so the cornice
+  // masks the light when the observer walks right under the gallery.
+  const panes = Array.from({ length: 5 }, (_, i) => {
+    const angle = (i * tau) / 5 - (mapped ? 0.45 : 0.19)
+    const radius = mapped ? 2.08 : 1.45
+    return center.clone().add(V(Math.sin(angle) * radius, 0.29, Math.cos(angle) * radius))
+  })
+  const reflections = halo(scene, 0xff3514, panes, mapped ? 3.2 : 2.46)
   const warm = new T.Color(0xffc375)
   const sweep = searchlight(scene, center)
   const nearLights = Array.from({ length: 3 }, () => new T.PointLight(0xffaf58, 0, 10, 1.85))
@@ -219,11 +227,12 @@ export function illumination(scene, camera, { lens, rings, slit }) {
     lampHalos.opacity = power * 0.58
     lens.emissiveIntensity = 0.79 + glow * 4.8
     rings.emissiveIntensity = 0.48 + glow * 3.4
-    slit.emissiveIntensity = power * 1.1
+    slit.emissiveIntensity = 0.23 + power * 0.87
     headlight.opacity = power
     tailLight.opacity = power
     headPool.opacity = 0.44 * power
-    beacon.opacity = 0.18 + glow * 1.34
+    beacon.opacity = 0.41 + glow * 1.11
+    reflections.opacity = 0.42 + glow * 0.39
     lantern.intensity = glow * 8.6
     sweep(glow, phase)
     const priority = (p) => dist(p) * (porch.includes(p) ? 0.24 : 1)

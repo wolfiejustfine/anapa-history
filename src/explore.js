@@ -3,6 +3,7 @@ import { mapped, lines } from './geography.js'
 import { nearest } from './polyline.js'
 import { clamp, site } from './site.js'
 import { quayY } from './port-path.js'
+import { hotelStop } from './krepost.js'
 
 // Offset the mapped carriageway to the western pavement. The two end points
 // overlap the Krepostnaya and museum walks. No new crossing of live traffic.
@@ -80,6 +81,7 @@ export function exploreStep(x, z, base) {
   return base
 }
 export const places = {
+  krepost: { ...hotelStop, y: site.eye },
   street: { x: 76.81, z: 26, y: site.eye, yaw: 0.027, pitch: 0.012, fov: 66 },
   pier: {
     x: 2060,

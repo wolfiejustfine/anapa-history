@@ -307,7 +307,8 @@ export function navigation(camera, scene, canvas, ui, audio, traffic) {
   if (mapped && ['fort', 'gates', 'front'].includes(view)) harborOverview(fortOrbit)
   if (mapped && view === 'hotels') harborOverview(hotelOrbit)
   if (mapped && ['central', 'scarlet'].includes(view)) harborOverview(centerOrbit)
-  if (mapped && view === 'street') harborOverview({ ...m, target: [76, 0, 9], distance: 108 })
+  if (mapped && (view === 'street' || view === 'krepost'))
+    harborOverview({ ...m, target: [76, 0, 9], distance: 108 })
   if (mapped && ['sand', 'beach', 'shore', 'pier'].includes(view)) harborOverview(beachOrbit)
   if (mapped && (view === 'river' || view === 'bridge'))
     harborOverview({ ...beachOrbit, target: [2405, -19, -646], distance: 125 })
@@ -317,7 +318,7 @@ export function navigation(camera, scene, canvas, ui, audio, traffic) {
     let pos = V()
       .setFromSphericalCoords(orbit.distance, pi / 2 - orbit.elevation, angle)
       .add(orbit.target)
-    if (mapped) pos.x += 6.4 * mobileFactor()
+    if (mapped) pos.x += 8.95 * mobileFactor()
     pos.y = Math.max(pos.y, orbit.target.x > 1150 ? -6 : 9 + 11 * clamp((pos.x + 4) / 21, 0, 1))
     pos.y = lift(pos)
     return {
@@ -329,13 +330,28 @@ export function navigation(camera, scene, canvas, ui, audio, traffic) {
       fov: mapped ? orbit.fov / (1 + 0.43 * mobileFactor()) : m.fov,
     }
   }
+  let sightPitch = 0
   function apply(a) {
     camera.position.set(a.x, a.y, a.z)
-    camera.rotation.set(a.pitch, a.yaw, 0, 'YXZ')
     const narrow = clamp((1.38 - camera.aspect) / 0.92, 0, 1)
-    camera.fov =
+    const fov =
       a.fov * (1 + narrow * mix(mix(0.48, 0.35, clamp((a.fov - 21) / 34, 0, 1)), 0.13, a.shoulder ?? 0))
+    // Shift the lens up for street views, keeping the centre ray on the same point.
+    // Ease back to the symmetric projection for steep inclinations and portrait framing.
+    sightPitch = a.pitch
+    const shift =
+      0.115 *
+      T.MathUtils.smoothstep(a.pitch, 0, 0.23) *
+      (1 - T.MathUtils.smoothstep(a.pitch, 0.23, 0.75)) *
+      (1 - narrow)
+    camera.rotation.set(a.pitch - shift, a.yaw, 0, 'YXZ')
+    const half = (fov * pi) / 360
+    camera.fov = (Math.atan(Math.tan(half + shift) - Math.tan(shift)) * 360) / pi
     camera.updateProjectionMatrix()
+    if (shift) {
+      camera.projectionMatrix.elements[9] = Math.tan(shift) * camera.projectionMatrix.elements[5]
+      camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert()
+    }
     camera.updateMatrixWorld()
   }
   function animate(down, next) {
@@ -424,7 +440,7 @@ export function navigation(camera, scene, canvas, ui, audio, traffic) {
             y: camera.position.y,
             z: camera.position.z,
             yaw: camera.rotation.y,
-            pitch: camera.rotation.x,
+            pitch: sightPitch,
             fov: 57,
           }
         : overview()
@@ -677,8 +693,7 @@ export function navigation(camera, scene, canvas, ui, audio, traffic) {
       if (hit && hit.object !== path) {
         // Keep landings off the traffic lanes at the crossing.
         const drop = hit.point.x
-        const safeX =
-          hit.point.z > 30 && Math.abs(drop - 81.31) < 4.4 ? (drop < 81.31 ? 76.9 : 85.72) : drop
+        const safeX = hit.point.z > 30 && Math.abs(drop - 81.31) < 4.4 ? (drop < 81.31 ? 76.9 : 85.72) : drop
         const [x, z] = walkable(safeX, hit.point.z)
         if (beachSide(x, z) && (nearest(x, z, trail).dist > 3 || x > 2403)) {
           const y = site.eye + floor(x, z)
@@ -850,7 +865,7 @@ export function navigation(camera, scene, canvas, ui, audio, traffic) {
         coastOverview()
         return true
       }
-      if (name === 'street') harborOverview({ ...m, target: [76, 0, 9], distance: 108 })
+      if (name === 'street' || name === 'krepost') harborOverview({ ...m, target: [76, 0, 9], distance: 108 })
       if (name === 'pier' || name === 'shore') harborOverview(beachOrbit)
       if (name === 'bridge') harborOverview({ ...beachOrbit, target: [2418, -19, -663], distance: 125 })
       animate(true, { ...locations.get(name) })

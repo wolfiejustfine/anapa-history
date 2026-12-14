@@ -6,7 +6,7 @@ export const pi = Math.PI,
   c = Math.cos,
   V = (...a) => new T.Vector3(...a),
   col = (v) => new T.Color(v)
-export const iron = '#302936',
+export const iron = '#3a3640',
   gold = '#bb8142',
   cream = '#fff0d3',
   stone = '#dec2a2'

@@ -21,6 +21,7 @@ const land = (f, fill) =>
   polygon([...ribbon(f), [340, mapped ? 412 : 232], [340, mapped ? -200 : -232]], fill)
 import { beachAccess, sand, pavement } from './explore.js'
 import { northWalk } from './district.js'
+import { hotelId, veranda, sideBlock } from './krepost.js'
 const roadLabels = [
   [116, -139.5, 'ул. Кирова'],
   [79.12, -80, 'Лечебная ул.', 89],
@@ -88,6 +89,8 @@ export function planSVG(full, route) {
     for (const { p, width } of roads) layers += path(p, width > 4 ? '#faf9f2' : '#f6edd6', width)
     for (const { id, p } of blocks) layers += polygon(p, names[id] ? '#e6a16c' : '#d7b79a', '#936950')
     layers += polygon(cafeCanopy, 'url(#hatch' + id + ')', '#b15728')
+    layers += polygon(sideBlock, '#edc392', '#936950')
+    layers += polygon(veranda, 'url(#hatch' + id + ')', '#b15728')
     layers +=
       path(northWalk, '#fdf1dd', 1.8) +
       path(pavement, '#fffae7', 1.45) +
@@ -111,8 +114,8 @@ export function planSVG(full, route) {
       for (const { id, x, z } of blocks)
         if (names[id])
           layers += label(
-            x,
-            id === '223519320' ? -42 : z,
+            id === hotelId ? 56 : x,
+            id === hotelId ? -42 : z,
             names[id],
             id === '177895180' ? 90 : 35,
             id === '177895180' ? 2.93 : 4.2,
@@ -140,8 +143,7 @@ export function planSVG(full, route) {
       `<circle cx="${axis(route.at(-1))}" cy="${route.at(-1)}" r="2.8" fill="#008779" stroke="white" stroke-width=".8"/>`
   if (full) {
     layers +=
-      label(axis(-72), -72, 'Набережная', 89) +
-      label(mapped ? -64 : -32, 8, 'Чёрное море', 90, 5, '#25758a')
+      label(axis(-72), -72, 'Набережная', 89) + label(mapped ? -64 : -32, 8, 'Чёрное море', 90, 5, '#25758a')
     layers += label(1.7, 7, 'Маяк', -tilt, 4.35, '#9b331f')
   }
   const frame = full

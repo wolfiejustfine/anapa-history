@@ -38,8 +38,8 @@ export const site = {
 }
 if (mapped) {
   site.sea = -22
-  site.miniature = { distance: 114, elevation: 0.399, angle: -0.239, target: [-10.6, 4.85, 0], fov: 27.6 }
-  site.promenade = { x: -12.14, z: 22.89, yaw: -0.309, pitch: 0.2, fov: 66.7 }
+  site.miniature = { distance: 114, elevation: 0.31, angle: -0.199, target: [-11.2, 4.25, 0], fov: 26.4 }
+  site.promenade = { x: -12.58, z: 22.29, yaw: -0.354, pitch: 0.207, fov: 67.5 }
   for (const item of [site.bench, site.cycle, site.lamp, ...site.beds]) item[0] -= 9.6
   site.pines = [
     [-1.2, -6.5, 7.7],

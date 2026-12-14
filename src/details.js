@@ -133,7 +133,7 @@ export function fresnel(b) {
   })
   const light = new T.MeshBasicMaterial({ color: 0xffecab })
   for (let j = 0; j < 5; j++)
-    b.local(0, 14.06, 0, (j * tau) / 5 - 0.48, () => {
+    b.local(0, 14.06, 0, (j * tau) / 5 - 0.09, () => {
       for (let i = 0; i < 10; i++) {
         const r = 0.124 + i * 0.067
         b.hoop(i % 2 ? '#ff3e11' : '#ae0711', 0, 0, 1.01 - 0.31 * r * r, r, r, 0.029, 0, 48, ring)

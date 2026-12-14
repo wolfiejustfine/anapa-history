@@ -1,6 +1,7 @@
 import { pi, s, c } from './kit.js'
 import { clamp, site, level, mix, shore } from './site.js'
 import { mapped } from './geography.js'
+import { hotelOrbit } from './krepost.js'
 import { grade, portOrbit, bayOrbit } from './port-path.js'
 import { centerOrbit, beachOrbit } from './central-path.js'
 import { digOrbit, fortOrbit } from './antique-path.js'
@@ -16,6 +17,7 @@ export const viewpoints = [
   ...(mapped
     ? [
         ['high', 'Высокий берег', { ...highOrbit, fov: 35 }],
+        ['krepost', 'Крепостная, 1А', hotelOrbit],
         ['bay', 'Малая бухта', bayOrbit],
         ['port', 'Порт', portOrbit],
         ['sails', 'Алые паруса', centerOrbit],
@@ -27,11 +29,7 @@ export const viewpoints = [
           'Пирс',
           { target: [2060, -19.98, -611.03], distance: 49, angle: -1.84, elevation: 0.42, fov: 43 },
         ],
-        [
-          'street',
-          'Лечебная',
-          { target: [76, 0, 9], distance: 64, angle: 0.069, elevation: 0.64, fov: 43 },
-        ],
+        ['street', 'Лечебная', { target: [76, 0, 9], distance: 64, angle: 0.069, elevation: 0.64, fov: 43 }],
         ['river', 'Анапка', river],
       ]
     : []),
