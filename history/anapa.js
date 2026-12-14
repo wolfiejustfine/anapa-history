@@ -14084,8 +14084,8 @@ function poseCF(){
  const narrow=!wideCF();
  cine.growth=null;cine.train=null;cine.moving=false;
  if(cine.cover){
-  dateCF(1955);lightTime=19.078;
-  cam=cinePose(662.99,804.96,narrow?22:31,11.93,-1.508,.317,narrow?.678:.703,narrow?.302:.46,narrow?1.025:1);
+  dateCF(1955);lightTime=19.10;
+  cam=cinePose(662.99,804.96,narrow?22:33,11.93,-1.32,.39,narrow?.678:.709,narrow?.302:.49,narrow?1.025:1);
   return
  }
  const i=idxCF(),s=shotsCF[i],next=shotsCF[i+1],elapsed=cine.t-i*slotCF;

@@ -2,7 +2,7 @@
 
 [Открыть историческую 3D-карту](https://wolfiejustfine.github.io/anapa-world/history/) · [Прибой](https://wolfiejustfine.github.io/anapa-world/history/#view=surf.0) · [На катере в Джемете](https://wolfiejustfine.github.io/anapa-world/history/#view=launch.0)
 
-[![Катер на пути в Джемете. Кадр из 3D-реконструкции](anapa-sea.jpg)](https://wolfiejustfine.github.io/anapa-world/history/#view=launch.0)
+[![Живая Анапа, 1892–1991. Вид на маяк и Чёрное море с Высокого берега в 3D-реконструкции.](anapa-history-banner.jpg)](https://wolfiejustfine.github.io/anapa-world/history/)
 
 В хронике 634 записи. Экскурсия длится 5 минут 6 секунд и состоит из шести глав и 34 эпизодов. На обложке можно выбрать главу и начать с интересующей эпохи.
 
