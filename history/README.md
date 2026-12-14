@@ -1,8 +1,8 @@
 # Анапа сквозь время · 1892–1991
 
-[Открыть историческую 3D-карту](https://wolfiejustfine.github.io/anapa-world/history/) · [Прибой](https://wolfiejustfine.github.io/anapa-world/history/#view=surf.0) · [На катере в Джемете](https://wolfiejustfine.github.io/anapa-world/history/#view=launch.0)
+[Открыть историческую 3D-карту](https://wolfiejustfine.github.io/anapa-history/history/) · [Прибой](https://wolfiejustfine.github.io/anapa-history/history/#view=surf.0) · [На катере в Джемете](https://wolfiejustfine.github.io/anapa-history/history/#view=launch.0)
 
-[![Анапа сквозь время, 1892–1991. Вид на маяк и Чёрное море с Высокого берега в 3D-реконструкции.](anapa-history-banner.jpg?v=1892-1991)](https://wolfiejustfine.github.io/anapa-world/history/)
+[![Анапа сквозь время, 1892–1991. Вид на маяк и Чёрное море с Высокого берега в 3D-реконструкции.](anapa-history-banner.jpg?v=1892-1991)](https://wolfiejustfine.github.io/anapa-history/history/)
 
 В хронике 634 записи. Экскурсия «Сто лет у моря» длится 5 минут 6 секунд и состоит из шести глав и 34 эпизодов. На обложке можно выбрать главу и начать с интересующей эпохи.
 
@@ -12,7 +12,7 @@
 
 Для интерактивного просмотра требуется WebGL 2. Если он недоступен, можно посмотреть [морскую прогулку в MP4](anapa-surf.mp4) и открыть архив.
 
-[Вернуться к прогулке ANAPA WORLD](https://wolfiejustfine.github.io/anapa-world/)
+[Вернуться к прогулке ANAPA WORLD](https://wolfiejustfine.github.io/anapa-history/)
 
 ## О реконструкции
 
