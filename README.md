@@ -1,8 +1,12 @@
-# ANAPA WORLD · Высокий берег
+# Анапа сквозь время · 1892–1991
 
 Создано Аланом Кодзаевым · Anapa AI Lab
 
-**[Открыть публичную сборку](https://wolfiejustfine.github.io/anapa-world/)** · [Скачать релиз 0.9.6](https://github.com/wolfiejustfine/anapa-world/releases/download/v0.9.6/ANAPA-WORLD.html)
+**[Открыть историческую 3D-карту](https://wolfiejustfine.github.io/anapa-history/history/)** · [На катере в Джемете](https://wolfiejustfine.github.io/anapa-history/history/#view=launch.0) · [Описание и исходники карты](history/)
+
+## ANAPA WORLD · Высокий берег
+
+**[Открыть публичную сборку](https://wolfiejustfine.github.io/anapa-history/)** · [Скачать релиз 0.9.6](https://github.com/wolfiejustfine/anapa-history/releases/download/v0.9.6/ANAPA-WORLD.html)
 
 ![Набережная у Анапского маяка в режиме «По карте»](preview/ANAPA-095-promenade.jpg)
 
@@ -10,7 +14,7 @@
 
 ## Пешком и на велосипеде · 0.9.6
 
-Откройте [поездку к Малой бухте](https://wolfiejustfine.github.io/anapa-world/?tour=bay-ride) или [прогулку на пирс](https://wolfiejustfine.github.io/anapa-world/?tour=pier). В миниатюре «По карте» нажмите значок карты справа. Новые маршруты расположены над списком мест. Для работы без сети скачайте **ANAPA-WORLD.html** из релиза.
+Откройте [поездку к Малой бухте](https://wolfiejustfine.github.io/anapa-history/?tour=bay-ride) или [прогулку на пирс](https://wolfiejustfine.github.io/anapa-history/?tour=pier). В миниатюре «По карте» нажмите значок карты справа. Новые маршруты расположены над списком мест. Для работы без сети скачайте **ANAPA-WORLD.html** из релиза.
 
 | Маршрут | Длина в игре | Параметр запуска |
 | --- | ---: | --- |
@@ -29,7 +33,7 @@
 
 ## Квартал маяка · 0.9.5
 
-Откройте [Крепостную с улицы](https://wolfiejustfine.github.io/anapa-world/?view=krepost&time=12:30) или [с высоты](https://wolfiejustfine.github.io/anapa-world/?view=fly&spot=krepost&time=16:00). В автономном файле **ANAPA-WORLD.html** в режиме «По карте» откройте план из миниатюры и выберите **Крепостная, 1А**. Чтобы увидеть оба крыла и двор, выберите тот же ориентир в свободном полёте. В художественной планировке сохранён исходный квартал.
+Откройте [Крепостную с улицы](https://wolfiejustfine.github.io/anapa-history/?view=krepost&time=12:30) или [с высоты](https://wolfiejustfine.github.io/anapa-history/?view=fly&spot=krepost&time=16:00). В автономном файле **ANAPA-WORLD.html** в режиме «По карте» откройте план из миниатюры и выберите **Крепостная, 1А**. Чтобы увидеть оба крыла и двор, выберите тот же ориентир в свободном полёте. В художественной планировке сохранён исходный квартал.
 
 [Квартал сверху](preview/ANAPA-095-miniature.jpg) · [Гостиница с высоты](preview/ANAPA-095-krepost-air.jpg) · [Угол Лечебной и Крепостной](preview/ANAPA-095-krepost-street.jpg)
 
@@ -48,7 +52,7 @@
 
 ## Свободная прогулка · 0.9.3
 
-[Пляж сверху](https://wolfiejustfine.github.io/anapa-world/?view=fly&spot=beach) · [На пирсе](https://wolfiejustfine.github.io/anapa-world/?view=pier&person=3) · [У воды](https://wolfiejustfine.github.io/anapa-world/?view=shore) · [На мосту](https://wolfiejustfine.github.io/anapa-world/?view=bridge) · [Лечебная](https://wolfiejustfine.github.io/anapa-world/?view=street)
+[Пляж сверху](https://wolfiejustfine.github.io/anapa-history/?view=fly&spot=beach) · [На пирсе](https://wolfiejustfine.github.io/anapa-history/?view=pier&person=3) · [У воды](https://wolfiejustfine.github.io/anapa-history/?view=shore) · [На мосту](https://wolfiejustfine.github.io/anapa-history/?view=bridge) · [Лечебная](https://wolfiejustfine.github.io/anapa-history/?view=street)
 
 1. Нажмите **F** или кнопку с самолётиком. В списке «Ориентиры» выберите «Центральный пляж», «Пирс» или «Лечебная».
 2. Нажмите **«Пешком»** или **G**. Щёлкните мышью или коснитесь бирюзового участка. Камеру можно поворачивать и приближать при выборе. Если проход закрыт или точку занимает прохожий, попробуйте рядом. Повторное нажатие G отменяет выбор. До выбора места F или Esc возвращают к прежнему виду.
@@ -60,7 +64,7 @@
 
 ## Свободный полёт · 0.9.2
 
-[Старт у маяка](https://wolfiejustfine.github.io/anapa-world/?view=fly) · [Морской порт](https://wolfiejustfine.github.io/anapa-world/?view=fly&spot=port) · [Горгиппия](https://wolfiejustfine.github.io/anapa-world/?view=fly&spot=ruins) · [Анапка](https://wolfiejustfine.github.io/anapa-world/?view=fly&spot=river) · [Планировка по концепту](https://wolfiejustfine.github.io/anapa-world/?view=fly&layout=art)
+[Старт у маяка](https://wolfiejustfine.github.io/anapa-history/?view=fly) · [Морской порт](https://wolfiejustfine.github.io/anapa-history/?view=fly&spot=port) · [Горгиппия](https://wolfiejustfine.github.io/anapa-history/?view=fly&spot=ruins) · [Анапка](https://wolfiejustfine.github.io/anapa-history/?view=fly&spot=river) · [Планировка по концепту](https://wolfiejustfine.github.io/anapa-history/?view=fly&layout=art)
 
 В миниатюре, на прогулке или на велосипеде нажмите **F** либо зелёную кнопку с самолётиком. При старте с улицы камера начинает подъём. Чтобы прервать его, начните движение или поверните камеру. В кафе и на скамейке сначала вернитесь к прогулке.
 
@@ -79,7 +83,7 @@
 
 ## Велосипед · 0.9.1
 
-[Подойти к велосипеду](https://wolfiejustfine.github.io/anapa-world/?view=bike) · [Начать поездку от третьего лица](https://wolfiejustfine.github.io/anapa-world/?view=ride&person=3) · [Вид от руля](https://wolfiejustfine.github.io/anapa-world/?view=ride) · [По концепту](https://wolfiejustfine.github.io/anapa-world/?layout=art&view=ride&person=3)
+[Подойти к велосипеду](https://wolfiejustfine.github.io/anapa-history/?view=bike) · [Начать поездку от третьего лица](https://wolfiejustfine.github.io/anapa-history/?view=ride&person=3) · [Вид от руля](https://wolfiejustfine.github.io/anapa-history/?view=ride) · [По концепту](https://wolfiejustfine.github.io/anapa-history/?layout=art&view=ride&person=3)
 
 В миниатюре нажмите значок велосипеда под фотоаппаратом. Камера опустится к скамейке. Подойти можно и пешком. Нажмите **E** или «Сесть на велосипед». Велосипед появится на свободном участке рядом со скамейкой, передним колесом к маяку. Выбранный вид сохранится.
 
@@ -99,7 +103,7 @@
 
 ## Путешественник · 0.9.0
 
-[Открыть набережную от третьего лица](https://wolfiejustfine.github.io/anapa-world/?view=promenade&person=3) · [Пройти от «Алых парусов» до Русских ворот](https://wolfiejustfine.github.io/anapa-world/?tour=history&person=3) · [Увидеть маяк в художественной планировке](https://wolfiejustfine.github.io/anapa-world/?layout=art&view=promenade&person=3)
+[Открыть набережную от третьего лица](https://wolfiejustfine.github.io/anapa-history/?view=promenade&person=3) · [Пройти от «Алых парусов» до Русских ворот](https://wolfiejustfine.github.io/anapa-history/?tour=history&person=3) · [Увидеть маяк в художественной планировке](https://wolfiejustfine.github.io/anapa-history/?layout=art&view=promenade&person=3)
 
 По умолчанию прогулка начинается от первого лица. Для смены вида нажмите **V** (русская **М**) или кнопку с силуэтом под фотоаппаратом. Значок глаза возвращает вид от первого лица. В автономном HTML управление такое же. Выбор сохраняется до перезагрузки страницы и действует на автопрогулках.
 
@@ -110,11 +114,11 @@
 
 ## Горгиппия и Русские ворота · 0.8.5
 
-[Начните у «Алых парусов»](https://wolfiejustfine.github.io/anapa-world/?tour=history). Вы окажетесь лицом к музейной калитке. Для прогулки к воротам нажмите «Автопрогулка» или идите по линии на мини-карте. Примерно через 9 м сверните налево перед входом, дойдите до угла ограды, затем поверните направо. Возле улицы Пушкина справа появятся Русские ворота. Длина маршрута в сцене около 172 м.
+[Начните у «Алых парусов»](https://wolfiejustfine.github.io/anapa-history/?tour=history). Вы окажетесь лицом к музейной калитке. Для прогулки к воротам нажмите «Автопрогулка» или идите по линии на мини-карте. Примерно через 9 м сверните налево перед входом, дойдите до угла ограды, затем поверните направо. Возле улицы Пушкина справа появятся Русские ворота. Длина маршрута в сцене около 172 м.
 
 Чтобы увидеть раскоп, у первой развилки идите прямо через калитку. Дорожка во дворе идёт к перилам и поворачивает направо, её длина около 50 м. Вернитесь тем же путём. Для самостоятельного движения остановите автопрогулку. Внутренние помещения, спуск на кладку и проход сквозь решётку закрыты. Модель не сообщает о режиме доступа на реальный объект.
 
-На плане кнопка «Музей» показывает обе достопримечательности. Из миниатюры доступны [квартал сверху](https://wolfiejustfine.github.io/anapa-world/?view=gorgippia), [вход с Набережной](https://wolfiejustfine.github.io/anapa-world/?view=entrance), [смотровая дорожка](https://wolfiejustfine.github.io/anapa-world/?view=ruins), [Русские ворота сверху](https://wolfiejustfine.github.io/anapa-world/?view=fort) и [подход к ним](https://wolfiejustfine.github.io/anapa-world/?view=gates). Дополнительная [позиция напротив арки](https://wolfiejustfine.github.io/anapa-world/?view=front) доступна по ссылке. В автономном файле откройте план и выберите нужную кнопку или маршрут «Горгиппия и Русские ворота». На месте или на плане откройте карточки № 12 и 13.
+На плане кнопка «Музей» показывает обе достопримечательности. Из миниатюры доступны [квартал сверху](https://wolfiejustfine.github.io/anapa-history/?view=gorgippia), [вход с Набережной](https://wolfiejustfine.github.io/anapa-history/?view=entrance), [смотровая дорожка](https://wolfiejustfine.github.io/anapa-history/?view=ruins), [Русские ворота сверху](https://wolfiejustfine.github.io/anapa-history/?view=fort) и [подход к ним](https://wolfiejustfine.github.io/anapa-history/?view=gates). Дополнительная [позиция напротив арки](https://wolfiejustfine.github.io/anapa-history/?view=front) доступна по ссылке. В автономном файле откройте план и выберите нужную кнопку или маршрут «Горгиппия и Русские ворота». На месте или на плане откройте карточки № 12 и 13.
 
 ### География и точность
 
@@ -124,11 +128,11 @@
 
 ## Центральная набережная · 0.8.4
 
-В режиме «По карте» [начните у ворот порта](https://wolfiejustfine.github.io/anapa-world/?tour=central) и нажмите «Автопрогулка». Маршрут возвращается к развилке на улице Ленина и идёт по верхней аллее к «Алым парусам». За двумя лестницами он проходит мимо аквапарка и Центрального пляжа до ближнего конца моста через Анапку. Длина в модели составляет 1 698 м. Сторону за рекой можно увидеть с моста. Переход на другой берег пока закрыт.
+В режиме «По карте» [начните у ворот порта](https://wolfiejustfine.github.io/anapa-history/?tour=central) и нажмите «Автопрогулка». Маршрут возвращается к развилке на улице Ленина и идёт по верхней аллее к «Алым парусам». За двумя лестницами он проходит мимо аквапарка и Центрального пляжа до ближнего конца моста через Анапку. Длина в модели составляет 1 698 м. Сторону за рекой можно увидеть с моста. Переход на другой берег пока закрыт.
 
-Можно начать [у маяка](https://wolfiejustfine.github.io/anapa-world/?tour=port), дойти до ворот и нажать «До Анапки →». Два участка вместе составляют около 3,4 км. Для остановки используйте «Пауза» или возьмите управление на себя.
+Можно начать [у маяка](https://wolfiejustfine.github.io/anapa-history/?tour=port), дойти до ворот и нажать «До Анапки →». Два участка вместе составляют около 3,4 км. Для остановки используйте «Пауза» или возьмите управление на себя.
 
-В миниатюре откройте план и выберите нужный вид. В автономном HTML действуют те же кнопки. Прямые ссылки для браузера ведут к [отелям у порта](https://wolfiejustfine.github.io/anapa-world/?view=hotels), [кораблику сверху](https://wolfiejustfine.github.io/anapa-world/?view=central), [алым парусам с аллеи](https://wolfiejustfine.github.io/anapa-world/?view=scarlet), [пляжу сверху](https://wolfiejustfine.github.io/anapa-world/?view=sand), [прогулке у пляжа](https://wolfiejustfine.github.io/anapa-world/?view=beach) и [мосту](https://wolfiejustfine.github.io/anapa-world/?view=river). В плане и на месте доступны три новые карточки.
+В миниатюре откройте план и выберите нужный вид. В автономном HTML действуют те же кнопки. Прямые ссылки для браузера ведут к [отелям у порта](https://wolfiejustfine.github.io/anapa-history/?view=hotels), [кораблику сверху](https://wolfiejustfine.github.io/anapa-history/?view=central), [алым парусам с аллеи](https://wolfiejustfine.github.io/anapa-history/?view=scarlet), [пляжу сверху](https://wolfiejustfine.github.io/anapa-history/?view=sand), [прогулке у пляжа](https://wolfiejustfine.github.io/anapa-history/?view=beach) и [мосту](https://wolfiejustfine.github.io/anapa-history/?view=river). В плане и на месте доступны три новые карточки.
 
 ### По каким данным построен участок
 
@@ -139,9 +143,9 @@
 
 ## От маяка к морскому порту · 0.8.3
 
-В режиме «По карте» [начните прогулку у маяка](https://wolfiejustfine.github.io/anapa-world/?tour=port). По зелёной линии пройдите вдоль санатория и Верхней набережной, обогните Малую бухту и спуститесь к улице Ленина. Длина маршрута в сцене составляет 1 704 м. Кнопка «Автопрогулка» ведёт по этому же пути. Чтобы осмотреться, нажмите «Пауза» или возьмите управление мышью, клавиатурой либо касанием. При открытии плана движение останавливается. У ворот прогулка завершается автоматически.
+В режиме «По карте» [начните прогулку у маяка](https://wolfiejustfine.github.io/anapa-history/?tour=port). По зелёной линии пройдите вдоль санатория и Верхней набережной, обогните Малую бухту и спуститесь к улице Ленина. Длина маршрута в сцене составляет 1 704 м. Кнопка «Автопрогулка» ведёт по этому же пути. Чтобы осмотреться, нажмите «Пауза» или возьмите управление мышью, клавиатурой либо касанием. При открытии плана движение останавливается. У ворот прогулка завершается автоматически.
 
-Для короткого осмотра откройте [порт сверху](https://wolfiejustfine.github.io/anapa-world/?view=harbor), [вход с улицы Ленина](https://wolfiejustfine.github.io/anapa-world/?view=port), [Малую бухту](https://wolfiejustfine.github.io/anapa-world/?view=cove) или [вид от перил](https://wolfiejustfine.github.io/anapa-world/?view=bay). В автономном HTML те же виды доступны в меню плана из миниатюры. Кнопка «Порт» сдвигает схему, а «Порт сверху» перемещает камеру. Карточки № 7 и 8 открываются со схемы и во время прогулки. Режим «По концепту» сохраняет исходную территорию.
+Для короткого осмотра откройте [порт сверху](https://wolfiejustfine.github.io/anapa-history/?view=harbor), [вход с улицы Ленина](https://wolfiejustfine.github.io/anapa-history/?view=port), [Малую бухту](https://wolfiejustfine.github.io/anapa-history/?view=cove) или [вид от перил](https://wolfiejustfine.github.io/anapa-history/?view=bay). В автономном HTML те же виды доступны в меню плана из миниатюры. Кнопка «Порт» сдвигает схему, а «Порт сверху» перемещает камеру. Карточки № 7 и 8 открываются со схемы и во время прогулки. Режим «По концепту» сохраняет исходную территорию.
 
 ### География нового участка
 
@@ -152,9 +156,9 @@
 
 ## По Высокому берегу · 0.8.2
 
-Откройте [обрыв со стороны моря](https://wolfiejustfine.github.io/anapa-world/?view=cliffs). Нажмите «Прогулка», чтобы спуститься [к фонарям-парусам](https://wolfiejustfine.github.io/anapa-world/?view=high). В режиме «Выбрать точку» можно спуститься в другое место подсвеченной дорожки. Вернитесь к обзору, откройте план справа и переключайтесь между «На юг» и «К маяку». Кнопка «Вид сверху» покажет тот же участок в ортографической проекции. У изгиба берега доступна карточка № 6.
+Откройте [обрыв со стороны моря](https://wolfiejustfine.github.io/anapa-history/?view=cliffs). Нажмите «Прогулка», чтобы спуститься [к фонарям-парусам](https://wolfiejustfine.github.io/anapa-history/?view=high). В режиме «Выбрать точку» можно спуститься в другое место подсвеченной дорожки. Вернитесь к обзору, откройте план справа и переключайтесь между «На юг» и «К маяку». Кнопка «Вид сверху» покажет тот же участок в ортографической проекции. У изгиба берега доступна карточка № 6.
 
-[Маршрут «По Высокому берегу»](https://wolfiejustfine.github.io/anapa-world/?tour=high) начинается на набережной у Протапова. Пройдите мимо морского конька, оставляя море справа. На повороте вдоль ограды следуйте зелёной линии до конца маршрута. Длина в сцене около 227 м. На обратном пути к маяку держите море слева. Для осмотра нового участка в сумерках [откройте вечерний вид](https://wolfiejustfine.github.io/anapa-world/?view=high&time=20:15).
+[Маршрут «По Высокому берегу»](https://wolfiejustfine.github.io/anapa-history/?tour=high) начинается на набережной у Протапова. Пройдите мимо морского конька, оставляя море справа. На повороте вдоль ограды следуйте зелёной линии до конца маршрута. Длина в сцене около 227 м. На обратном пути к маяку держите море слева. Для осмотра нового участка в сумерках [откройте вечерний вид](https://wolfiejustfine.github.io/anapa-history/?view=high&time=20:15).
 
 ### Что проверено на южном участке
 
@@ -164,9 +168,9 @@
 
 ## Санаторий «Маяк» · 0.8.1
 
-В режиме «По карте» откройте план из миниатюры и выберите [«К проходной санатория»](https://wolfiejustfine.github.io/anapa-world/?tour=gate). От моря пройдите по Крепостной, у Лечебной поверните налево и следуйте вдоль ограды до белой проходной на Кирова. Длина маршрута в сцене около 193 м. Подсказка наверху покажет оставшееся расстояние. У ворот нажмите E или «О санатории». За ограду пройти нельзя.
+В режиме «По карте» откройте план из миниатюры и выберите [«К проходной санатория»](https://wolfiejustfine.github.io/anapa-history/?tour=gate). От моря пройдите по Крепостной, у Лечебной поверните налево и следуйте вдоль ограды до белой проходной на Кирова. Длина маршрута в сцене около 193 м. Подсказка наверху покажет оставшееся расстояние. У ворот нажмите E или «О санатории». За ограду пройти нельзя.
 
-Для осмотра с двух сторон используйте кнопки [«У башенок»](https://wolfiejustfine.github.io/anapa-world/?view=sanatorium&time=17:20) и [«Проходная санатория»](https://wolfiejustfine.github.io/anapa-world/?view=gate&time=09:30). Со стороны моря видна бывшая столовая с двумя башенками. Чтобы увидеть вечернюю подсветку, [откройте набережную в сумерках](https://wolfiejustfine.github.io/anapa-world/?view=sanatorium&time=20:15).
+Для осмотра с двух сторон используйте кнопки [«У башенок»](https://wolfiejustfine.github.io/anapa-history/?view=sanatorium&time=17:20) и [«Проходная санатория»](https://wolfiejustfine.github.io/anapa-history/?view=gate&time=09:30). Со стороны моря видна бывшая столовая с двумя башенками. Чтобы увидеть вечернюю подсветку, [откройте набережную в сумерках](https://wolfiejustfine.github.io/anapa-history/?view=sanatorium&time=20:15).
 
 ### Привязка зданий и ограничения
 
@@ -176,9 +180,9 @@
 
 ## От моря к музею · 0.8.0
 
-В миниатюре откройте план справа и выберите «От моря к музею». [Маршрут](https://wolfiejustfine.github.io/anapa-world/?tour=museum) длиной около 201 м начинается на набережной у поворота на Протапова. Идите по плитке вдоль кафе, пересеките Лечебную по разметке и держитесь правой дорожки на развилке. Выйдя на площадь, поверните налево и ещё раз налево к ступеням. Сверяйтесь с зелёной линией на мини-карте. Верхняя подсказка показывает направление относительно взгляда и расстояние до конца маршрута. Чтобы вернуться другой дорогой, обойдите музей по аллее со стороны сквера.
+В миниатюре откройте план справа и выберите «От моря к музею». [Маршрут](https://wolfiejustfine.github.io/anapa-history/?tour=museum) длиной около 201 м начинается на набережной у поворота на Протапова. Идите по плитке вдоль кафе, пересеките Лечебную по разметке и держитесь правой дорожки на развилке. Выйдя на площадь, поверните налево и ещё раз налево к ступеням. Сверяйтесь с зелёной линией на мини-карте. Верхняя подсказка показывает направление относительно взгляда и расстояние до конца маршрута. Чтобы вернуться другой дорогой, обойдите музей по аллее со стороны сквера.
 
-Для быстрого старта нажмите «Ко входу в музей» на плане из миниатюры. [Утро у музея](https://wolfiejustfine.github.io/anapa-world/?view=museum&time=08:30) и [вечерний дождь](https://wolfiejustfine.github.io/anapa-world/?view=museum&time=21&weather=rain) показывают одну и ту же площадь. Клавиша E открывает рассказ. Подняться к двери можно по ступеням и боковому пандусу. Доступен экстерьер. На подсвеченных дорожках работает «Выбрать точку». Сдвигайте обзор правой кнопкой мыши в сторону города. На телефоне используйте два пальца.
+Для быстрого старта нажмите «Ко входу в музей» на плане из миниатюры. [Утро у музея](https://wolfiejustfine.github.io/anapa-history/?view=museum&time=08:30) и [вечерний дождь](https://wolfiejustfine.github.io/anapa-history/?view=museum&time=21&weather=rain) показывают одну и ту же площадь. Клавиша E открывает рассказ. Подняться к двери можно по ступеням и боковому пандусу. Доступен экстерьер. На подсвеченных дорожках работает «Выбрать точку». Сдвигайте обзор правой кнопкой мыши в сторону города. На телефоне используйте два пальца.
 
 ### Что удалось сверить
 
@@ -190,9 +194,9 @@
 
 В режиме «По карте» нажмите кнопку плана справа. Здесь доступны шесть пронумерованных мест и семь вариантов прогулки. Режим «По концепту» сохраняет художественные дома и две прежние прогулки.
 
-- [Тогда и сейчас](https://wolfiejustfine.github.io/anapa-world/?archive=1) открывает фотографии 2007 года. Перетяните разделитель или используйте стрелки на клавиатуре. Слева оригинал, справа вид, полученный при открытии из текущей 3D-сцены. При смене ракурса кадр рассчитывается заново. Освещение зависит от выбранного времени суток и погоды. Совмещение приблизительное. Расхождения между фото и моделью сами по себе не доказывают изменений на местности.
-- [Терраса](https://wolfiejustfine.github.io/anapa-world/?visit=terrace&time=20:20) и [зал кафе](https://wolfiejustfine.github.io/anapa-world/?visit=hall) доступны с плана, из карточки 2А и с прогулки у кафе. Осматривайтесь мышью или пальцем, ходите клавишами WASD или джойстиком. Нажмите E или кнопку внизу, чтобы сменить этаж. «Выйти из кафе» или Esc вернёт прежний ракурс. Маршрут и задания при визите приостанавливаются. В кафе работает фоторежим.
-- [Квест «Четыре маяка»](https://wolfiejustfine.github.io/anapa-world/?tour=four) идёт от кафе вдоль моря к башне, повороту на Крепостную и санаторию. Подойдите к очередной остановке на расстояние до семи метров по маршруту и нажмите «Ответить» вверху. Можно открыть рассказ, осмотреть достопримечательность и вернуться к вопросу. За ошибку даётся подсказка. Результат сохраняется до выхода из прогулки, завершения маршрута или перезагрузки.
+- [Тогда и сейчас](https://wolfiejustfine.github.io/anapa-history/?archive=1) открывает фотографии 2007 года. Перетяните разделитель или используйте стрелки на клавиатуре. Слева оригинал, справа вид, полученный при открытии из текущей 3D-сцены. При смене ракурса кадр рассчитывается заново. Освещение зависит от выбранного времени суток и погоды. Совмещение приблизительное. Расхождения между фото и моделью сами по себе не доказывают изменений на местности.
+- [Терраса](https://wolfiejustfine.github.io/anapa-history/?visit=terrace&time=20:20) и [зал кафе](https://wolfiejustfine.github.io/anapa-history/?visit=hall) доступны с плана, из карточки 2А и с прогулки у кафе. Осматривайтесь мышью или пальцем, ходите клавишами WASD или джойстиком. Нажмите E или кнопку внизу, чтобы сменить этаж. «Выйти из кафе» или Esc вернёт прежний ракурс. Маршрут и задания при визите приостанавливаются. В кафе работает фоторежим.
+- [Квест «Четыре маяка»](https://wolfiejustfine.github.io/anapa-history/?tour=four) идёт от кафе вдоль моря к башне, повороту на Крепостную и санаторию. Подойдите к очередной остановке на расстояние до семи метров по маршруту и нажмите «Ответить» вверху. Можно открыть рассказ, осмотреть достопримечательность и вернуться к вопросу. За ошибку даётся подсказка. Результат сохраняется до выхода из прогулки, завершения маршрута или перезагрузки.
 - В карточке кафе есть [меню заведения](https://cafemayachok.ru/), в карточке отеля — [описание и доступность номеров](https://hotels.tinkoff.ru/travel/hotels/new/hotels/1454027/). Открытие этих сайтов требует сети. Расписание и цены в приложение не встроены. Фото террасы, настила, ограждения и оформления зала смотрели на [странице кафе](https://cafe-mayachok-anapa.clients.site/#photos). Обмеров нет, меблировка, стойка и части фасада смоделированы приблизительно. Кафе находится на Верхней Набережной, 2А, отель на Крепостной, 1А, санаторий на Кирова, 2.
 
 ## Три истории берега
@@ -217,19 +221,19 @@ python -m http.server 8765 --bind 127.0.0.1
 
 | Ссылка относительно каталога | Результат |
 | --- | --- |
-| [Сутки за две минуты](https://wolfiejustfine.github.io/anapa-world/?time=18:00&clock=cycle) | Летний вечер, закат, ночь и рассвет в одной сцене |
-| [Закат у маяка](https://wolfiejustfine.github.io/anapa-world/?view=promenade&time=19:40) | Прогулка у моря в сумерках |
-| [Ночная набережная](https://wolfiejustfine.github.io/anapa-world/?time=23:00) | Свет маяка и фонари с высоты |
-| [Ночной дождь](https://wolfiejustfine.github.io/anapa-world/?time=22:00&weather=rain&view=promenade) | Дождь и отражения на мокрой дорожке |
-| [Автоматическая погода](https://wolfiejustfine.github.io/anapa-world/?weather=auto&clock=cycle) | Независимые циклы времени и погоды |
-| [Миниатюра](https://wolfiejustfine.github.io/anapa-world/?view=miniature) | Высокая камера со стороны моря |
-| [Прогулка](https://wolfiejustfine.github.io/anapa-world/?view=promenade) | Выход у велосипеда |
-| [План квартала](https://wolfiejustfine.github.io/anapa-world/?layout=geo&map=1) | Север вверху, двор маяка, сравнение плана и крыш |
-| [По концепту](https://wolfiejustfine.github.io/anapa-world/?layout=art) | Художественная версия с прежней камерой |
-| [Обзор по карте](https://wolfiejustfine.github.io/anapa-world/?layout=geo) | Набережная, обрыв и кварталы по данным OpenStreetMap |
-| [Прогулка по карте](https://wolfiejustfine.github.io/anapa-world/?layout=geo&view=promenade) | Та же планировка с высоты глаз |
-| [Обзор без интерфейса](https://wolfiejustfine.github.io/anapa-world/?view=miniature&clean=1) | Чистый кадр для съёмки |
-| [Прогулка без интерфейса](https://wolfiejustfine.github.io/anapa-world/?view=promenade&clean=1) | Чистый кадр от первого лица |
+| [Сутки за две минуты](https://wolfiejustfine.github.io/anapa-history/?time=18:00&clock=cycle) | Летний вечер, закат, ночь и рассвет в одной сцене |
+| [Закат у маяка](https://wolfiejustfine.github.io/anapa-history/?view=promenade&time=19:40) | Прогулка у моря в сумерках |
+| [Ночная набережная](https://wolfiejustfine.github.io/anapa-history/?time=23:00) | Свет маяка и фонари с высоты |
+| [Ночной дождь](https://wolfiejustfine.github.io/anapa-history/?time=22:00&weather=rain&view=promenade) | Дождь и отражения на мокрой дорожке |
+| [Автоматическая погода](https://wolfiejustfine.github.io/anapa-history/?weather=auto&clock=cycle) | Независимые циклы времени и погоды |
+| [Миниатюра](https://wolfiejustfine.github.io/anapa-history/?view=miniature) | Высокая камера со стороны моря |
+| [Прогулка](https://wolfiejustfine.github.io/anapa-history/?view=promenade) | Выход у велосипеда |
+| [План квартала](https://wolfiejustfine.github.io/anapa-history/?layout=geo&map=1) | Север вверху, двор маяка, сравнение плана и крыш |
+| [По концепту](https://wolfiejustfine.github.io/anapa-history/?layout=art) | Художественная версия с прежней камерой |
+| [Обзор по карте](https://wolfiejustfine.github.io/anapa-history/?layout=geo) | Набережная, обрыв и кварталы по данным OpenStreetMap |
+| [Прогулка по карте](https://wolfiejustfine.github.io/anapa-history/?layout=geo&view=promenade) | Та же планировка с высоты глаз |
+| [Обзор без интерфейса](https://wolfiejustfine.github.io/anapa-history/?view=miniature&clean=1) | Чистый кадр для съёмки |
+| [Прогулка без интерфейса](https://wolfiejustfine.github.io/anapa-history/?view=promenade&clean=1) | Чистый кадр от первого лица |
 
 Параметры также работают после имени автономного HTML. Уберите clean=1, чтобы вернуть кнопки.
 
