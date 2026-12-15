@@ -1,6 +1,20 @@
 (() => {
   'use strict';
-  const route=anapaWeb.stanitsa, stops=route.stops;
+  const routes={
+    stanitsa:Object.assign(anapaWeb.stanitsa,{key:'stanitsa',title:'Станица Анапская',prefix:'st'}),
+    supsekh:Object.assign(anapaWeb.supsekh,{key:'supsekh',title:'Супсех',prefix:'su'})
+  };
+  let route, stops, jump;
+  function selectRoute(next){
+    if(next===route)return;
+    route=next;
+    stops=next.stops;
+    $('stanitsaTitle').textContent=next.title;
+    $('stPick').replaceChildren();
+    $('stProgress').replaceChildren();
+    $('stProgress').style.setProperty('--count',stops.length);
+    jump=stops.map(makeJump);
+  }
   const $=id=>document.getElementById(id);
   const dlg=$('stanitsa');
   dlg.innerHTML=`
@@ -40,26 +54,27 @@
   let current=0, version=0, toast, origin=null;
   function setUrl(stop){
     const url=new URL(location.href);
-    if(stop)url.searchParams.set('stanitsa',stop.slug);
-    else url.searchParams.delete('stanitsa');
+    for(const key in routes)url.searchParams.delete(key);
+    if(stop)url.searchParams.set(route.key,stop.slug);
     try{history.replaceState(history.state,'',url)}catch{}
   }
-  const jump=stops.map((stop,i)=>{
-    const title=stop.year+' · '+stop.title;
+  function makeJump(stop,i){
+    const title=(stop.period||stop.year)+' · '+stop.title;
     $('stPick').add(new Option(title,String(i)));
     const b=document.createElement('button');
     b.type='button'; b.title=title; b.setAttribute('aria-label',title);
     b.onclick=()=>go(i);
     $('stProgress').append(b);
     return b;
-  });
+  }
   async function go(index){
     if(index<0||index>=stops.length)return;
     const token=++version;
     current=index;
     const s=stops[index];
     $('stToast').hidden=true;
-    $('stDate').textContent=s.year;
+    $('stDate').textContent=s.period||s.year;
+    $('stDate').classList.toggle('period',!!s.period);
     $('stCount').textContent='Остановка '+(index+1)+' из '+stops.length;
     $('stPick').value=String(index);
     $('stName').textContent=s.title;
@@ -84,8 +99,8 @@
     const img=new Image(), status=$('stLoading');
     status.hidden=false;status.textContent='Загружаем вид…';
     $('stPicture').replaceChildren();
-    img.alt=s.title+', '+s.year+' год. Иллюстрация из 3D-карты.';
-    img.src='st-'+s.slug+'.jpg';
+    img.alt=s.title+', '+(s.period||s.year+' год')+'. Иллюстрация из 3D-карты.';
+    img.src=route.prefix+'-'+s.slug+'.jpg';
     try{
       await img.decode();
       if(token!==version)return;
@@ -97,14 +112,15 @@
       status.replaceChildren('Кадр не загрузился. ',b);
     }
   }
-  route.open=(i=0,button=null)=>{
+  for(const entry of Object.values(routes))entry.open=(i=0,button=null)=>{
     if(dlg.open)return;
+    selectRoute(entry);
     origin=button||document.activeElement;
     $('seaPreview').pause();
     go(i);
     dlg.showModal();
   };
-  document.querySelectorAll('.stanitsaOpen').forEach(b=>b.onclick=()=>route.open(0,b));
+  document.querySelectorAll('.stanitsaOpen').forEach(b=>b.onclick=()=>routes[b.dataset.route||'stanitsa'].open(0,b));
   $('stPick').onchange=e=>go(+e.target.value);
   $('stExit').onclick=()=>dlg.close();
   $('stNext').onclick=()=>current===stops.length-1?dlg.close():go(current+1);
@@ -117,7 +133,7 @@
   dlg.addEventListener('close',()=>{
     version++;setUrl(null);
     if(origin){
-      const fallback=$('pagesTour').hidden?$('stCover'):$('stLite');
+      const fallback=$(route.prefix+($('pagesTour').hidden?'Cover':'Lite'));
       (origin!==document.body&&origin.getClientRects().length?origin:fallback).focus({preventScroll:true});
     }
   });
@@ -144,7 +160,7 @@
     touch=null;
   },{passive:true});
   $('stLink').onclick=async()=>{
-    const url=new URL(location.pathname,location.href);url.searchParams.set('stanitsa',stops[current].slug);
+    const url=new URL(location.pathname,location.href);url.searchParams.set(route.key,stops[current].slug);
     const token=version;
     try{
       await navigator.clipboard.writeText(url.href);
@@ -153,7 +169,10 @@
       clearTimeout(toast);toast=setTimeout(()=>{box.hidden=true},2000);
     }catch{if(token===version)window.prompt('Скопируйте ссылку',url.href)}
   };
-  const id=new URL(location.href).searchParams.get('stanitsa');
-  const start=stops.findIndex(s=>s.slug===id);
-  if(start>=0&&!$('epochs').open)route.open(start);
+  const params=new URL(location.href).searchParams;
+  if(!$('epochs').open)for(const entry of Object.values(routes)){
+    const slug=params.get(entry.key);
+    const start=entry.stops.findIndex(s=>s.slug===slug);
+    if(start>=0){entry.open(start);break}
+  }
 })();

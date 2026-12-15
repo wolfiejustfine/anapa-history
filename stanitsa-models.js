@@ -1,6 +1,6 @@
 // Architectural illustrations, all dimensions in the existing model grid.
 // Batch each site's repeated shapes so a close view does not add a draw call per window.
-anapaWeb.stanitsa.build = function({T, group, alt, mat, solid, unit}) {
+anapaWeb.stanitsa.build = function({T, group, alt, mat, solid, unit, villageLots}) {
   const block = unit, rod = new T.CylinderGeometry(1,1,1,12), leaf = new T.IcosahedronGeometry(1,0);
   const wedge = new T.BufferGeometry();
   // Prism under the two roof planes.
@@ -13,10 +13,10 @@ anapaWeb.stanitsa.build = function({T, group, alt, mat, solid, unit}) {
   const ivory=0xffeed0, plaster=0xe6c188, sea=0x326064, pane=0x405e66, tile=0x934635, brick=0xab5b42;
   const wood=0x825132, dark=0x523d2e, stone=0x9e927e, sage=0x77873d, grey=0xbeb9ab;
   const paint=mat(0xffffff), transform=new T.Object3D();
-  for(const lot of this.lots) {
+  for(const lot of villageLots) {
     const {id,x,y,year,height,angle,toYear}=lot;
     const w=id==='anStadium'?44:lot.w, d=id==='anStadium'?68:lot.d;
-    const floor=({anGather:.66,anAid:.62,anStadium:1.28,anDK:.26,anMem:.23})[id]||.44;
+    const floor=({suHouses:.72,suGarden:.57,suVines:.53,suEstate:.49,suStore:.57,suMusic:.49,anGather:.66,anAid:.62,anStadium:1.28,anDK:.26,anMem:.23})[id]||.44;
     const g=group(x,y,floor,year,id);
     g.userData.until=toYear?toYear+1:1992;
     g.rotation.y=-angle;
@@ -99,6 +99,11 @@ anapaWeb.stanitsa.build = function({T, group, alt, mat, solid, unit}) {
     function fence(x,z,n){
       for(let i=0;i<=n;i++)B(x+i,z,.54,.11,.103,1.08,wood);
       for(let h of [.31,.79])B(x+n*.5,z,h,n,.12,.13,wood);
+    }
+    if(lot.hub==='su'){
+      anapaWeb.supsekh.buildLot(lot,{B,R,O,part,ring,sign,house,windowAt,entry,tree,person,hedge,bench,fence});
+      finish();
+      continue;
     }
     B(0,0,-1.24,w,d,2.44,id==='anStadium'?0x9c5e40:0x95816a);
     B(0,0,-.045,w-.1,d-.1,.095,id==='anMem'?0xb7af9a:id==='anStadium'?0xae6949:0xc2ad87);

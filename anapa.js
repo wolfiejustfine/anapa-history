@@ -1728,7 +1728,8 @@ const cats={town:['Город',ink],north:['Посёлки','#34613e'],pp:['Пи
 const layers=new Set(Object.keys(cats)),dict=new Map(DATA.events.map(a=>[a.id,a])),av=new Map(R.avenue.records.map(a=>[a.id,a])),north=R.north.sites;
 const LAND=anapaWeb.urban;
 const district=anapaWeb.district;
-const stanitsa=anapaWeb.stanitsa;
+const stanitsa=anapaWeb.stanitsa, supsekh=anapaWeb.supsekh;
+const villageLots=stanitsa.lots.concat(supsekh.lots);
 const stationStop=id=>stanitsa.stops.findIndex(stop=>stop.id===id);
 const EARLY=anapaWeb.early;
 const T=THREE;
@@ -2315,7 +2316,7 @@ solid(wallsGeo,rock,floor,false);
  const customPlots=[...seasonsWithMesh,...peakLots,...lateLots];
  const oldPlots=[...oldWalk,...resortViews.filter(v=>v.form&&!oldById.has(v.id))];
  function oldPlot(x,y,r,early){
-  if(x < -130 && x > -340 && y < -1350 && y > -1760)for(const v of stanitsa.lots){
+  if((x < -130 && x > -340 && y < -1350 && y > -1760)||(x>1240 && x<1470 && y< -1020 && y> -1440))for(const v of villageLots){
    if((v.year<1945)!==early || v.id==='anGather' || v.id==='anMem' && !r)continue;
    const c=cos(v.angle),s=sin(v.angle),u=(x-v.x)*c+(y-v.y)*s,z=(y-v.y)*c-(x-v.x)*s;
    if(v.id==='anMem' && r && Math.abs(u)<2.6+r && z>=6 && z<19)return v.year;
@@ -3081,7 +3082,7 @@ for(let [key,from,until,w,d] of [['push',1942,1945,13,6]]){
  for(let i=0;i<14;i++)box(g,(rnd()-.5)*w,(rnd()-.5)*d,.45,1.41,.7,.5,0x9a8a78,rnd()*pi)
 }
 
- stanitsa.build({T, group, alt, mat, solid, unit});
+ stanitsa.build({T, group, alt, mat, solid, unit, villageLots});
  // Early district landmarks.
 let sails;
 for(let a of district.landmarks){
@@ -8378,7 +8379,7 @@ function rebuild(){
  return {...a,cat,more,addr:v?.place||(p?'Пионерский проспект, '+p.address:e?.address||a.location),name:v?.name||a.label||a.title,links:[...new Set([a.event,...(v?.events||[]),...more.flatMap(t=>t.events),...DATA.events.filter(t=>t.modelPoint===a.id).map(t=>t.id)])].map(i=>dict.get(i)).filter(Boolean).sort((a,b)=>a.date.localeCompare(b.date))};
  });
  if(year<1945){
- for(let a of stanitsa.lots)if(a.year<=year&&a.toYear>=year){
+ for(let a of villageLots)if(a.year<=year&&a.toYear>=year){
  sites.push({...a,links:a.events.map(id=>dict.get(id))})
  }
  for(let a of district.landmarks)if(a.year<=year){
@@ -8788,9 +8789,11 @@ function card(a){
   const pos=a.id==='an12'?stationStop('anStadium'):Math.max(0,stationStop(a.id));
   button(panel,'Прогулка по станице →',()=>stanitsa.open(pos),'visitA')
  }
+ const suStop=supsekh.stops.findIndex(v=>v.id===a.id);
+ if(a.id==='su'||suStop>=0)button(panel,'Прогулка по Супсеху →',()=>supsekh.open(Math.max(0,suStop)),'visitA');
  if(a.undated)write('small','Годы существования не установлены');
  if(a.addr&&a.addr!==title)write('small',a.addr);
- if(h&&!a.bg)write('p',a.year+' г. · '+(a.floors?'Этажей — '+a.floors:'Этажность уточняется')+' · '+a.basis);
+ if(h&&!a.bg&&!a.areaOnly)write('p',a.year+' г. · '+(a.floors?'Этажей — '+a.floors:'Этажность уточняется')+' · '+a.basis);
  if(a.bg)write('p','Год постройки не установлен');
  if(a.traceNo&&year===1941){
   button(panel,'Снимок 1941 года',()=>{seasonWalk(a.x>600?10:a.y>520?11:9,1941,false,true);film=5;$('cardA').querySelector('[data-film="5"]').click()},'visitA')
@@ -14198,6 +14201,7 @@ function showSheetCF(type){
  for(const id of ['cfTop','cfPlayer','cfCover','cvPanel'])$(id).inert=true;
  if(type==='index'){
   $('cfName').textContent='Главы экскурсии';
+  button(p,'По Супсеху · 12 остановок →',()=>{hideSheetCF(false);supsekh.open(0)},'cfLink');
   button(p,'По станице Анапской · 12 остановок →',()=>{hideSheetCF(false);stanitsa.open(0)},'cfLink');
   for(const [j,v]of shotsCF.entries()){
    const c=chaptersCF[v.chapter];
@@ -14526,8 +14530,8 @@ $('epochs')?.addEventListener('close',()=>{
 
 initGl();new ResizeObserver(resize).observe(G);change(1989,false);resize();
 restoreCF();
-stanitsa.has3D=()=>!!city3;
-stanitsa.showOnMap=stop=>{
+stanitsa.has3D=supsekh.has3D=()=>!!city3;
+stanitsa.showOnMap=supsekh.showOnMap=stop=>{
  if(cine.on)leaveCF();
  takeControl();closePanel();change(stop.year,false);
  const spot=get(stop.id);

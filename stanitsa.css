@@ -1,26 +1,26 @@
 .stPair{display:flex;align-items:end;gap:12px}
-#allMap #cinema #stCover,#allMap #pagesTour .seaChoices #stLite{
+#allMap #cinema :is(#stCover,#suCover),#allMap #pagesTour .seaChoices :is(#stLite,#suLite){
  color:#fff5da;background:#0d2a3cb8;border:1px solid #ffe6b98c;border-radius:35px;
  min-height:54px;padding:12px 20px;gap:12px;font-weight:500;white-space:nowrap
 }
-#allMap #pagesTour .seaChoices #stLite{padding:10px 15px;min-height:44px}
-#allMap #cinema #stCover:hover,#allMap #pagesTour .seaChoices #stLite:hover{background:#22475a}
-#allMap #cinema #stCover svg{color:#ffdc94;width:18px}
+#allMap #pagesTour .seaChoices :is(#stLite,#suLite){padding:10px 15px;min-height:44px}
+#allMap #cinema :is(#stCover,#suCover):hover,#allMap #pagesTour .seaChoices :is(#stLite,#suLite):hover{background:#22475a}
+#allMap #cinema :is(#stCover,#suCover) svg{color:#ffdc94;width:18px}
 @media(max-width:850px),(max-aspect-ratio:4/5){
- #stCover span span{display:none}
- #allMap #cinema #stCover{padding:9px 13px;font-size:14px;gap:5px}
+ :is(#stCover,#suCover) span span{display:none}
+ #allMap #cinema :is(#stCover,#suCover){padding:9px 13px;font-size:14px;gap:5px}
 }
 @media(max-width:730px),(max-aspect-ratio:4/5){
- #allMap #cinema #stCover{min-height:48px}
+ #allMap #cinema :is(#stCover,#suCover){min-height:48px}
  .stPair{gap:7px}
 }
 @media(max-width:405px){
- #allMap #cinema #stCover svg{display:none}
- #allMap #cinema #stCover{padding:8px 11px}
+ #allMap #cinema :is(#stCover,#suCover) svg{display:none}
+ #allMap #cinema :is(#stCover,#suCover){padding:8px 11px}
  #allMap #cinema #cfBegin{padding-inline:13px;font-size:14px;gap:6px}
 }
 @media(max-height:550px) and (min-width:501px){
- #allMap #cinema #stCover{min-height:36px;font-size:14px;padding:7px 12px}
+ #allMap #cinema :is(#stCover,#suCover){min-height:36px;font-size:14px;padding:7px 12px}
 }
 #stanitsa {
  --cream:#ffefcf;--gold:#ffdf9f;--pad:clamp(16px,2.1vw,30px);
@@ -64,7 +64,7 @@
 #stanitsa #stExplore{margin:18px 0 0;width:100%;font-size:14px;color:var(--gold);border-color:#ffdf9f6b}
 #stExplore span{margin-left:5px}
 #stanitsa .stNav{padding:14px var(--pad) 8px;gap:20px;border-top:1px solid #fff4d824}
-#stanitsa #stProgress{flex:1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:center}
+#stanitsa #stProgress{flex:1;display:grid;grid-template-columns:repeat(var(--count,12),minmax(0,1fr));align-items:center}
 #stanitsa #stProgress button{padding:0 3px;border:0;border-radius:0;height:36px;background:none}
 #stanitsa #stProgress button::before{content:'';display:block;height:3px;border-radius:2px;background:#ffffff3d}
 #stanitsa #stProgress .seen::before{background:#b4925b}
@@ -142,3 +142,35 @@
 }
 #stanitsa button,#stanitsa select,#stanitsa summary,#stanitsa a{touch-action:manipulation}
 #stanitsa #stSources summary{min-height:34px;padding-block:7px}
+
+#cfBegin .stShort{display:none}
+#stDate.period{font-size:clamp(25px,3vw,42px)}
+@media(max-width:1100px){
+ #allMap #cinema :is(#stCover,#suCover) svg{display:none}
+ #allMap #cinema :is(#stCover,#suCover){padding-inline:15px}
+}
+@media(max-width:560px){
+ #cfBegin .stShort{display:inline}
+ #cfBegin .stLong{display:none}
+ #allMap #cinema #cfBegin{font-size:14px;gap:6px;padding-inline:14px}
+ #allMap #cinema :is(#stCover,#suCover){font-size:14px;padding-inline:12px}
+ #stFrame .stStamp:has(.period){gap:7px;flex-wrap:wrap}
+ #stDate.period{font-size:23px}
+}
+@media(max-width:365px){
+ #allMap #cinema #cfBegin svg{display:none}
+ #allMap #cinema #cfBegin,#allMap #cinema :is(#stCover,#suCover){padding-inline:9px;font-size:13px}
+ .stPair{gap:5px}
+}
+
+/* Keep the two walks together in the fallback cover even in the narrow desktop column. */
+#pagesTour .seaIntro{container-type:inline-size;min-width:0}
+#pagesTour .seaChoices{display:grid;grid-template-columns:1.18fr 1fr;max-width:418px}
+#allMap #pagesTour .seaChoices button:is(#stLite,#suLite,#epochLite,#anapaArchive){padding-inline:7px;gap:6px;min-height:44px;min-width:0}
+#pagesTour .stNarrow{display:none}
+@container(max-width:335px){
+ #pagesTour .seaChoices{gap:7px;grid-template-columns:1.14fr 1fr}
+ #pagesTour .stFull,#pagesTour .seaChoices button [aria-hidden=true]{display:none}
+ #pagesTour .stNarrow{display:inline}
+ #allMap #pagesTour .seaChoices button:is(#stLite,#suLite,#epochLite,#anapaArchive){font-size:13px;padding-inline:5px}
+}
