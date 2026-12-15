@@ -2,6 +2,7 @@
   'use strict';
   const routes={
     stanitsa:Object.assign(anapaWeb.stanitsa,{key:'stanitsa',title:'Станица Анапская',prefix:'st'}),
+    tsibanobalka:Object.assign(anapaWeb.tsibanobalka,{key:'tsibanobalka',title:'Цибанобалка',prefix:'cy'}),
     supsekh:Object.assign(anapaWeb.supsekh,{key:'supsekh',title:'Супсех',prefix:'su'})
   };
   let route, stops, jump;
@@ -29,6 +30,7 @@
     <div class="stBody">
       <div id="stFrame">
         <div id="stPicture"></div>
+        <button type="button" id="stChange" hidden></button>
         <div class="stStamp"><span id="stDate"></span>3D-реконструкция</div>
         <div id="stLoading" role="status"></div>
       </div>
@@ -51,7 +53,7 @@
     </div>
     <div id="stCredit">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · OpenFreeMap · Terrain Tiles</div>
     <div id="stToast" role="status" hidden></div>`;
-  let current=0, version=0, toast, origin=null;
+  let current=0, version=0, toast, origin=null, daylight=false;
   function setUrl(stop){
     const url=new URL(location.href);
     for(const key in routes)url.searchParams.delete(key);
@@ -73,6 +75,10 @@
     current=index;
     const s=stops[index];
     $('stToast').hidden=true;
+    const action=$('stChange');
+    action.hidden=true;
+    action.onclick=null;
+    daylight=false;
     $('stDate').textContent=s.period||s.year;
     $('stDate').classList.toggle('period',!!s.period);
     $('stCount').textContent='Остановка '+(index+1)+' из '+stops.length;
@@ -106,6 +112,25 @@
       if(token!==version)return;
       $('stPicture').replaceChildren(img);
       status.hidden=true;
+      if(s.compare){
+        action.textContent='Сравнить 1971 и 1974 ↔';
+        action.hidden=false;
+        action.onclick=()=>$('epochs').showPlace(s.compare,action);
+      }else if(s.daylight){
+        const day=new Image();
+        day.alt='Днём. '+img.alt;
+        day.src=route.prefix+'-'+s.slug+'-day.jpg';
+        day.decode().then(()=>{
+          if(version!==token)return;
+          action.hidden=false;
+          action.textContent='Показать днём ☀';
+          action.onclick=()=>{
+            daylight=!daylight;
+            $('stPicture').replaceChildren(daylight?day:img);
+            action.textContent=daylight?'Показать вечером ☾':'Показать днём ☀';
+          };
+        }).catch(()=>{ /* The primary view remains available. */ });
+      }
     } catch{
       if(token!==version)return;
       const b=document.createElement('button');b.textContent='Повторить';b.onclick=()=>go(index);
@@ -128,7 +153,8 @@
   $('stExplore').onclick=()=>{
     origin=null;
     dlg.close();
-    route.showOnMap(stops[current]);
+    const stop=stops[current];
+    route.showOnMap(daylight?{...stop,hour:stop.daylight}:stop);
   };
   dlg.addEventListener('close',()=>{
     version++;setUrl(null);
@@ -151,7 +177,7 @@
   },true);
   let touch;
   $('stFrame').addEventListener('touchstart',e=>{
-    touch=e.touches.length===1?e.touches[0]:null;
+    touch=!e.target.closest('button')&&e.touches.length===1?e.touches[0]:null;
   },{passive:true});
   $('stFrame').addEventListener('touchend',e=>{
     if(!touch)return;

@@ -1,27 +1,3 @@
-.stPair{display:flex;align-items:end;gap:12px}
-#allMap #cinema :is(#stCover,#suCover),#allMap #pagesTour .seaChoices :is(#stLite,#suLite){
- color:#fff5da;background:#0d2a3cb8;border:1px solid #ffe6b98c;border-radius:35px;
- min-height:54px;padding:12px 20px;gap:12px;font-weight:500;white-space:nowrap
-}
-#allMap #pagesTour .seaChoices :is(#stLite,#suLite){padding:10px 15px;min-height:44px}
-#allMap #cinema :is(#stCover,#suCover):hover,#allMap #pagesTour .seaChoices :is(#stLite,#suLite):hover{background:#22475a}
-#allMap #cinema :is(#stCover,#suCover) svg{color:#ffdc94;width:18px}
-@media(max-width:850px),(max-aspect-ratio:4/5){
- :is(#stCover,#suCover) span span{display:none}
- #allMap #cinema :is(#stCover,#suCover){padding:9px 13px;font-size:14px;gap:5px}
-}
-@media(max-width:730px),(max-aspect-ratio:4/5){
- #allMap #cinema :is(#stCover,#suCover){min-height:48px}
- .stPair{gap:7px}
-}
-@media(max-width:405px){
- #allMap #cinema :is(#stCover,#suCover) svg{display:none}
- #allMap #cinema :is(#stCover,#suCover){padding:8px 11px}
- #allMap #cinema #cfBegin{padding-inline:13px;font-size:14px;gap:6px}
-}
-@media(max-height:550px) and (min-width:501px){
- #allMap #cinema :is(#stCover,#suCover){min-height:36px;font-size:14px;padding:7px 12px}
-}
 #stanitsa {
  --cream:#ffefcf;--gold:#ffdf9f;--pad:clamp(16px,2.1vw,30px);
  padding:0;width:min(1240px,96vw);max-width:unset;max-height:96vh;max-height:96dvh;
@@ -143,34 +119,60 @@
 #stanitsa button,#stanitsa select,#stanitsa summary,#stanitsa a{touch-action:manipulation}
 #stanitsa #stSources summary{min-height:34px;padding-block:7px}
 
+.stPair{display:grid;grid-template-columns:max-content max-content;gap:12px;align-items:end;justify-content:start}
+#cfIntro #cfMeta{grid-column:1/-1;margin:0 0 0 4px}
+#cfIntro .cyTrips{display:flex;gap:9px}
 #cfBegin .stShort{display:none}
-#stDate.period{font-size:clamp(25px,3vw,42px)}
-@media(max-width:1100px){
- #allMap #cinema :is(#stCover,#suCover) svg{display:none}
- #allMap #cinema :is(#stCover,#suCover){padding-inline:15px}
+#allMap #cinema .cyTrips .stanitsaOpen,#allMap #pagesTour .seaChoices .stanitsaOpen{
+ color:#fff5da;background:#0d2a3cb8;border:1px solid #ffe6b98c;border-radius:35px;
+ min-height:54px;padding:12px 17px;gap:9px;font-weight:500;white-space:nowrap
 }
-@media(max-width:560px){
+#allMap #cinema .cyTrips .stanitsaOpen:hover,#allMap #pagesTour .seaChoices .stanitsaOpen:hover{background:#22475a}
+#allMap #cinema .cyTrips svg{color:#ffdc94;width:18px}
+@media(max-width:1199px){
+ #allMap #cinema .cyTrips svg,#stCover span span{display:none}
+ #allMap #cinema .cyTrips .stanitsaOpen{padding-inline:15px}
+}
+@media(max-width:830px),(max-aspect-ratio:4/5){
  #cfBegin .stShort{display:inline}
- #cfBegin .stLong{display:none}
- #allMap #cinema #cfBegin{font-size:14px;gap:6px;padding-inline:14px}
- #allMap #cinema :is(#stCover,#suCover){font-size:14px;padding-inline:12px}
- #stFrame .stStamp:has(.period){gap:7px;flex-wrap:wrap}
- #stDate.period{font-size:23px}
+ #cfBegin .stLong,#allMap #cinema .cyTrips svg,#stCover span span{display:none}
+ #allMap #cinema .cyTrips .stanitsaOpen{padding:9px 13px;font-size:14px;min-height:48px}
+ #allMap #cinema #cfBegin{font-size:14px;gap:6px;padding-inline:14px;min-height:48px}
+ .stPair,#cfIntro .cyTrips{gap:7px}
+}
+@media(max-width:600px){
+ .stPair{grid-template-columns:max-content 1fr}
+ #cfIntro .cyTrips{grid-area:2/1/3/3;gap:6px}
+ #cfIntro #cfMeta{grid-area:1/2/2/3;margin:0 0 15px 3px;font-size:12px;letter-spacing:0}
+ #allMap #cinema .cyTrips .stanitsaOpen{min-height:44px;padding-inline:12px}
 }
 @media(max-width:365px){
  #allMap #cinema #cfBegin svg{display:none}
- #allMap #cinema #cfBegin,#allMap #cinema :is(#stCover,#suCover){padding-inline:9px;font-size:13px}
- .stPair{gap:5px}
+ #allMap #cinema #cfBegin,#allMap #cinema .cyTrips .stanitsaOpen{font-size:13px;padding-inline:9px}
+ #cfIntro #cfMeta{font-size:11px}
 }
-
-/* Keep the two walks together in the fallback cover even in the narrow desktop column. */
+@media(max-height:550px) and (min-width:501px){
+ #allMap #cinema #cfBegin,#allMap #cinema .cyTrips .stanitsaOpen{min-height:36px;font-size:14px;padding:7px 12px}
+ .stPair{row-gap:5px}
+ #cfIntro #cfMeta{margin-bottom:0}
+}
+#stanitsa #stChange{position:absolute;top:12px;right:12px;z-index:4;display:inline-flex;align-items:center;background:#0b283ae8;color:#fff4d6;border:1px solid #ffdf9a99;border-radius:24px;padding:9px 15px;font-size:14px;min-height:40px}
+#stanitsa #stChange:hover{background:#16425b}
+#stanitsa #stChange[hidden]{display:none}
+#stDate.period{font-size:clamp(25px,3vw,42px)}
+@media(max-width:560px){
+ #stFrame .stStamp:has(.period){gap:7px;flex-wrap:wrap}
+ #stDate.period{font-size:23px}
+ #stanitsa #stChange{top:6px;right:6px;font-size:12px;min-height:36px;padding:6px 12px}
+}
 #pagesTour .seaIntro{container-type:inline-size;min-width:0}
-#pagesTour .seaChoices{display:grid;grid-template-columns:1.18fr 1fr;max-width:418px}
-#allMap #pagesTour .seaChoices button:is(#stLite,#suLite,#epochLite,#anapaArchive){padding-inline:7px;gap:6px;min-height:44px;min-width:0}
-#pagesTour .stNarrow{display:none}
-@container(max-width:335px){
+#pagesTour .seaChoices{display:grid;grid-template-columns:1.18fr 1fr;max-width:430px}
+#pagesTour .cyTrips{grid-column:1/-1;display:grid;grid-template-columns:1fr .83fr 1.23fr;gap:7px}
+#allMap #pagesTour .seaChoices button:is(.stanitsaOpen,#epochLite,#anapaArchive){padding-inline:6px;gap:6px;min-height:44px;min-width:0}
+#pagesTour .stFull,#pagesTour .cyTrips button [aria-hidden=true]{display:none}
+#pagesTour .stNarrow{display:inline}
+@container(max-width:355px){
  #pagesTour .seaChoices{gap:7px;grid-template-columns:1.14fr 1fr}
- #pagesTour .stFull,#pagesTour .seaChoices button [aria-hidden=true]{display:none}
- #pagesTour .stNarrow{display:inline}
- #allMap #pagesTour .seaChoices button:is(#stLite,#suLite,#epochLite,#anapaArchive){font-size:13px;padding-inline:5px}
+ #pagesTour .seaChoices button [aria-hidden=true]{display:none}
+ #allMap #pagesTour .seaChoices button:is(.stanitsaOpen,#epochLite,#anapaArchive){font-size:13px;padding-inline:4px}
 }

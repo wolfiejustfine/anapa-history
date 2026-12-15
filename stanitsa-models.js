@@ -1,6 +1,6 @@
 // Architectural illustrations, all dimensions in the existing model grid.
 // Batch each site's repeated shapes so a close view does not add a draw call per window.
-anapaWeb.stanitsa.build = function({T, group, alt, mat, solid, unit, villageLots}) {
+anapaWeb.stanitsa.build = function({T, group, alt, mat, solid, unit, villageLots, lanternBatch, lightsAtNight}) {
   const block = unit, rod = new T.CylinderGeometry(1,1,1,12), leaf = new T.IcosahedronGeometry(1,0);
   const wedge = new T.BufferGeometry();
   // Prism under the two roof planes.
@@ -16,7 +16,7 @@ anapaWeb.stanitsa.build = function({T, group, alt, mat, solid, unit, villageLots
   for(const lot of villageLots) {
     const {id,x,y,year,height,angle,toYear}=lot;
     const w=id==='anStadium'?44:lot.w, d=id==='anStadium'?68:lot.d;
-    const floor=({suHouses:.72,suGarden:.57,suVines:.53,suEstate:.49,suStore:.57,suMusic:.49,anGather:.66,anAid:.62,anStadium:1.28,anDK:.26,anMem:.23})[id]||.44;
+    const floor=lot.floor||({suHouses:.72,suGarden:.57,suVines:.53,suEstate:.49,suStore:.57,suMusic:.49,anGather:.66,anAid:.62,anStadium:1.28,anDK:.26,anMem:.23})[id]||.44;
     const g=group(x,y,floor,year,id);
     g.userData.until=toYear?toYear+1:1992;
     g.rotation.y=-angle;
@@ -99,6 +99,12 @@ anapaWeb.stanitsa.build = function({T, group, alt, mat, solid, unit, villageLots
     function fence(x,z,n){
       for(let i=0;i<=n;i++)B(x+i,z,.54,.11,.103,1.08,wood);
       for(let h of [.31,.79])B(x+n*.5,z,h,n,.12,.13,wood);
+    }
+    if(lot.hub==='cy'){
+      anapaWeb.tsibanobalka.buildLot(lot,{B,R,O,part,ring,sign,house,windowAt,entry,tree,person,hedge,bench,fence,
+        g,T,solid,unit,lanternBatch,lightsAtNight});
+      finish();
+      continue;
     }
     if(lot.hub==='su'){
       anapaWeb.supsekh.buildLot(lot,{B,R,O,part,ring,sign,house,windowAt,entry,tree,person,hedge,bench,fence});

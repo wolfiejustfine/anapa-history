@@ -11,6 +11,9 @@
       note:'Среди деревьев видна красная крыша. Переведите разделитель влево, чтобы рассмотреть ступенчатые террасы «Паруса».' },
     { key:'district', label:'Кварталы', title:'Жилые кварталы', years:[1960,1991], split:45,
       note:'Найдите дорожку между деревьями в центре кадра. К 1991 году вдоль неё выстроились многоэтажные дома с цветными балконами.' },
+    { key:'factory', label:'Фабрика', title:'Витязевская птицефабрика', years:[1971,1974], split:48,
+      images:['cy-build.jpg','cy-factory.jpg'],
+      note:'Цибанобалка. В июле 1971 года началась стройка, в 1974-м фабрику ввели в эксплуатацию. План корпусов условный.' },
     { key:'bay', label:'Бухта', title:'Анапская бухта', years:[1913,1986], split:50,
       note:'С высоты видно, как уплотнилась сетка улиц. У воды легче всего заметить разницу по очертаниям порта и причалов.' }
   ];
@@ -46,6 +49,7 @@
     active = place;
     feedback.hidden = true;
     setUrl(place.key);
+    stage.classList.toggle('epochFarm',place.key==='factory');
     byId('epochTitle').textContent = place.title;
     byId('epochNote').textContent = place.note;
     before.textContent = place.years[0];
@@ -53,12 +57,12 @@
     buttons.forEach((b, i) => b.setAttribute('aria-pressed', String(places[i] === place)));
     divide(place.split);
     stage.setAttribute('aria-busy','true');
-    status.textContent = 'Загружаем виды города…';
+    status.textContent = 'Загружаем кадры…';
     status.hidden = false;
-    const pair = place.years.map(year => {
+    const pair = place.years.map((year,i) => {
       const image = new Image();
       image.alt = place.title + ', ' + year + ' год. 3D-реконструкция.';
-      image.src = 'epoch-' + place.key + '-' + year + '.jpg';
+      image.src = place.images?.[i] || 'epoch-' + place.key + '-' + year + '.jpg';
       return image;
     });
     try {
@@ -95,6 +99,10 @@
   for (const id of ['epochOpen','epochLite']) {
     byId(id).onclick = e => open(active || places[0], e.currentTarget);
   }
+  dialog.showPlace=(key,button)=>{
+    const place=places.find(p=>p.key===key);
+    if(place&&!dialog.open)open(place,button);
+  };
   range.oninput = () => divide(range.valueAsNumber);
   before.onclick = () => divide(range.valueAsNumber === 100 ? active.split : 100);
   after.onclick = () => divide(range.valueAsNumber === 0 ? active.split : 0);

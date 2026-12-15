@@ -1728,8 +1728,8 @@ const cats={town:['Город',ink],north:['Посёлки','#34613e'],pp:['Пи
 const layers=new Set(Object.keys(cats)),dict=new Map(DATA.events.map(a=>[a.id,a])),av=new Map(R.avenue.records.map(a=>[a.id,a])),north=R.north.sites;
 const LAND=anapaWeb.urban;
 const district=anapaWeb.district;
-const stanitsa=anapaWeb.stanitsa, supsekh=anapaWeb.supsekh;
-const villageLots=stanitsa.lots.concat(supsekh.lots);
+const stanitsa=anapaWeb.stanitsa, supsekh=anapaWeb.supsekh, tsibanobalka=anapaWeb.tsibanobalka;
+const villageLots=stanitsa.lots.concat(supsekh.lots,tsibanobalka.lots);
 const stationStop=id=>stanitsa.stops.findIndex(stop=>stop.id===id);
 const EARLY=anapaWeb.early;
 const T=THREE;
@@ -2316,8 +2316,9 @@ solid(wallsGeo,rock,floor,false);
  const customPlots=[...seasonsWithMesh,...peakLots,...lateLots];
  const oldPlots=[...oldWalk,...resortViews.filter(v=>v.form&&!oldById.has(v.id))];
  function oldPlot(x,y,r,early){
-  if((x < -130 && x > -340 && y < -1350 && y > -1760)||(x>1240 && x<1470 && y< -1020 && y> -1440))for(const v of villageLots){
-   if((v.year<1945)!==early || v.id==='anGather' || v.id==='anMem' && !r)continue;
+  if((x < -130 && x > -340 && y < -1350 && y > -1760)||(x>1240 && x<1470 && y< -1020 && y> -1440)||(x< -2890&&x> -3290&&y>290&&y<1220))for(const v of villageLots){
+   const earlyPlot=v.hub==='cy'&&aroundMill([x,y])?v.year<1971:v.year<1945;
+   if(earlyPlot!==early || v.id==='anGather' || v.id==='anMem' && !r)continue;
    const c=cos(v.angle),s=sin(v.angle),u=(x-v.x)*c+(y-v.y)*s,z=(y-v.y)*c-(x-v.x)*s;
    if(v.id==='anMem' && r && Math.abs(u)<2.6+r && z>=6 && z<19)return v.year;
    if(Math.abs(u)<v.w/2+r&&Math.abs(z)<v.d/2+r)return v.year
@@ -2382,7 +2383,7 @@ solid(wallsGeo,rock,floor,false);
   const hit=ring.find(p=>oldPlot(p[0],p[1],0,period));
   if(hit){end=Math.min(end||9999,oldPlot(hit[0],hit[1],0,period));if(end<=(yr|| (period?1892:1945)))continue}
  }
- if(aroundMill(ring[0])&&!id){if(period)end=1971;else if(!yr)yr=1971}
+ if(aroundMill(ring[0])&&!id){if(period)end=Math.min(end||1971,1971);else if(!yr)yr=1971}
  if(!period){
   yr=Math.max(1945,yr||0);
   if(!id){
@@ -3082,7 +3083,7 @@ for(let [key,from,until,w,d] of [['push',1942,1945,13,6]]){
  for(let i=0;i<14;i++)box(g,(rnd()-.5)*w,(rnd()-.5)*d,.45,1.41,.7,.5,0x9a8a78,rnd()*pi)
 }
 
- stanitsa.build({T, group, alt, mat, solid, unit, villageLots});
+ stanitsa.build({T, group, alt, mat, solid, unit, villageLots, lanternBatch, lightsAtNight});
  // Early district landmarks.
 let sails;
 for(let a of district.landmarks){
@@ -8791,6 +8792,9 @@ function card(a){
  }
  const suStop=supsekh.stops.findIndex(v=>v.id===a.id);
  if(a.id==='su'||suStop>=0)button(panel,'Прогулка по Супсеху →',()=>supsekh.open(Math.max(0,suStop)),'visitA');
+ const cyStop=tsibanobalka.stops.findIndex(v=>v.id===a.id);
+ if(a.id==='cy'||cyStop>=0)button(panel,'Прогулка по Цибанобалке →',()=>tsibanobalka.open(Math.max(0,cyStop)),'visitA');
+ if(tsibanobalka.stops[cyStop]?.compare)button(panel,'Сравнить 1971 и 1974 годы',e=>$('epochs').showPlace('factory',e.currentTarget),'visitA');
  if(a.undated)write('small','Годы существования не установлены');
  if(a.addr&&a.addr!==title)write('small',a.addr);
  if(h&&!a.bg&&!a.areaOnly)write('p',a.year+' г. · '+(a.floors?'Этажей — '+a.floors:'Этажность уточняется')+' · '+a.basis);
@@ -9087,8 +9091,8 @@ const journey=[
  ['EA-022','su19','Су-Псех','Старая школа № 19',96,.38],
  ['EV-059','anKino','Анапская','Звуковое кино',68,.12],
  [null,'cyMill','Цыбанова балка','Мельница у хутора',68,.12],
- ['EA-038','cy','Цыбанова балка','Электричество на хуторе',198,.21],
- ['EA-025','cy','Цибанобалка','Витязевская птицефабрика',547,.21]
+ ['EA-038','cyLight','Цыбанова балка','Электричество на хуторе',48,-.88],
+ ['EA-025','cyFactory','Цибанобалка','Витязевская птицефабрика',105,-.79]
 ];
 const excursionButton=$('journeyA');
 const shoreJourney=[
@@ -9125,9 +9129,9 @@ function visitStory(i,journey){
  }
  write('div',where+' · '+(e?year:'годы неизвестны'),'overA',card);
  write('h2',title,'',card);
- write('p',id==='EA-025'?'В 1974 году заработала Витязевская птицефабрика. Рядом с производственными корпусами строили жильё и прокладывали коммуникации. На карте показан рост посёлка. Границы самой фабрики пока неизвестны.':id==='PA-031'?'В 1966 году открылся «Юбилейный». Здесь можно рассмотреть, как от корпусов через дюны спускались к воде. Настилы, навесы и пляжные грибки показаны как пример обустройства берега.':e?.text||a.note,'',card);
+ write('p',id==='EA-025'?'В 1974 году заработала Витязевская птицефабрика. Рядом с производственными корпусами строили жильё и прокладывали коммуникации. На карте условно показана часть предприятия. Границы фабрики пока неизвестны.':id==='PA-031'?'В 1966 году открылся «Юбилейный». Здесь можно рассмотреть, как от корпусов через дюны спускались к воде. Настилы, навесы и пляжные грибки показаны как пример обустройства берега.':e?.text||a.note,'',card);
  if(shore)write('small','Расположение зданий, дорожек и озеленение условны.','',card);
- if(key==='cy'&&year===1952){
+ if(key==='cyLight'&&year===1952){
   let mode=button(card,'',()=>{setSun(lightTime>6&&lightTime<19.2?22:17.65);sync()},'visitA');
   function sync(){mode.textContent=lightTime>6&&lightTime<19.2?'Вечерние огни':'Вернуть дневной свет'}sync()
  }
@@ -14201,6 +14205,7 @@ function showSheetCF(type){
  for(const id of ['cfTop','cfPlayer','cfCover','cvPanel'])$(id).inert=true;
  if(type==='index'){
   $('cfName').textContent='Главы экскурсии';
+  button(p,'По Цибанобалке · 12 остановок →',()=>{hideSheetCF(false);tsibanobalka.open(0)},'cfLink');
   button(p,'По Супсеху · 12 остановок →',()=>{hideSheetCF(false);supsekh.open(0)},'cfLink');
   button(p,'По станице Анапской · 12 остановок →',()=>{hideSheetCF(false);stanitsa.open(0)},'cfLink');
   for(const [j,v]of shotsCF.entries()){
@@ -14530,8 +14535,8 @@ $('epochs')?.addEventListener('close',()=>{
 
 initGl();new ResizeObserver(resize).observe(G);change(1989,false);resize();
 restoreCF();
-stanitsa.has3D=supsekh.has3D=()=>!!city3;
-stanitsa.showOnMap=supsekh.showOnMap=stop=>{
+stanitsa.has3D=supsekh.has3D=tsibanobalka.has3D=()=>!!city3;
+stanitsa.showOnMap=supsekh.showOnMap=tsibanobalka.showOnMap=stop=>{
  if(cine.on)leaveCF();
  takeControl();closePanel();change(stop.year,false);
  const spot=get(stop.id);
