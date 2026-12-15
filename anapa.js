@@ -1728,6 +1728,8 @@ const cats={town:['Город',ink],north:['Посёлки','#34613e'],pp:['Пи
 const layers=new Set(Object.keys(cats)),dict=new Map(DATA.events.map(a=>[a.id,a])),av=new Map(R.avenue.records.map(a=>[a.id,a])),north=R.north.sites;
 const LAND=anapaWeb.urban;
 const district=anapaWeb.district;
+const stanitsa=anapaWeb.stanitsa;
+const stationStop=id=>stanitsa.stops.findIndex(stop=>stop.id===id);
 const EARLY=anapaWeb.early;
 const T=THREE;
 let streetEpoch=0,city3=null,simTime=0,ride=false,autoTime=false,lightTime=17.65,climate=0,nightLevel=0,tourMode=false,tourIdx=0,nextStop=0,hideUI=false,hoverSite=null;
@@ -2313,6 +2315,12 @@ solid(wallsGeo,rock,floor,false);
  const customPlots=[...seasonsWithMesh,...peakLots,...lateLots];
  const oldPlots=[...oldWalk,...resortViews.filter(v=>v.form&&!oldById.has(v.id))];
  function oldPlot(x,y,r,early){
+  if(x < -130 && x > -340 && y < -1350 && y > -1760)for(const v of stanitsa.lots){
+   if((v.year<1945)!==early || v.id==='anGather' || v.id==='anMem' && !r)continue;
+   const c=cos(v.angle),s=sin(v.angle),u=(x-v.x)*c+(y-v.y)*s,z=(y-v.y)*c-(x-v.x)*s;
+   if(v.id==='anMem' && r && Math.abs(u)<2.6+r && z>=6 && z<19)return v.year;
+   if(Math.abs(u)<v.w/2+r&&Math.abs(z)<v.d/2+r)return v.year
+  }
   if(!early)for(const v of customPlots){
    if(Math.abs(x-v.x)>50||Math.abs(y-v.y)>50)continue;
    const c=cos(v.angle),s=sin(v.angle),u=(x-v.x)*c+(y-v.y)*s,z=(y-v.y)*c-(x-v.x)*s;
@@ -3073,7 +3081,8 @@ for(let [key,from,until,w,d] of [['push',1942,1945,13,6]]){
  for(let i=0;i<14;i++)box(g,(rnd()-.5)*w,(rnd()-.5)*d,.45,1.41,.7,.5,0x9a8a78,rnd()*pi)
 }
 
- // Architectural illustrations. Only the school at Sadovaya has a modern address reference.
+ stanitsa.build({T, group, alt, mat, solid, unit});
+ // Early district landmarks.
 let sails;
 for(let a of district.landmarks){
  const g=group(a.x,a.y,0,a.year,a.id);
@@ -8369,6 +8378,9 @@ function rebuild(){
  return {...a,cat,more,addr:v?.place||(p?'Пионерский проспект, '+p.address:e?.address||a.location),name:v?.name||a.label||a.title,links:[...new Set([a.event,...(v?.events||[]),...more.flatMap(t=>t.events),...DATA.events.filter(t=>t.modelPoint===a.id).map(t=>t.id)])].map(i=>dict.get(i)).filter(Boolean).sort((a,b)=>a.date.localeCompare(b.date))};
  });
  if(year<1945){
+ for(let a of stanitsa.lots)if(a.year<=year&&a.toYear>=year){
+ sites.push({...a,links:a.events.map(id=>dict.get(id))})
+ }
  for(let a of district.landmarks)if(a.year<=year){
  sites.push({...a,name:a.id==='an21'&&year>=1943?'Школа № 14':a.name,cat:a.id==='cyMill'?'industry':'civic',east:true,areaOnly:true,anchor:!!a.undated,links:a.events.map(id=>dict.get(id)).filter(Boolean)})
  }
@@ -8656,7 +8668,7 @@ function labelLayer(){
 }
 function refresh(){if(!dirty&&opened){dirty=true;requestAnimationFrame(paint)}}
 let ambientTimer=0,lastHash=0;function paint(now){
- dirty=false;if(!opened||!W||!H)return;
+ dirty=false;if(!opened||!W||!H||$('stanitsa')?.open)return;
  let dt=last?Math.min(110,now-last):0;last=now;
  if(flight){
   let sample=flight.step(now);cam=sample.pose;if(sample.done)flight=null
@@ -8673,7 +8685,7 @@ let ambientTimer=0,lastHash=0;function paint(now){
  }
  $('boot3').hidden=true;if(!city3){$('scene3').hidden=true;return}
  if(cine.on){
-  if(!cine.drawer&&!document.hidden&&!$('epochs')?.open){
+  if(!cine.drawer&&!document.hidden&&!$('epochs')?.open&&!$('stanitsa')?.open){
    if(cine.run)refresh();
    else if(seaLive()||seaCover()){
     clearTimeout(ambientTimer);
@@ -8772,6 +8784,10 @@ function card(a){
  if(!a)return;show('cardA');const panel=$('cardA');panel.replaceChildren();
  let p=av.get(a.id),n=north[a.id],m=a.more||[],h=a.cat==='home',title=n?.name||a.title||p?.name||a.name;
  write('div',cats[a.cat][0]+' · '+year,'overA');write('h2',title);
+ if(a.id==='an'||stationStop(a.id)>=0||a.id==='an12'){
+  const pos=a.id==='an12'?stationStop('anStadium'):Math.max(0,stationStop(a.id));
+  button(panel,'Прогулка по станице →',()=>stanitsa.open(pos),'visitA')
+ }
  if(a.undated)write('small','Годы существования не установлены');
  if(a.addr&&a.addr!==title)write('small',a.addr);
  if(h&&!a.bg)write('p',a.year+' г. · '+(a.floors?'Этажей — '+a.floors:'Этажность уточняется')+' · '+a.basis);
@@ -8826,7 +8842,7 @@ function card(a){
  near.textContent='Весь населённый пункт';near.onclick=()=>fit(a.id);
  if(a.id==='cy'&&year<1971)write('small','Дорога показана по современной карте. Строительство автодороги к птицефабрике началось в 1971 году.');
  if(year>=1945&&(a.id!=='cy'||year>=1971))button(panel,'Путь из Анапы',()=>travel(lineIndex.get(a.id+'Road')),'visitA');
- let ids=new Set(R.east.sites.filter(t=>t.id===a.id||t.addr.startsWith(a.id==='cy'?'Цибанобалка':a.name)||a.id==='cy'&&t.id==='py16').flatMap(t=>t.events));
+ let ids=new Set([...R.east.sites,...district.landmarks].filter(t=>t.id===a.id||t.hub===a.id||t.addr.startsWith(a.id==='cy'?'Цибанобалка':a.name)||a.id==='cy'&&t.id==='py16'||(a.id==='an'&&['anLake','anPark'].includes(t.id))).flatMap(t=>t.events));
  let events=DATA.events.filter(e=>ids.has(e.id));
  let hist=write('details','');write('summary','Хронология · '+events.length+' '+(events.length%10===1&&events.length!==11?'событие':events.length%10>=2&&events.length%10<=4&&!(events.length>=12&&events.length<=14)?'события':'событий'),'',hist);
  for(let e of events)button(hist,e.year+' · '+e.title,()=>{
@@ -8835,7 +8851,7 @@ function card(a){
   let chosen=rows.find(t=>t.querySelector('summary').textContent===e.year+' · '+e.title);
   if(chosen){chosen.open=true;chosen.scrollIntoView({block:'nearest'})}
  },'itemA');
- for(let s of sites)if(s.east&&s.id!==a.id&&(s.hub===a.id||s.addr.startsWith(a.name)))button(panel,s.name,()=>select(s.id,true),'itemA');
+ for(let s of sites)if(s.east&&s.id!==a.id&&(s.hub===a.id||s.addr.startsWith(a.name)||a.id==='an'&&['anLake','anPark'].includes(s.id)))button(panel,s.name,()=>select(s.id,true),'itemA');
  }else if(a.east){
  let hub=get(a.hub)||R.east.sites.find(t=>t.cat==='north'&&a.addr.startsWith(t.name));
  if(hub)button(panel,hub.name,()=>select(hub.id,true),'visitA')
@@ -14182,6 +14198,7 @@ function showSheetCF(type){
  for(const id of ['cfTop','cfPlayer','cfCover','cvPanel'])$(id).inert=true;
  if(type==='index'){
   $('cfName').textContent='Главы экскурсии';
+  button(p,'По станице Анапской · 12 остановок →',()=>{hideSheetCF(false);stanitsa.open(0)},'cfLink');
   for(const [j,v]of shotsCF.entries()){
    const c=chaptersCF[v.chapter];
    if(c.first===j)write('h3',String(v.chapter+1).padStart(2,'0')+'　'+c.name,'',p);
@@ -14509,6 +14526,22 @@ $('epochs')?.addEventListener('close',()=>{
 
 initGl();new ResizeObserver(resize).observe(G);change(1989,false);resize();
 restoreCF();
+stanitsa.has3D=()=>!!city3;
+stanitsa.showOnMap=stop=>{
+ if(cine.on)leaveCF();
+ takeControl();closePanel();change(stop.year,false);
+ const spot=get(stop.id);
+ if(!spot)return;
+ active='';selected=stop.id;card(spot);setSun(stop.hour);
+ const stacked=W<=730&&H>520;
+ const px=stacked?.5:.5-Math.min(.28,(H<=520?172:195)/W),py=stacked?.283:.455;
+ const span=stop.span*(stacked?1.18:Math.max(1.48,W/Math.max(276,W-406)));
+ const pose=cinePose(spot.x,spot.y,span,stop.height,stop.azimuth,stop.pitch,px,py);
+ flight=null;cam=pose;
+ $('cardA').querySelector('.visitA')?.focus({preventScroll:true});
+ $('pitchA').value=Math.round(cam.p*100);refresh()
+};
+$('stanitsa').addEventListener('close',()=>{cine.stamp=null;refresh()});
 
 })();
 

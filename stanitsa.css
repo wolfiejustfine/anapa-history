@@ -1,0 +1,144 @@
+.stPair{display:flex;align-items:end;gap:12px}
+#allMap #cinema #stCover,#allMap #pagesTour .seaChoices #stLite{
+ color:#fff5da;background:#0d2a3cb8;border:1px solid #ffe6b98c;border-radius:35px;
+ min-height:54px;padding:12px 20px;gap:12px;font-weight:500;white-space:nowrap
+}
+#allMap #pagesTour .seaChoices #stLite{padding:10px 15px;min-height:44px}
+#allMap #cinema #stCover:hover,#allMap #pagesTour .seaChoices #stLite:hover{background:#22475a}
+#allMap #cinema #stCover svg{color:#ffdc94;width:18px}
+@media(max-width:850px),(max-aspect-ratio:4/5){
+ #stCover span span{display:none}
+ #allMap #cinema #stCover{padding:9px 13px;font-size:14px;gap:5px}
+}
+@media(max-width:730px),(max-aspect-ratio:4/5){
+ #allMap #cinema #stCover{min-height:48px}
+ .stPair{gap:7px}
+}
+@media(max-width:405px){
+ #allMap #cinema #stCover svg{display:none}
+ #allMap #cinema #stCover{padding:8px 11px}
+ #allMap #cinema #cfBegin{padding-inline:13px;font-size:14px;gap:6px}
+}
+@media(max-height:550px) and (min-width:501px){
+ #allMap #cinema #stCover{min-height:36px;font-size:14px;padding:7px 12px}
+}
+#stanitsa {
+ --cream:#ffefcf;--gold:#ffdf9f;--pad:clamp(16px,2.1vw,30px);
+ padding:0;width:min(1240px,96vw);max-width:unset;max-height:96vh;max-height:96dvh;
+ margin:auto;background:#0d2736;color:#fdf3dd;border:1px solid #fbebcd45;
+ border-radius:20px;box-shadow:0 12px 80px #00121fd6;overflow:auto;overscroll-behavior:contain;
+ font:16px/1.48 Arial,sans-serif;scrollbar-color:#46606a #102b3b
+}
+#stanitsa::backdrop{background:#041522dc}
+#stanitsa button,#stanitsa select{font:500 15px/1.25 Arial,sans-serif;background:transparent;color:inherit;border:1px solid #fef1cf52;border-radius:26px;min-height:42px;padding:9px 16px}
+#stanitsa button:not(:disabled):hover,#stanitsa select:hover{background:#254251;border-color:var(--cream)}
+#stanitsa button:disabled{opacity:.35;cursor:default}
+#stanitsa :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+#stanitsa a{color:inherit;text-underline-offset:3px}
+#stanitsa .stTop,#stanitsa .stNav,#stanitsa #stLink,#stanitsa #stExit{
+ display:flex;align-items:center;gap:10px
+}
+#stanitsa .stTop{padding:14px var(--pad) 15px;border-bottom:1px solid #fff4d824}
+#stanitsa .stHeading{flex:1}
+#stanitsa .stHeading span,#stanitsa #stCount{display:block;color:var(--gold);font:600 10px/1.3 Arial,sans-serif;letter-spacing:1.9px;text-transform:uppercase}
+#stanitsa #stanitsaTitle{color:var(--cream);font:normal clamp(23px,2.1vw,31px)/1.08 Georgia,serif;margin:4px 0 0}
+#stanitsa svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round}
+#stanitsa #stExit{padding:0;width:42px;justify-content:center}
+#stanitsa .stBody{display:grid;grid-template-columns:minmax(0,1.88fr) minmax(338px,1fr)}
+#stFrame{position:relative;overflow:hidden;background:#1a3b4a;min-height:0;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#stFrame::before{content:'';display:block;aspect-ratio:1.64}
+#stPicture,#stPicture img,#stLoading,#stFrame::after{position:absolute;inset:0;width:100%;height:100%}
+#stFrame::after{content:'';pointer-events:none;background:linear-gradient(transparent 65%,#02142199)}
+#stPicture img{display:block;object-fit:cover}
+#stLoading{display:flex;align-items:center;justify-content:center;gap:6px;background:#1a3b4a;z-index:2}
+#stFrame .stStamp{position:absolute;bottom:15px;left:var(--pad);display:flex;gap:14px;align-items:baseline;color:#fff4db;font-size:13px;text-shadow:0 2px 6px #000b;z-index:1}
+#stDate{font:normal clamp(37px,4.2vw,64px)/1 Georgia,serif;letter-spacing:-.03em}
+#stanitsa .stStory{padding:var(--pad);display:flex;flex-direction:column;align-items:stretch}
+#stanitsa #stPick{width:100%;background:#102e40;border-radius:9px;margin:9px 0 21px;font-size:14px;text-overflow:ellipsis;padding-inline:12px;min-height:40px}
+#stanitsa #stName{font:normal clamp(25px,2.2vw,33px)/1.08 Georgia,serif;text-transform:none;color:var(--cream);letter-spacing:-.015em;margin:0;text-wrap:balance}
+#stanitsa #stText{font:normal clamp(15px,1.18vw,17px)/1.47 Arial,sans-serif;color:#f8f6ee;margin:13px 0}
+#stanitsa #stAccuracy{font:14px/1.42 Arial,sans-serif;margin:12px 0 0;padding-left:12px;border-left:2px solid #e6bf77;color:#d0dde0}
+#stanitsa #stSources{margin:14px 0 0;font-size:14px;color:var(--gold)}
+#stSources summary{font-weight:500;cursor:pointer;width:max-content}
+#stUrls a{display:block;margin:6px 0;overflow-wrap:anywhere}
+#stanitsa #stExplore{margin:18px 0 0;width:100%;font-size:14px;color:var(--gold);border-color:#ffdf9f6b}
+#stExplore span{margin-left:5px}
+#stanitsa .stNav{padding:14px var(--pad) 8px;gap:20px;border-top:1px solid #fff4d824}
+#stanitsa #stProgress{flex:1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:center}
+#stanitsa #stProgress button{padding:0 3px;border:0;border-radius:0;height:36px;background:none}
+#stanitsa #stProgress button::before{content:'';display:block;height:3px;border-radius:2px;background:#ffffff3d}
+#stanitsa #stProgress .seen::before{background:#b4925b}
+#stanitsa #stProgress button[aria-current]::before,#stanitsa #stProgress button:hover::before{background:var(--gold);height:6px}
+#stanitsa #stPrev{font-size:22px;padding:6px 18px}
+#stanitsa #stNext{background:var(--gold);color:#102633;font-weight:600;min-width:130px}
+#stanitsa #stNext:hover{background:#ffefce}
+#stanitsa #stCredit{font:11px/1.4 Arial,sans-serif;color:#aec4ce;text-align:right;padding:0 var(--pad) 12px}
+#stToast{position:absolute;z-index:5;right:var(--pad);top:67px;padding:9px 15px;background:#ffe1a8;color:#172c36;border-radius:7px;box-shadow:0 3px 14px #0003}
+@media(min-width:761px) and (max-width:1000px){
+ #stanitsa .stStory{padding:16px}
+ #stanitsa #stPick{margin-bottom:13px}
+ #stanitsa #stPicture img{object-fit:contain}
+ #stFrame{background:#061a26}
+}
+@media(max-width:760px){
+ #stanitsa{width:min(97vw,540px);--pad:15px;border-radius:16px;max-height:98dvh}
+ #stanitsa .stTop{gap:6px;padding:11px var(--pad)}
+ #stanitsa .stHeading span{font-size:9px}
+ #stanitsa #stLink span{display:none}
+ #stanitsa #stLink,#stanitsa #stExit{min-width:38px;min-height:38px;width:38px;padding:0;justify-content:center}
+ #stanitsa .stBody{display:block}
+ #stFrame::before{aspect-ratio:1.6;max-height:32dvh}
+ #stFrame .stStamp{bottom:9px;font-size:11px;gap:9px}
+ #stDate{font-size:34px}
+ #stanitsa .stStory{padding:14px var(--pad) 11px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px}
+ #stanitsa #stCount{letter-spacing:.5px;font-size:9px}
+ #stanitsa #stPick{margin:0;min-height:34px;width:min(56vw,281px);padding:6px 8px;font-size:13px}
+ #stanitsa .stStory>div{grid-column:span 2}
+ #stanitsa #stName{font-size:24px}
+ #stanitsa #stText{margin:7px 0;font-size:15px;line-height:1.38}
+ #stanitsa #stAccuracy{font-size:13px;margin:9px 0 0}
+ #stanitsa #stSources{margin:0;grid-column:1}
+ #stanitsa #stSources[open]{grid-column:span 2}
+ #stanitsa #stExplore{margin:0;min-height:38px;font-size:13px;padding:7px 10px}
+ #stanitsa .stNav{position:sticky;bottom:0;background:#0d2736;z-index:3;gap:11px;padding:10px var(--pad)}
+ #stanitsa #stPrev{padding:5px 12px}
+ #stanitsa #stNext{font-size:14px;min-width:99px;padding-inline:9px}
+ #stanitsa #stProgress button{padding:0 1.5px}
+ #stanitsa #stCredit{font-size:10px;text-align:center;padding-bottom:8px}
+}
+@media(max-width:360px) {
+ #stanitsa{--pad:10px}
+ #stanitsa #stanitsaTitle{font-size:21px}
+ #stanitsa #stExplore{font-size:12px;padding:6px}
+ #stanitsa #stPick{width:50vw}
+}
+@media(max-height:670px) and (min-width:761px){
+ #stanitsa{--pad:15px}
+ #stanitsa .stTop{padding-block:9px}
+ #stanitsa #stanitsaTitle{font-size:23px}
+ #stanitsa #stName{font-size:25px}
+ #stanitsa #stText{font-size:15px;line-height:1.36;margin:9px 0}
+ #stanitsa #stPick{margin-bottom:12px}
+ #stanitsa #stSources,#stanitsa #stAccuracy,#stanitsa #stExplore{margin-top:9px}
+ #stanitsa .stNav{padding-block:8px}
+ #stanitsa #stCredit{padding-bottom:7px}
+}
+@media(max-height:540px) and (min-width:761px) {
+  #stanitsa .stNav{position:sticky;bottom:0;background:#0d2736;z-index:3}
+  #stanitsa .stTop{padding-block:5px}
+  #stanitsa .stHeading span{display:none}
+  #stanitsa #stFrame{position:sticky;top:0;align-self:start}
+}
+@media(min-width:761px) and (max-width:895px) {
+  #stanitsa #stPicture img{object-fit:cover}
+  #stFrame .stStamp{bottom:8px;font-size:11px}
+}
+@media(max-height:615px) and (max-width:760px) {
+  #stanitsa #stFrame::before{max-height:28dvh}
+  #stanitsa #stPicture img{object-fit:contain}
+  #stanitsa .stTop{padding-block:6px}
+  #stanitsa .stStory{padding-block:9px}
+  #stanitsa #stText{font-size:14px}
+}
+#stanitsa button,#stanitsa select,#stanitsa summary,#stanitsa a{touch-action:manipulation}
+#stanitsa #stSources summary{min-height:34px;padding-block:7px}

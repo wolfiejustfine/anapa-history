@@ -394,7 +394,7 @@ dialog{max-width:min(660px,94vw);max-height:87vh;padding:25px;border:1px solid v
 }
 #allMap{display:none}
 body.atlasOpen{display:block;overflow:hidden;height:100dvh}
-body.atlasOpen>:not(#allMap,#epochs){display:none!important}
+body.atlasOpen>:not(#allMap,#epochs,#stanitsa){display:none!important}
 body.atlasOpen #allMap{position:fixed;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden;background:#e1d7ac}
 #returnAtlas{background:#ffedc8;color:var(--deep);font-weight:bold;flex-shrink:0}
 #topA,#timeA,#fastA,#headA{display:flex;align-items:center}
@@ -1035,6 +1035,7 @@ body.atlasOpen #allMap{display:block;background:#18242f;color:#f5f1e9;font:14px 
 }
 </style>
 <link rel="stylesheet" href="epochs.css">
+<link rel="stylesheet" href="stanitsa.css">
 </head>
 <body class="atlasOpen"><div id="allMap">
 <section id="pagesTour" aria-label="Анапа сквозь время без WebGL" hidden>
@@ -1045,6 +1046,7 @@ body.atlasOpen #allMap{display:block;background:#18242f;color:#f5f1e9;font:14px 
    <p class="seaHelp">Сравните Анапу разных лет, загляните в архив или посмотрите морскую прогулку. Для свободного обзора 3D-карты нужен WebGL 2.</p>
    <div class="seaChoices">
     <button id="epochLite" type="button" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v20M9 5H3v14h6m6 0h6V5h-6M6 12h3m6 0h3"/></svg>Сравнить эпохи</button>
+    <button type="button" class="stanitsaOpen" id="stLite" aria-haspopup="dialog">Станица Анапская <span aria-hidden="true">→</span></button>
     <button id="anapaArchive" type="button">Открыть архив <span aria-hidden="true">→</span></button>
    </div>
   </div>
@@ -1086,7 +1088,8 @@ body.atlasOpen #allMap{display:block;background:#18242f;color:#f5f1e9;font:14px 
   <div id="cfIntro">
    <div class="cfKicker"><span>1892</span><i></i><span>1991</span></div>
    <h1>Анапа <em>сквозь время</em></h1>
-   <button id="cfBegin"><svg viewBox="0 0 24 24"><path d="M6 4v16l14-8z" fill="currentColor"/></svg>Смотреть экскурсию</button>
+   <div class="stPair"><button id="cfBegin"><svg viewBox="0 0 24 24"><path d="M6 4v16l14-8z" fill="currentColor"/></svg>Смотреть экскурсию</button>
+    <button id="stCover" type="button" class="stanitsaOpen" aria-haspopup="dialog" aria-label="Прогулка по станице Анапской"><span>Станица<span> Анапская</span></span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button></div>
    <div id="cfMeta"></div>
   </div>
   <div id="cfCredit"><span>Высокий берег</span>1955 год · Реконструкция</div>
@@ -1172,7 +1175,7 @@ body.atlasOpen #allMap{display:block;background:#18242f;color:#f5f1e9;font:14px 
 <p>С 1945 года для улиц и фоновых домов использованы в том числе современные ориентиры. Для ранних поселений использованы современные направления улиц. Дома и участки передают характер местности. Точная планировка неизвестна. Границы и внешний вид зданий условны. Пунктиром показаны приблизительные привязки и пути. В Анапской, Супсехе и Цибанобалке фоновые дома и сады условны. Даты относятся только к подписанным объектам. Рост жилой застройки Цибанобалки в 1971–1974 годах показан схематично. Пути из Анапы в эти три населённых пункта рассчитаны по современным дорогам (OSRM).</p>
 <p>Смена года сохраняет ракурс. Для сравнения двух лет отключите подлёт к новым объектам.</p>
 </div>
-<div id="placebox" hidden><div class="overA">Места</div><h2>Анапа и окрестности</h2><button id="cinemaA">Сто лет у моря →<small>Единая экскурсия · 1892–1991 · 34 эпизода</small></button><button id="lateA">Позднесоветская Анапа →<small>21 остановка · 1985–1991 · жилые кварталы и курорт</small></button><button id="peakA">Расцвет курорта →<small>26 остановок · 1960–1985 · сравнение двух лет</small></button><button id="postwarA">Возвращение курорта →<small>16 остановок · по одной на каждый год с 1945-го по 1960-й</small></button><button id="warA">Анапа в годы войны →<small>13 остановок · 1941–1945</small></button><button id="air44A">Сравнить снимки 1941 и 1944 →<small>Бухта, Анапка и жилые кварталы</small></button><button id="seasonA">Довоенный курорт →<small>12 остановок · Анапа 1920–1941 годов</small></button><button id="air41A">Аэрофотосъёмка 1941 →<small>Город в июне и ноябре на 3D-карте</small></button><button id="tradeA">От базара до гимназии →<small>8 остановок · лавки, пристань и школы</small></button><button id="postcardsA">Старая Анапа на открытках →<small>14 остановок · от маяка до поликлиники</small></button><button id="archA">Архитектура центра →<small>7 остановок · 1957–1989</small></button><button id="lifeA">Жизнь у моря →<small>Пляжи, катера и регата · 1925–1990</small></button><button id="coastA">Пески Пионерского проспекта →<small>11 остановок · 1909–1988</small></button><button id="journeyA">Истории окрестностей →<small>9 остановок · 1918–1974</small></button><button id="demoStart" class="visitA">▷ Облететь весь район</button></div>
+<div id="placebox" hidden><div class="overA">Места</div><h2>Анапа и окрестности</h2><button id="cinemaA">Сто лет у моря →<small>Единая экскурсия · 1892–1991 · 34 эпизода</small></button><button id="stMenu" class="stanitsaOpen" aria-haspopup="dialog">Станица Анапская →<small>12 остановок · 1918–1990</small></button><button id="lateA">Позднесоветская Анапа →<small>21 остановка · 1985–1991 · жилые кварталы и курорт</small></button><button id="peakA">Расцвет курорта →<small>26 остановок · 1960–1985 · сравнение двух лет</small></button><button id="postwarA">Возвращение курорта →<small>16 остановок · по одной на каждый год с 1945-го по 1960-й</small></button><button id="warA">Анапа в годы войны →<small>13 остановок · 1941–1945</small></button><button id="air44A">Сравнить снимки 1941 и 1944 →<small>Бухта, Анапка и жилые кварталы</small></button><button id="seasonA">Довоенный курорт →<small>12 остановок · Анапа 1920–1941 годов</small></button><button id="air41A">Аэрофотосъёмка 1941 →<small>Город в июне и ноябре на 3D-карте</small></button><button id="tradeA">От базара до гимназии →<small>8 остановок · лавки, пристань и школы</small></button><button id="postcardsA">Старая Анапа на открытках →<small>14 остановок · от маяка до поликлиники</small></button><button id="archA">Архитектура центра →<small>7 остановок · 1957–1989</small></button><button id="lifeA">Жизнь у моря →<small>Пляжи, катера и регата · 1925–1990</small></button><button id="coastA">Пески Пионерского проспекта →<small>11 остановок · 1909–1988</small></button><button id="journeyA">Истории окрестностей →<small>9 остановок · 1918–1974</small></button><button id="demoStart" class="visitA">▷ Облететь весь район</button></div>
 <div id="lightbox" hidden><div class="overA">Свет и погода</div><h2 id="read3"></h2>
 <input type="range" min="0" max="23.983" step="0.01666667" id="hour3" aria-label="Время суток">
 <div class="times3"><button data-hour="6.25">Утро</button><button data-hour="12">День</button><button data-hour="17.65">Вечер</button><button data-hour="22">Ночь</button></div>
@@ -1184,7 +1187,7 @@ body.atlasOpen #allMap{display:block;background:#18242f;color:#f5f1e9;font:14px 
 <p>Левая кнопка мыши сдвигает карту, правая меняет угол и наклон. Колесо приближает. На телефоне сводите и поворачивайте два пальца.</p>
 <button class="visitA" id="screen3">На весь экран</button><button class="visitA" id="photo3">Сохранить вид в JPG</button><p>Наклон камеры</p></div>
 <div id="infobox" hidden><div class="overA">Об исторической модели</div><h2>Анапа сквозь время</h2>
-<p>1892–1991 · 634 события на одной 3D-карте. Нажмите на дом, чтобы открыть карточку.</p><p>Для 1892–1944 годов использованы контуры 146 кварталов по аэроснимку 1941 года. Плотность застройки, облик фоновых домов и степень разрушений показаны условно.</p>
+<p>1892–1991 · 642 события на одной 3D-карте. Нажмите на дом, чтобы открыть карточку.</p><p>Для 1892–1944 годов использованы контуры 146 кварталов по аэроснимку 1941 года. Плотность застройки, облик фоновых домов и степень разрушений показаны условно.</p>
 <p>Движение транспорта, погода, освещение и форма зданий смоделированы. Фоновые дома и деревья дают представление о плотности застройки. Точное положение, высота и год известны лишь для части объектов. Подробности и источники есть в карточках.</p>
 <p>M — автооблёт, N — день и ночь, H — скрыть интерфейс, Q и E — поворот. Ссылка в адресной строке сохраняет вид, год и свет.</p>
 <p>«Сто лет у моря» соединяет шесть глав. В плеере пробел ставит показ на паузу, стрелки переключают эпизоды. Через «Об этом месте» можно открыть свидетельства и исследовать здание. Для возврата нажмите «К экскурсии» или откройте «Места».</p><p>В «Позднесоветской Анапе» по три остановки на каждый год с 1985-го по 1991-й. Верхняя сетка меняет остановку. Кнопки под рассказом показывают это же место в другие годы. Высотки, дворы и корпуса воссозданы условно. В списке жилых домов собраны 48 датированных контуров и секций. Это часть застройки города.</p>
@@ -1487,6 +1490,10 @@ body.atlasOpen #allMap{display:block;background:#18242f;color:#f5f1e9;font:14px 
 <script defer src="edge-2.js"></script>
 <script defer src="relief.js"></script>
 <script defer src="three.min.js"></script>
-<script defer src="anapa.js?v=epochs-1"></script>
+<dialog id="stanitsa" aria-labelledby="stanitsaTitle"></dialog>
+<script defer src="stanitsa.js"></script>
+<script defer src="stanitsa-models.js"></script>
+<script defer src="anapa.js?v=stanitsa-1"></script>
 <script defer src="preview.js?v=time-1892-1991"></script>
+<script defer src="stanitsa-tour.js"></script>
 </body></html>
