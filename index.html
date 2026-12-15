@@ -394,7 +394,7 @@ dialog{max-width:min(660px,94vw);max-height:87vh;padding:25px;border:1px solid v
 }
 #allMap{display:none}
 body.atlasOpen{display:block;overflow:hidden;height:100dvh}
-body.atlasOpen>:not(#allMap){display:none!important}
+body.atlasOpen>:not(#allMap,#epochs){display:none!important}
 body.atlasOpen #allMap{position:fixed;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden;background:#e1d7ac}
 #returnAtlas{background:#ffedc8;color:var(--deep);font-weight:bold;flex-shrink:0}
 #topA,#timeA,#fastA,#headA{display:flex;align-items:center}
@@ -1034,6 +1034,7 @@ body.atlasOpen #allMap{display:block;background:#18242f;color:#f5f1e9;font:14px 
  #pagesTour .seaCaption{font-size:13px;margin-top:14px}
 }
 </style>
+<link rel="stylesheet" href="epochs.css">
 </head>
 <body class="atlasOpen"><div id="allMap">
 <section id="pagesTour" aria-label="Анапа сквозь время без WebGL" hidden>
@@ -1041,8 +1042,11 @@ body.atlasOpen #allMap{display:block;background:#18242f;color:#f5f1e9;font:14px 
   <div class="seaIntro">
    <div class="seaYears">1892 <span></span> 1991</div>
    <h1>Анапа <em>сквозь время</em></h1>
-   <p class="seaHelp">Для интерактивной 3D-карты нужны WebGL 2 и аппаратное ускорение. Здесь можно посмотреть морскую прогулку или изучить старые планы и снимки города.</p>
-   <button id="anapaArchive" type="button">Открыть архив <span aria-hidden="true">→</span></button>
+   <p class="seaHelp">Сравните Анапу разных лет, загляните в архив или посмотрите морскую прогулку. Для свободного обзора 3D-карты нужен WebGL 2.</p>
+   <div class="seaChoices">
+    <button id="epochLite" type="button" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v20M9 5H3v14h6m6 0h6V5h-6M6 12h3m6 0h3"/></svg>Сравнить эпохи</button>
+    <button id="anapaArchive" type="button">Открыть архив <span aria-hidden="true">→</span></button>
+   </div>
   </div>
   <div class="seaClip">
    <div class="seaPlayer"><video id="seaPreview" width="960" height="540" controls playsinline preload="none" aria-label="Морская прогулка по Анапе, 24 секунды" poster="anapa-history-banner.jpg?v=1892-1991"></video>
@@ -1067,6 +1071,7 @@ body.atlasOpen #allMap{display:block;background:#18242f;color:#f5f1e9;font:14px 
    <span><span class="cfName">Анапа сквозь время</span><small>Историческая 3D-карта</small></span>
   </button>
   <div id="cfTools">
+   <button type="button" id="epochOpen" aria-haspopup="dialog" aria-label="Сравнить эпохи" title="Сравнить эпохи"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v20M9 5H3v14h6m6 0h6V5h-6M6 12h3m6 0h3"/></svg><span><span>Сравнить </span>эпохи</span></button>
    <button id="cfSea" aria-label="Море — шесть живых видов" title="Море в движении"><svg viewBox="0 0 24 24"><path d="M2 7q2.5-3 5 0t5 0 5 0 5 0M2 12q2.5-3 5 0t5 0 5 0 5 0M2 17q2.5-3 5 0t5 0 5 0 5 0"/></svg><span>Море</span></button>
    <div id="cvTransport" role="group" aria-label="Движение и звук" hidden>
     <button id="cvMotion" aria-label="Пауза"></button><button id="cvSurf" aria-label="Включить прибой" aria-pressed="false"></button>
@@ -1434,6 +1439,40 @@ body.atlasOpen #allMap{display:block;background:#18242f;color:#f5f1e9;font:14px 
 <div id="sJumps"></div></div></div>
 </main>
 
+<dialog id="epochs" aria-labelledby="epochTitle" aria-describedby="epochNote">
+ <div class="epochHead">
+  <div>
+   <div class="epochKicker">Анапа <i></i> 3D-реконструкция</div>
+   <h2 id="epochTitle" aria-live="polite"></h2>
+  </div>
+  <div class="epochActions">
+   <button id="epochCopy" type="button" aria-label="Скопировать ссылку" title="Скопировать ссылку">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14l4-4M7.5 10.5l-3 3a4.25 4.25 0 0 0 6 6l3-3M10.5 7.5l3-3a4.25 4.25 0 0 1 6 6l-3 3"/></svg><span>Скопировать ссылку</span>
+   </button>
+   <button id="epochExit" type="button" aria-label="Закрыть сравнение" title="Закрыть">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18L18 6"/></svg>
+   </button>
+  </div>
+ </div>
+ <div id="epochStage" aria-busy="true">
+  <div id="epochPictures"></div>
+  <div class="epochDivider" aria-hidden="true"><div><svg viewBox="0 0 24 24"><path d="M9 7l-5 5 5 5m6-10 5 5-5 5"/></svg></div></div>
+  <input id="epochRange" type="range" min="0" max="100" step="1" value="50" aria-label="Граница между годами" aria-describedby="epochHint" autofocus>
+  <button type="button" id="epochBefore" class="epochYear"></button>
+  <button type="button" id="epochAfter" class="epochYear"></button>
+  <div id="epochStatus" role="status"></div>
+ </div>
+ <div class="epochInfo">
+  <p id="epochNote" aria-live="polite"></p>
+  <div id="epochChoices" role="group" aria-label="Выберите место"></div>
+  <div class="epochFoot">
+   <span id="epochHint">Двигайте разделитель или нажмите на год</span>
+   <span>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · OpenFreeMap · Terrain Tiles</span>
+  </div>
+ </div>
+ <div id="epochFeedback" role="status" hidden></div>
+</dialog>
+<script defer src="epochs.js"></script>
 <script defer src="history.js"></script>
 <script defer src="urban.js"></script>
 <script defer src="early.js"></script>
@@ -1448,6 +1487,6 @@ body.atlasOpen #allMap{display:block;background:#18242f;color:#f5f1e9;font:14px 
 <script defer src="edge-2.js"></script>
 <script defer src="relief.js"></script>
 <script defer src="three.min.js"></script>
-<script defer src="anapa.js?v=time-1892-1991"></script>
+<script defer src="anapa.js?v=epochs-1"></script>
 <script defer src="preview.js?v=time-1892-1991"></script>
 </body></html>

@@ -8673,7 +8673,7 @@ let ambientTimer=0,lastHash=0;function paint(now){
  }
  $('boot3').hidden=true;if(!city3){$('scene3').hidden=true;return}
  if(cine.on){
-  if(!cine.drawer&&!document.hidden){
+  if(!cine.drawer&&!document.hidden&&!$('epochs')?.open){
    if(cine.run)refresh();
    else if(seaLive()||seaCover()){
     clearTimeout(ambientTimer);
@@ -14503,6 +14503,9 @@ function restoreCF(){
  else fit('bayview',true)
 }
 window.addEventListener('hashchange',restoreCF);
+$('epochs')?.addEventListener('close',()=>{
+ if(cine.on){cine.stamp=null;refresh()}
+});
 
 initGl();new ResizeObserver(resize).observe(G);change(1989,false);resize();
 restoreCF();

@@ -1,0 +1,159 @@
+/* Entry points on the title screen and the WebGL-free cover. */
+#allMap #cinema:not(.cover) #epochOpen {display:none}
+#allMap #cinema #cfTools #epochOpen {
+  background:#0b283cac; border:1px solid #fff3d56b; border-radius:32px;
+  padding:9px 14px; color:#fff4d8; white-space:nowrap;
+}
+#allMap #cinema #cfTools #epochOpen:hover {background:#12384ced}
+#epochOpen svg {color:var(--gold)}
+@media(max-width:1050px),(max-aspect-ratio:4/5) {
+  #epochOpen span span {display:none}
+  #epochOpen>span::first-letter {text-transform:uppercase}
+  #allMap #cinema.cover #cfBrand small {display:none}
+}
+@media(max-width:860px) {
+  #allMap #cinema.cover #cfAlbum span {display:none}
+}
+@media(max-width:750px),(max-aspect-ratio:4/5) {
+  #allMap #cinema #cfTools #epochOpen {padding:6px 9px;min-height:34px;gap:5px}
+}
+@media(max-width:380px) {
+  #allMap #cinema #cfTools #epochOpen svg,#allMap #cinema #cfTools #cfSea svg{display:none}
+}
+#pagesTour .seaChoices {display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#allMap #pagesTour .seaChoices button {
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border:1px solid transparent; border-radius:40px;
+  padding:12px 17px;font:600 15px/1.3 Arial,sans-serif; min-height:46px;
+}
+#allMap #pagesTour #epochLite {background:#ffdf9f;color:#122735}
+#allMap #pagesTour #epochLite:hover {background:#fff0c8}
+#allMap #pagesTour .seaChoices #anapaArchive {font-size:15px;padding:12px 17px;background:transparent;color:#fff4db;border-color:#fff4db66;font-weight:400}
+#allMap #pagesTour .seaChoices #anapaArchive:hover {background:#fff4db1c}
+#allMap #pagesTour .seaChoices #anapaArchive span {padding:0}
+#epochLite svg, #epochs svg {height:21px;width:21px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:1100px) {
+  #allMap #pagesTour .seaChoices button,#allMap #pagesTour .seaChoices #anapaArchive {font-size:14px;padding:10px 12px;min-height:42px}
+}
+#epochs {
+  --gold:#ffe0a6; --pad:clamp(16px,2.2vw,32px); --ink:#0b2433;
+  color:#fff5e0; font:16px/1.4 Arial,sans-serif; background:var(--ink);
+  padding:0; margin:auto; border:1px solid #e6e1d336; border-radius:20px;
+  width:min(1220px,95vw,calc((96vh - 243px)*1.778));
+  width:min(1220px,95vw,calc((96dvh - 243px)*1.778));
+  max-width:none; max-height:96vh; max-height:96dvh;
+  overflow:auto; overscroll-behavior:contain; box-shadow:0 20px 80px #01101fb8;
+}
+#epochs::backdrop {background:#031321d9}
+#epochs [hidden] {display:none!important}
+#epochs button {
+  font:500 15px/1.25 Arial,sans-serif; border-radius:30px; border:1px solid #fef1cf42;
+  color:inherit; background:none; padding:8px 14px; min-height:38px;
+}
+#epochs button:hover {background:#fef1cf1f;border-color:#fff4d8a6}
+#epochs button[aria-pressed=true] {background:var(--gold);color:var(--ink);border-color:transparent}
+#epochs :focus-visible {outline:2px solid var(--gold);outline-offset:3px}
+#epochs .epochHead,#epochs .epochActions,#epochs .epochActions button,#epochs .epochKicker,#epochs .epochFoot {
+  display:flex;align-items:center;gap:10px;justify-content:space-between;
+}
+#epochs .epochHead {padding:15px var(--pad) 14px}
+#epochs .epochKicker {color:var(--gold);font:600 10px/1.4 Arial,sans-serif;letter-spacing:1.7px;text-transform:uppercase;justify-content:start}
+#epochs .epochKicker i {background:currentColor;opacity:.65;width:24px;height:1px}
+#epochs #epochTitle {margin:4px 0 0;font:400 clamp(24px,2.4vw,36px)/1.08 Georgia,serif;color:#fff4db;letter-spacing:-.02em}
+#epochs .epochActions {flex-shrink:0}
+#epochs .epochActions button {height:40px;justify-content:center;font-size:14px}
+#epochs #epochExit {width:40px;padding:0}
+#epochs #epochStage {position:relative;isolation:isolate;overflow:hidden;background:#183847;aspect-ratio:16/9;user-select:none;-webkit-user-select:none}
+#epochPictures,#epochPictures img,#epochs #epochRange,#epochStatus {
+  position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;
+}
+#epochPictures img {object-fit:cover;pointer-events:none}
+#epochPictures img:first-child {clip-path:inset(0 calc(100% - var(--split)) 0 0);z-index:1}
+#epochs #epochRange {appearance:none;-webkit-appearance:none;opacity:0;cursor:ew-resize;z-index:3;touch-action:pan-y}
+#epochRange::-webkit-slider-thumb {-webkit-appearance:none;width:1px;height:1px}
+#epochRange::-moz-range-thumb {width:1px;height:1px;border:none}
+#epochs .epochDivider {position:absolute;inset:0 auto 0 var(--split);width:2px;margin-left:-1px;background:var(--gold);box-shadow:0 0 5px #0e1e2fbf;z-index:2;pointer-events:none}
+#epochs .epochDivider div {
+  display:grid;place-items:center;position:absolute;top:76%;left:50%;transform:translate(-50%,-50%);
+  border-radius:50%;width:44px;height:44px;background:var(--gold);color:#082133;box-shadow:0 2px 12px #0e1e2f5c;
+}
+#epochs .epochDivider svg {width:25px;height:25px}
+#epochStage:has(#epochRange:focus-visible) .epochDivider div {outline:3px solid #123044;outline-offset:2px}
+#epochs .epochYear {
+  position:absolute;top:16px;z-index:4;font:normal clamp(22px,2vw,31px)/1.05 Georgia,serif;
+  letter-spacing:1px;background:#081e2fdf;box-shadow:0 2px 9px #0d253b25;
+  border-radius:9px;min-width:80px;color:#fff9e9;
+}
+#epochs .epochYear:hover {background:#163749}
+#epochBefore {left:var(--pad)}
+#epochAfter {right:var(--pad)}
+#epochStatus {display:flex;align-items:center;justify-content:center;gap:8px;z-index:5;background:#102e3e}
+#epochStage[aria-busy=true] #epochPictures {visibility:hidden}
+#epochs .epochInfo {padding:13px var(--pad) 14px}
+#epochs #epochNote {font:400 16px/1.4 Arial,sans-serif;color:#f5f2e7;margin:0 0 12px;min-height:2.8em;text-wrap:pretty}
+#epochChoices {display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+#epochs .epochFoot {color:#ced9db;margin-top:12px;font:13px/1.3 Arial,sans-serif}
+#epochs .epochFoot span+span {font-size:11px;color:#acc3cc}
+#epochs .epochFoot a {color:inherit;text-underline-offset:2px}
+#epochFeedback {position:absolute;right:var(--pad);top:68px;z-index:6;border-radius:8px;box-shadow:0 2px 12px #0e1e2f55;background:#ffe0a6;color:#0b2433;padding:10px 15px;font-size:14px}
+@media(max-height:790px) {
+  #epochs {width:min(95vw,calc((96dvh - 209px)*1.778))}
+  #epochs .epochHead {padding-block:10px}
+  #epochs #epochTitle {font-size:26px}
+  #epochs #epochNote {font-size:15px;margin-bottom:9px}
+  #epochs .epochInfo {padding-block:10px}
+  #epochs .epochFoot {margin-top:9px}
+}
+@media(max-width:760px),(max-height:635px) {
+  #epochs .epochActions button {padding:0;width:40px}
+  #epochCopy span {display:none}
+  #epochs #epochChoices button {padding:7px 4px;font-size:14px}
+}
+@media(max-width:700px) {
+  #epochs {width:96vw;--pad:14px;border-radius:15px}
+  #epochs #epochStage {width:100%;aspect-ratio:1.11;max-height:min(49dvh, max(180px, 96dvh - 330px))}
+  #epochs .epochHead {min-height:80px;padding-block:12px}
+  #epochs .epochKicker {font-size:9px;gap:6px;letter-spacing:1.05px}
+  #epochs .epochKicker i {width:12px}
+  #epochs #epochTitle {font-size:clamp(22px,5.7vw,28px);line-height:1.06}
+  #epochs .epochActions {gap:6px}
+  #epochs #epochNote {font-size:15px;margin-bottom:12px;min-height:4.2em}
+  #epochs .epochInfo {padding-block:13px}
+  #epochs .epochFoot {align-items:start;gap:5px;flex-direction:column;font-size:12px}
+  #epochs .epochFoot span+span {font-size:10px}
+  #epochChoices {gap:6px;grid-template-columns:repeat(3,1fr)}
+  #epochs .epochYear {top:12px;font-size:22px;min-width:68px;padding:7px 10px}
+}
+@media(max-width:380px) {
+  #epochs {--pad:10px}
+  #epochs #epochStage {max-height:max(180px, 96dvh - 326px)}
+  #epochs .epochKicker {font-size:8px}
+  #epochs .epochHead {gap:3px}
+  #epochs .epochActions {gap:4px}
+  #epochs #epochTitle {font-size:21px}
+  #epochs #epochNote {font-size:14px}
+}
+@media(min-width:701px) and (max-width:890px) and (min-height:791px) {
+  #epochs #epochChoices button {padding:7px 4px;font-size:14px}
+  #epochs #epochTitle {font-size:25px}
+}
+@media(max-height:650px) and (max-width:700px) {
+  #epochs .epochInfo {padding-block:8px}
+  #epochs .epochHead {padding-block:8px;min-height:65px}
+  #epochs #epochNote {margin-bottom:8px;font-size:14px}
+}
+@media(max-height:595px) and (min-aspect-ratio:13/10) {
+  #epochs[open] {display:grid;width:97vw;--pad:14px;grid-template-columns:minmax(0,1fr) clamp(264px,33vw,366px);grid-template-rows:auto 1fr;border-radius:14px}
+  #epochs #epochStage {grid-area:1/1/3/2;align-self:stretch;width:100%;height:100%;aspect-ratio:auto;max-height:none;min-height:min(89dvh,39vw)}
+  #epochs .epochHead {padding-block:10px 4px;min-height:0}
+  #epochs .epochActions {gap:4px}
+  #epochs .epochKicker {font-size:8px;gap:4px;letter-spacing:1px}
+  #epochs .epochKicker i {width:9px}
+  #epochs #epochTitle {font-size:22px}
+  #epochs #epochChoices {grid-template-columns:repeat(3,1fr);gap:5px}
+  #epochs #epochChoices button {font-size:13px}
+  #epochs .epochInfo {padding-block:8px}
+  #epochs #epochNote {font-size:14px;min-height:5.6em}
+  #epochs .epochFoot {flex-direction:column;align-items:start;gap:4px;font-size:12px}
+  #epochs .epochFoot span+span {font-size:10px}
+}
