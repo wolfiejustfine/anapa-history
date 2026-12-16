@@ -100,14 +100,14 @@ anapaWeb.stanitsa.build = function({T, group, alt, mat, solid, unit, villageLots
       for(let i=0;i<=n;i++)B(x+i,z,.54,.11,.103,1.08,wood);
       for(let h of [.31,.79])B(x+n*.5,z,h,n,.12,.13,wood);
     }
-    if(lot.hub==='vitVillage'){
+    if(lot.hub==='vitVillage'||lot.hub==='upVillage'){
       function batch(draw){
         finish();batches.clear();
         const layer=new T.Group();g.add(layer);
         draw();finish(layer);batches.clear();
         return layer;
       }
-      anapaWeb.vityazevo.buildLot(lot,{B,R,O,part,ring,sign,house,windowAt,entry,tree,person,hedge,bench,fence,g,T,mat,solid,batch});
+      (lot.hub==='upVillage'?anapaWeb.dzhemete:anapaWeb.vityazevo).buildLot(lot,{B,R,O,part,ring,sign,house,windowAt,entry,tree,person,hedge,bench,fence,g,T,mat,solid,batch});
       finish();
       continue;
     }

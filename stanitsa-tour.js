@@ -2,6 +2,7 @@
   'use strict';
   const routes={
     stanitsa:Object.assign(anapaWeb.stanitsa,{key:'stanitsa',title:'Станица Анапская',prefix:'st'}),
+    dzhemete:Object.assign(anapaWeb.dzhemete,{key:'dzhemete',title:'Джемете',prefix:'dj'}),
     vityazevo:Object.assign(anapaWeb.vityazevo,{key:'vityazevo',title:'Витязево',prefix:'vt'}),
     tsibanobalka:Object.assign(anapaWeb.tsibanobalka,{key:'tsibanobalka',title:'Цибанобалка',prefix:'cy'}),
     supsekh:Object.assign(anapaWeb.supsekh,{key:'supsekh',title:'Супсех',prefix:'su'})
@@ -114,7 +115,7 @@
       $('stPicture').replaceChildren(img);
       status.hidden=true;
       if(s.compare){
-        action.textContent=s.compare==='yard'?'Сравнить 1949 и 1956 ↔':'Сравнить 1971 и 1974 ↔';
+        action.textContent='Сравнить '+({yard:'1949 и 1956',factory:'1971 и 1974',rows:'1920 и 1975',station:'1978 и 1984'})[s.compare]+' ↔';
         action.hidden=false;
         action.onclick=()=>$('epochs').showPlace(s.compare,action);
       }else if(s.daylight||s.autumn){

@@ -1034,8 +1034,8 @@ body.atlasOpen #allMap{display:block;background:#18242f;color:#f5f1e9;font:14px 
  #pagesTour .seaCaption{font-size:13px;margin-top:14px}
 }
 </style>
-<link rel="stylesheet" href="epochs.css?v=vt-1">
-<link rel="stylesheet" href="stanitsa.css?v=vt-1">
+<link rel="stylesheet" href="epochs.css?v=dj-1">
+<link rel="stylesheet" href="stanitsa.css?v=dj-1">
 </head>
 <body class="atlasOpen"><div id="allMap">
 <section id="pagesTour" aria-label="Анапа сквозь время без WebGL" hidden>
@@ -1049,6 +1049,7 @@ body.atlasOpen #allMap{display:block;background:#18242f;color:#f5f1e9;font:14px 
     <button id="anapaArchive" type="button">Открыть архив <span aria-hidden="true">→</span></button>
     <div class="cyTrips" role="group" aria-label="Прогулки по окрестностям"><button type="button" class="stanitsaOpen" id="stLite" aria-haspopup="dialog"><span class="stFull">Станица Анапская</span><span class="stNarrow">Анапская</span> <span aria-hidden="true">→</span></button>
     <button type="button" class="stanitsaOpen" id="suLite" data-route="supsekh" aria-haspopup="dialog">Супсех <span aria-hidden="true">→</span></button>
+    <button type="button" class="stanitsaOpen" id="djLite" data-route="dzhemete" aria-haspopup="dialog">Джемете <span aria-hidden="true">→</span></button>
     <button type="button" class="stanitsaOpen" id="cyLite" data-route="tsibanobalka" aria-haspopup="dialog">Цибанобалка <span aria-hidden="true">→</span></button>
     <button type="button" class="stanitsaOpen" id="vtLite" data-route="vityazevo" aria-haspopup="dialog">Витязево <span aria-hidden="true">→</span></button></div>
    </div>
@@ -1094,6 +1095,7 @@ body.atlasOpen #allMap{display:block;background:#18242f;color:#f5f1e9;font:14px 
    <div class="stPair"><button id="cfBegin"><svg viewBox="0 0 24 24"><path d="M6 4v16l14-8z" fill="currentColor"/></svg><span><span class="stLong">Смотреть экскурсию</span><span class="stShort">Экскурсия</span></span></button>
     <div class="cyTrips" role="group" aria-label="Прогулки по окрестностям"><button id="stCover" type="button" class="stanitsaOpen" aria-haspopup="dialog" aria-label="Прогулка по станице Анапской"><span><span>Станица </span>Анапская</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
     <button id="suCover" data-route="supsekh" type="button" class="stanitsaOpen" aria-haspopup="dialog" aria-label="Прогулка по Супсеху"><span>Супсех</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+    <button id="djCover" data-route="dzhemete" type="button" class="stanitsaOpen" aria-haspopup="dialog" aria-label="Прогулка по Джемете"><span>Джемете</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
     <button id="cyCover" data-route="tsibanobalka" type="button" class="stanitsaOpen" aria-haspopup="dialog" aria-label="Прогулка по Цибанобалке"><span>Цибанобалка</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
     <button id="vtCover" data-route="vityazevo" type="button" class="stanitsaOpen" aria-haspopup="dialog" aria-label="Прогулка по Витязеву"><span>Витязево</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button></div>
     <div id="cfMeta"></div></div>
@@ -1481,7 +1483,7 @@ body.atlasOpen #allMap{display:block;background:#18242f;color:#f5f1e9;font:14px 
  </div>
  <div id="epochFeedback" role="status" hidden></div>
 </dialog>
-<script defer src="epochs.js?v=vt-1"></script>
+<script defer src="epochs.js?v=dj-1"></script>
 <script defer src="history.js"></script>
 <script defer src="urban.js"></script>
 <script defer src="early.js"></script>
@@ -1504,8 +1506,10 @@ body.atlasOpen #allMap{display:block;background:#18242f;color:#f5f1e9;font:14px 
 <script defer src="tsibanobalka-models.js"></script>
 <script defer src="vityazevo.js"></script>
 <script defer src="vityazevo-models.js"></script>
-<script defer src="stanitsa-models.js?v=vt-1"></script>
-<script defer src="anapa.js?v=vt-1"></script>
+<script defer src="dzhemete.js"></script>
+<script defer src="dzhemete-models.js"></script>
+<script defer src="stanitsa-models.js?v=dj-1"></script>
+<script defer src="anapa.js?v=dj-1"></script>
 <script defer src="preview.js?v=time-1892-1991"></script>
-<script defer src="stanitsa-tour.js?v=vt-1"></script>
+<script defer src="stanitsa-tour.js?v=dj-1"></script>
 </body></html>
