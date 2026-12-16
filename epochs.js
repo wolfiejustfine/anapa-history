@@ -14,6 +14,9 @@
     { key:'factory', label:'Фабрика', title:'Витязевская птицефабрика', years:[1971,1974], split:48,
       images:['cy-build.jpg','cy-factory.jpg'],
       note:'Цибанобалка. В июле 1971 года началась стройка, в 1974-м фабрику ввели в эксплуатацию. План корпусов условный.' },
+    { key:'yard', label:'Двор', title:'Витязево · сельский двор', years:[1949,1956], split:49,
+      images:['vt-yard.jpg','vt-return.jpg'],
+      note:'Справа от дорожки вместо кирпичных стен появился дом. По краям двора подросли деревья. Обе сцены показывают условный двор.' },
     { key:'bay', label:'Бухта', title:'Анапская бухта', years:[1913,1986], split:50,
       note:'С высоты видно, как уплотнилась сетка улиц. У воды легче всего заметить разницу по очертаниям порта и причалов.' }
   ];
@@ -49,7 +52,7 @@
     active = place;
     feedback.hidden = true;
     setUrl(place.key);
-    stage.classList.toggle('epochFarm',place.key==='factory');
+    stage.classList.toggle('epochFarm',!!place.images);
     byId('epochTitle').textContent = place.title;
     byId('epochNote').textContent = place.note;
     before.textContent = place.years[0];

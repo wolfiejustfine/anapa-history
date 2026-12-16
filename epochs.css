@@ -91,7 +91,7 @@
 #epochStage[aria-busy=true] #epochPictures {visibility:hidden}
 #epochs .epochInfo {padding:13px var(--pad) 14px}
 #epochs #epochNote {font:400 16px/1.4 Arial,sans-serif;color:#f5f2e7;margin:0 0 12px;min-height:2.8em;text-wrap:pretty}
-#epochChoices {display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+#epochChoices {display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
 #epochs .epochFoot {color:#ced9db;margin-top:12px;font:13px/1.3 Arial,sans-serif}
 #epochs .epochFoot span+span {font-size:11px;color:#acc3cc}
 #epochs .epochFoot a {color:inherit;text-underline-offset:2px}
@@ -159,8 +159,8 @@
 }
 
 #epochStage.epochFarm #epochPictures img{object-fit:contain}
-@media (max-width:760px),(max-height:550px) {
+@media (max-width:860px),(max-height:595px) {
   #epochs #epochChoices{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
   #epochs #epochChoices button{font-size:clamp(11px,3.35vw,13px);padding-inline:1px}
-  #epochs #epochChoices button:last-child{grid-column:span 2}
+
 }

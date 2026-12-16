@@ -32,11 +32,11 @@ anapaWeb.stanitsa.build = function({T, group, alt, mat, solid, unit, villageLots
       batches.get(geo).push([transform.matrix.clone(),new T.Color(col)]);
     }
     const B=(...v)=>part(block,...v), R=(...v)=>part(rod,...v), O=(...v)=>part(leaf,...v);
-    function finish(){
+    function finish(parent=g){
       for(const [geo,list] of batches){
         const m=new T.InstancedMesh(geo,paint,list.length);
         list.forEach(([matrix,col],i)=>{m.setMatrixAt(i,matrix);m.setColorAt(i,col)});
-        m.castShadow=true;m.receiveShadow=true;g.add(m);
+        m.castShadow=true;m.receiveShadow=true;parent.add(m);
       }
     }
     function sign(txt,x,z,h,w,d,color=sea){
@@ -99,6 +99,17 @@ anapaWeb.stanitsa.build = function({T, group, alt, mat, solid, unit, villageLots
     function fence(x,z,n){
       for(let i=0;i<=n;i++)B(x+i,z,.54,.11,.103,1.08,wood);
       for(let h of [.31,.79])B(x+n*.5,z,h,n,.12,.13,wood);
+    }
+    if(lot.hub==='vitVillage'){
+      function batch(draw){
+        finish();batches.clear();
+        const layer=new T.Group();g.add(layer);
+        draw();finish(layer);batches.clear();
+        return layer;
+      }
+      anapaWeb.vityazevo.buildLot(lot,{B,R,O,part,ring,sign,house,windowAt,entry,tree,person,hedge,bench,fence,g,T,mat,solid,batch});
+      finish();
+      continue;
     }
     if(lot.hub==='cy'){
       anapaWeb.tsibanobalka.buildLot(lot,{B,R,O,part,ring,sign,house,windowAt,entry,tree,person,hedge,bench,fence,

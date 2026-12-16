@@ -1728,8 +1728,8 @@ const cats={town:['Город',ink],north:['Посёлки','#34613e'],pp:['Пи
 const layers=new Set(Object.keys(cats)),dict=new Map(DATA.events.map(a=>[a.id,a])),av=new Map(R.avenue.records.map(a=>[a.id,a])),north=R.north.sites;
 const LAND=anapaWeb.urban;
 const district=anapaWeb.district;
-const stanitsa=anapaWeb.stanitsa, supsekh=anapaWeb.supsekh, tsibanobalka=anapaWeb.tsibanobalka;
-const villageLots=stanitsa.lots.concat(supsekh.lots,tsibanobalka.lots);
+const stanitsa=anapaWeb.stanitsa, supsekh=anapaWeb.supsekh, tsibanobalka=anapaWeb.tsibanobalka, vityazevo=anapaWeb.vityazevo;
+const villageLots=stanitsa.lots.concat(supsekh.lots,tsibanobalka.lots,vityazevo.lots);
 const stationStop=id=>stanitsa.stops.findIndex(stop=>stop.id===id);
 const EARLY=anapaWeb.early;
 const T=THREE;
@@ -2316,9 +2316,9 @@ solid(wallsGeo,rock,floor,false);
  const customPlots=[...seasonsWithMesh,...peakLots,...lateLots];
  const oldPlots=[...oldWalk,...resortViews.filter(v=>v.form&&!oldById.has(v.id))];
  function oldPlot(x,y,r,early){
-  if((x < -130 && x > -340 && y < -1350 && y > -1760)||(x>1240 && x<1470 && y< -1020 && y> -1440)||(x< -2890&&x> -3290&&y>290&&y<1220))for(const v of villageLots){
+  if((x < -130 && x > -340 && y < -1350 && y > -1760)||(x>1240 && x<1470 && y< -1020 && y> -1440)||(x< -2890&&x> -3290&&y>290&&y<1220)||(x< -3100&&x> -4200&&y>1780&&y<3600))for(const v of villageLots){
    const earlyPlot=v.hub==='cy'&&aroundMill([x,y])?v.year<1971:v.year<1945;
-   if(earlyPlot!==early || v.id==='anGather' || v.id==='anMem' && !r)continue;
+   if(earlyPlot!==early && !(v.hub==='vitVillage'&&!early&&v.toYear>=1945) || v.id==='anGather' || v.id==='anMem' && !r)continue;
    const c=cos(v.angle),s=sin(v.angle),u=(x-v.x)*c+(y-v.y)*s,z=(y-v.y)*c-(x-v.x)*s;
    if(v.id==='anMem' && r && Math.abs(u)<2.6+r && z>=6 && z<19)return v.year;
    if(Math.abs(u)<v.w/2+r&&Math.abs(z)<v.d/2+r)return v.year
@@ -2362,6 +2362,7 @@ solid(wallsGeo,rock,floor,false);
  }
  for(let period of [false,true])for(let [id,yr,fl,type,ring,end,addr] of (period?EARLY.b:base.b)){
  if(!period&&id){
+  if(id==='vitSchool'||id==='vitHall')continue;
   if(peakById.has(id)&&id!=='PP-048'||id==='flowers')continue;
   const v=postStages.get(id);
   if(v?.flags.includes('replace')){
@@ -8370,7 +8371,7 @@ function rebuild(){
  if(year>=1944&&year<1950&&!shown.some(s=>s.id==='clinic'))shown.push({...R.points.find(s=>s.id==='clinic'),x:EARLY.xy.clinic[0],y:EARLY.xy.clinic[1],areaOnly:true});
  if(year===1941)shown.push(...EARLY.photo);
  if(year<1945){
- const starts={dzSchool:1903,upVillage:1920,vitWine:1944};
+ const starts={dzSchool:1903,upVillage:1920,vitWine:1944,vitVillage:1929};
  for(let a of R.points)if(starts[a.id]<=year)shown.push({...a,year:starts[a.id],areaOnly:true,anchor:true});
  }
  if(year>=1909&&!shown.some(a=>a.id==='PP-013'))shown.push({...R.points.find(a=>a.id==='PP-013')});
@@ -8792,6 +8793,18 @@ function card(a){
  }
  const suStop=supsekh.stops.findIndex(v=>v.id===a.id);
  if(a.id==='su'||suStop>=0)button(panel,'Прогулка по Супсеху →',()=>supsekh.open(Math.max(0,suStop)),'visitA');
+ const vtStop=vityazevo.stops.findLastIndex(v=>v.id===a.id&&v.year<=year);
+ const vtFirst=vityazevo.stops.findIndex(v=>v.id===a.id);
+ if(vtFirst>=0||a.id==='vitWine'){
+  const pos=a.id==='vitWine'?1:vtStop>=0?vtStop:a.id==='vitVillage'?0:vtFirst;
+  button(panel,'Прогулка по Витязеву →',()=>vityazevo.open(pos),'visitA');
+  if(a.id==='vitVillage'&&year>=1949)button(panel,'Сравнить 1949 и 1956 годы',e=>$('epochs').showPlace('yard',e.currentTarget),'visitA');
+  if(a.id==='vtResort'){
+   const toggle=button(panel,'',()=>{vityazevo.setAutumn(!vityazevo.autumn);setSun(vityazevo.autumn?17.4:15.9);caption()},'visitA');
+   function caption(){toggle.textContent=vityazevo.autumn?'Показать летом':'Показать осенью'}
+   caption()
+  }
+ }
  const cyStop=tsibanobalka.stops.findIndex(v=>v.id===a.id);
  if(a.id==='cy'||cyStop>=0)button(panel,'Прогулка по Цибанобалке →',()=>tsibanobalka.open(Math.max(0,cyStop)),'visitA');
  if(tsibanobalka.stops[cyStop]?.compare)button(panel,'Сравнить 1971 и 1974 годы',e=>$('epochs').showPlace('factory',e.currentTarget),'visitA');
@@ -14205,6 +14218,7 @@ function showSheetCF(type){
  for(const id of ['cfTop','cfPlayer','cfCover','cvPanel'])$(id).inert=true;
  if(type==='index'){
   $('cfName').textContent='Главы экскурсии';
+  button(p,'По Витязеву · 12 остановок →',()=>{hideSheetCF(false);vityazevo.open(0)},'cfLink');
   button(p,'По Цибанобалке · 12 остановок →',()=>{hideSheetCF(false);tsibanobalka.open(0)},'cfLink');
   button(p,'По Супсеху · 12 остановок →',()=>{hideSheetCF(false);supsekh.open(0)},'cfLink');
   button(p,'По станице Анапской · 12 остановок →',()=>{hideSheetCF(false);stanitsa.open(0)},'cfLink');
@@ -14535,8 +14549,9 @@ $('epochs')?.addEventListener('close',()=>{
 
 initGl();new ResizeObserver(resize).observe(G);change(1989,false);resize();
 restoreCF();
-stanitsa.has3D=supsekh.has3D=tsibanobalka.has3D=()=>!!city3;
-stanitsa.showOnMap=supsekh.showOnMap=tsibanobalka.showOnMap=stop=>{
+stanitsa.has3D=supsekh.has3D=tsibanobalka.has3D=vityazevo.has3D=()=>!!city3;
+stanitsa.showOnMap=supsekh.showOnMap=tsibanobalka.showOnMap=vityazevo.showOnMap=stop=>{
+ if(stop.autumn)vityazevo.setAutumn(stop.hour===stop.autumn);
  if(cine.on)leaveCF();
  takeControl();closePanel();change(stop.year,false);
  const spot=get(stop.id);

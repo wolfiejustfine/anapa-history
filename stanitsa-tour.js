@@ -2,6 +2,7 @@
   'use strict';
   const routes={
     stanitsa:Object.assign(anapaWeb.stanitsa,{key:'stanitsa',title:'Станица Анапская',prefix:'st'}),
+    vityazevo:Object.assign(anapaWeb.vityazevo,{key:'vityazevo',title:'Витязево',prefix:'vt'}),
     tsibanobalka:Object.assign(anapaWeb.tsibanobalka,{key:'tsibanobalka',title:'Цибанобалка',prefix:'cy'}),
     supsekh:Object.assign(anapaWeb.supsekh,{key:'supsekh',title:'Супсех',prefix:'su'})
   };
@@ -53,7 +54,7 @@
     </div>
     <div id="stCredit">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · OpenFreeMap · Terrain Tiles</div>
     <div id="stToast" role="status" hidden></div>`;
-  let current=0, version=0, toast, origin=null, daylight=false;
+  let current=0, version=0, toast, origin=null, alternate=false;
   function setUrl(stop){
     const url=new URL(location.href);
     for(const key in routes)url.searchParams.delete(key);
@@ -78,7 +79,7 @@
     const action=$('stChange');
     action.hidden=true;
     action.onclick=null;
-    daylight=false;
+    alternate=false;
     $('stDate').textContent=s.period||s.year;
     $('stDate').classList.toggle('period',!!s.period);
     $('stCount').textContent='Остановка '+(index+1)+' из '+stops.length;
@@ -113,21 +114,24 @@
       $('stPicture').replaceChildren(img);
       status.hidden=true;
       if(s.compare){
-        action.textContent='Сравнить 1971 и 1974 ↔';
+        action.textContent=s.compare==='yard'?'Сравнить 1949 и 1956 ↔':'Сравнить 1971 и 1974 ↔';
         action.hidden=false;
         action.onclick=()=>$('epochs').showPlace(s.compare,action);
-      }else if(s.daylight){
+      }else if(s.daylight||s.autumn){
+        const offSeason=!!s.autumn;
+        const showAlt=offSeason?'Показать осенью':'Показать днём ☀';
+        const showMain=offSeason?'Показать летом':'Показать вечером ☾';
         const day=new Image();
-        day.alt='Днём. '+img.alt;
-        day.src=route.prefix+'-'+s.slug+'-day.jpg';
+        day.alt=(offSeason?'Осенью. ':'Днём. ')+img.alt;
+        day.src=route.prefix+'-'+s.slug+(offSeason?'-autumn.jpg':'-day.jpg');
         day.decode().then(()=>{
           if(version!==token)return;
           action.hidden=false;
-          action.textContent='Показать днём ☀';
+          action.textContent=showAlt;
           action.onclick=()=>{
-            daylight=!daylight;
-            $('stPicture').replaceChildren(daylight?day:img);
-            action.textContent=daylight?'Показать вечером ☾':'Показать днём ☀';
+            alternate=!alternate;
+            $('stPicture').replaceChildren(alternate?day:img);
+            action.textContent=alternate?showMain:showAlt;
           };
         }).catch(()=>{ /* The primary view remains available. */ });
       }
@@ -154,7 +158,7 @@
     origin=null;
     dlg.close();
     const stop=stops[current];
-    route.showOnMap(daylight?{...stop,hour:stop.daylight}:stop);
+    route.showOnMap(alternate?{...stop,hour:stop.autumn||stop.daylight}:stop);
   };
   dlg.addEventListener('close',()=>{
     version++;setUrl(null);
@@ -169,7 +173,7 @@
     if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dlg.close();
   });
   window.addEventListener('keydown',e=>{
-    if(!dlg.open)return;
+    if(!dlg.open||$('epochs').open)return;
     e.stopImmediatePropagation();
     if(e.target===$('stPick')||e.ctrlKey||e.altKey||e.metaKey)return;
     const n={ArrowLeft:current-1,ArrowRight:current+1,Home:0,End:stops.length-1}[e.key];
