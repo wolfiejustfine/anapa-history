@@ -1014,6 +1014,7 @@ body.atlasOpen #allMap{display:block;background:#18242f;color:#f5f1e9;font:14px 
 <link rel="stylesheet" href="epochs.css?v=city-2">
 <link rel="stylesheet" href="stanitsa.css?v=atlas-1">
 <link rel="stylesheet" href="atlas.css?v=1">
+<link rel="stylesheet" href="museum.css?v=1">
 </head>
 <body class="atlasOpen"><div id="allMap">
 <section id="pagesTour" aria-label="Анапа сквозь время без WebGL" hidden>
@@ -1223,9 +1224,15 @@ body.atlasOpen #allMap{display:block;background:#18242f;color:#f5f1e9;font:14px 
 <div id="tipA"></div>
 <div id="altA" hidden><span></span><b></b></div><div id="creditA"><a href="https://registry.opendata.aws/terrain-tiles/" rel="noopener" target="_blank">Terrain Tiles</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a> · OpenFreeMap</div>
 </div>
-<div id="timeA"><b id="yearA">1989</b><button id="backA" aria-label="На год раньше">‹</button><button id="playA" title="Показать появление объектов">▷</button><button id="nextA" aria-label="На год позже">›</button>
-<div id="scaleA"><input type="range" min="1892" max="1991" value="1989" id="sliderA" aria-label="Год"><div id="marksA"></div></div>
-<button id="eventsA">События</button></div>
+<div id="timeA"><button id="yearA" title="Выбрать год" aria-haspopup="dialog">1989</button><button id="backA" aria-label="На год раньше">‹</button><button id="playA" title="Показать появление объектов">▷</button><button id="nextA" aria-label="На год позже">›</button>
+<div id="scaleA"><div id="chronicleBars" aria-hidden="true"></div><input type="range" min="1892" max="1991" value="1989" id="sliderA" aria-label="Год"><div id="marksA"></div></div>
+<button id="eventsA">События</button><div id="yearTip" hidden aria-hidden="true"></div></div>
+<dialog id="yearPicker" aria-labelledby="yearsTitle" aria-describedby="yearLegend">
+ <header><h2 id="yearsTitle">Выберите год</h2><button id="closeYears" aria-label="Закрыть выбор года">×</button></header>
+ <p id="yearLegend">Чем длиннее полоска, тем больше записей в хронике за этот год.</p>
+ <div id="calendarYears" role="group" aria-label="1892–1991"></div>
+ <div id="yearHint"></div>
+</dialog>
 </div>
 <header><button id="returnAtlas">← Общая карта</button><div class="brand">Анапа сквозь время</div><div class="modes"><button id="tab-region">Побережье</button><button id="tab-avenue">Проспект</button><button id="tab-model">3D-карта</button><button id="tab-air">Аэросъёмка</button><button id="tab-summer">Лето 1913</button><button id="tab-plan">План 1913</button><button id="tab-survey" class="on">Карта 1973</button><button id="tab-time">Хронология</button></div><div class="actions"><span id="dateTag" class="date">27 марта 1973</span><button id="about">Источники</button></div></header>
 <main id="avenue" hidden>
@@ -1514,7 +1521,8 @@ body.atlasOpen #allMap{display:block;background:#18242f;color:#f5f1e9;font:14px 
 <script defer src="dzhemete-models.js"></script>
 <script defer src="stanitsa-models.js?v=dj-1"></script>
 <script defer src="street.js?v=life-1"></script>
-<script defer src="anapa.js?v=atlas-1"></script>
+<script defer src="museum.js?v=1"></script>
+<script defer src="anapa.js?v=museum-1"></script>
 <script defer src="preview.js?v=city-2"></script>
 <script defer src="stanitsa-tour.js?v=atlas-1"></script>
 </body></html>

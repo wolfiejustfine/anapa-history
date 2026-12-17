@@ -8844,7 +8844,11 @@ let ambientTimer=0,lastHash=0;function paint(now){
  if(!active3())throw e;
  console.error(e);if(cine.on)leaveCF();city3=null;$('nowebgl').hidden=false;background()
  }
- $('boot3').hidden=true;if(!city3){$('scene3').hidden=true;return}
+ if(!$('boot3').hidden){
+  $('boot3').hidden=true;
+  if(city3&&cine.cover&&!reduce)$('cinema').classList.add('presented')
+ }
+ if(!city3){$('scene3').hidden=true;return}
  if(cine.on){
   if(!cine.drawer&&!document.hidden&&!$('epochs')?.open&&!$('stanitsa')?.open){
    if(cine.run)refresh();
@@ -8900,7 +8904,7 @@ function change(y,reset=true,scrub=false){
  for(let [key,title] of Object.entries({portView:y<1969?'Пристань':'Морской вокзал',lampView:y<1909?'Высокий берег':y>=1943&&y<1955?'Временный огонь':'Маяк',centerView:y<1945?'Русские ворота':'Городской парк',microView:y<1945?'Базарная площадь':'12-й микрорайон'})){
    const btn=$('fastA').querySelector('[data-go="'+key+'"]');if(btn.textContent!==title)btn.textContent=title
  }
- $('yearA').textContent=y;$('sliderA').value=y;$('eventsA').textContent='События · '+DATA.events.filter(e=>e.year===year).length;
+ chronicle.update(y);
  if(currentRoute){stopTrip();closePanel()}
  rebuild();
 
@@ -8921,12 +8925,22 @@ function sources(links,node=$('cardA')){
 }
 function infoEvent(e,open=false){
  const t=write('details','');t.open=open;
- write('summary',e.year+' · '+e.title,'',t);write('p',e.text,'',t);sources(e.urls||[],t);
+ write('summary',e.year+' · '+e.title,'',t);
+ anapaWeb.museum.markEvent(t,e);
+ write('p',e.text,'',t);sources(e.urls||[],t);
  return t
 }
 function showEvents(){
  stopTrip();selected='';show('cardA');$('cardA').replaceChildren();write('div','Летопись · '+year,'overA');
  let es=DATA.events.filter(e=>e.year===year);
+ const jumps=write('div','','yearJumps');
+ for(const dir of [-1,1]){
+  const list=DATA.events.map(e=>e.year).filter(y=>y>=1892&&y<=1991&&(y-year)*dir>0);
+  if(!list.length)continue;
+  const to=dir<0?Math.max(...list):Math.min(...list);
+  const b=button(jumps,dir<0?'← '+to:to+' →',()=>{takeControl();change(to,false)},'visitA');
+  b.title=(dir<0?'Предыдущий':'Следующий')+' год с записями';b.setAttribute('aria-label',b.title+' · '+to)
+ }
  if(!es.length)write('p','За этот год событий пока нет.');
  for(let e of es){
  const t=infoEvent(e,es.length===1),a=locate(e);
@@ -8942,10 +8956,31 @@ function showEvents(){
  }
  refresh()
 }
+function catalogueCard(v,{refs='',base=false}={}){
+ const item=base?v:get(v.id)||v,panel=$('cardA');
+ const explicit=String(refs||'').split(/\s+/).map(key=>dict.get(key)).filter(e=>e&&e.year<=year);
+ const events=explicit.length?explicit:(item.links||[]);
+ const old=oldById.get(v.id),resort=resortViews[resortId.get(v.id)];
+ const entry=[resort,old].find(r=>r?.pics?.length&&year>=r.from&&year<r.end);
+ if(base&&entry){
+  const list=entry.pics.filter(no=>seasonImage(no));
+  if(list.length){
+   const photo=button(panel,'',()=>zoomPostcards(entry,list,0),'archivePreview');
+   const img=new Image();img.src=seasonImage(list[0]);img.alt='';
+   const caption=write('span','Архивный вид','',photo);
+   write('small',list.length===1?'Открыть изображение ↗':'Открыть галерею · '+list.length+' ↗','',caption);
+   photo.prepend(img)
+  }
+ }
+ anapaWeb.museum.evidence({panel,item,year,events,base,area:!!item.regional,
+  photo:!!panel.querySelector('.postcard,.archivePreview')})
+}
+
 function card(a){
  if(!a)return;show('cardA');const panel=$('cardA');panel.replaceChildren();
  let p=av.get(a.id),n=north[a.id],m=a.more||[],h=a.cat==='home',title=n?.name||a.title||p?.name||a.name;
  write('div',cats[a.cat][0]+' · '+year,'overA');write('h2',title);
+ catalogueCard(a,{base:true});
  if(a.id==='an'||stationStop(a.id)>=0||a.id==='an12'){
   const pos=a.id==='an12'?stationStop('anStadium'):Math.max(0,stationStop(a.id));
   button(panel,'Прогулка по станице →',()=>stanitsa.open(pos),'visitA')
@@ -9468,6 +9503,7 @@ function facadeView(i=0,old=false,straight=false,keep=false){
  if(v.id==='hotel')button(actions,'1934 год',()=>seasonWalk(resortId.get('hotel')),'visitA');
  if(v.id==='bud')button(actions,'Лечебница 1913',()=>oldTour(oldWalk.findIndex(q=>q.id==='bud')),'visitA');
  facadeLink(v,panel);
+ catalogueCard(v);
  if(keep){refresh();return}
  frameFacade(v,straight)
 }
@@ -9735,6 +9771,7 @@ function oldTour(i=0,chosen,straight=false,hold=false){
  if(v.id!=='temple')facadeLink(archive,panel);
  if(v.id==='temple')facadeLink({link:dict.get('EV-029').urls[0],source:'Анапский музей'},panel);
  if(v.id==='bud')button(actions,'«Парус» 1989',()=>facadeView(centralViews.findIndex(a=>a.id==='bud')),'visitA');
+ catalogueCard(v);
  if(v.id==='lamp'&&state!==1908)button(actions,lightTime>=19.5||lightTime<6?'День':'Вечер',function(){setSun(this.textContent==='Вечер'?21.2:16.5);this.textContent=lightTime>19?'День':'Вечер';refresh()},'visitA');
  if(!hold)frameFacade(v,straight);else refresh()
 }
@@ -9891,6 +9928,7 @@ function seasonWalk(i=0,requested,straight=false,hold=false){
   if(v.id==='hotel')button(actions,'После войны',()=>facadeView(centralViews.findIndex(q=>q.id==='hotel'),true),'visitA');
   if(v.id==='bud')button(actions,'1913 год',()=>oldTour(1),'visitA');
   if(v.id==='city9')button(actions,'Курортная',()=>seasonWalk(2,1932),'visitA');
+  catalogueCard(v,{refs:v.e});
   const ref=resortLinks[v.id]?.[state];facadeLink({link:ref?.[0]||v.link||dict.get(v.e).urls[0],source:ref?.[1]||v.source},panel)
  }
  if(!hold)frameFacade(v,straight);else refresh()
@@ -10027,6 +10065,7 @@ function warWalk(i=0,requested,straight=false,hold=false,instant=false){
   if(v.id==='lamp'&&y===1943)button(actions,lightTime<6||lightTime>=19.7?'Днём':'Вечером',function(){
    const dark=lightTime<6||lightTime>=19.7;setSun(dark?14:20.5);this.textContent=dark?'Вечером':'Днём'
   },'visitA');
+  catalogueCard(v,{refs:stage[1]});
   const e=dict.get(stage[1]);facadeLink({link:e.urls[0],source:e.title},panel);
   if(v.id==='hospital'&&y===1943)facadeLink({link:dict.get('RCV-07').urls[0],source:'22 сентября · 18 пациентов'},panel);
   if(i===0)button(panel,'Сравнить снимки 1941 и 1944 →',()=>warWalk(warAir),'visitA');
@@ -10750,6 +10789,7 @@ function postWalk(i=0,requested,straight=false,hold=false,instant=false){
   facadeLink({link:e.urls[0],source:e.title},sources);
   write('p',e.text,'',sources)
  }
+ catalogueCard(v,{refs:s[1]});
  const view=v.id==='rodina'?{...v,x:v.x-2.65,y:v.y-1.6}:
   v.id==='games'?{...v,x:v.x+3.89,y:v.y+5.88,height:7.94}:v;
  if(!hold)frameFacade(view,straight,instant);else refresh()
@@ -13394,7 +13434,7 @@ function resortRoute(isLate,i=0,requested,straight=false,hold=false,instant=fals
   b.title=item.year+' · '+item.name;b.setAttribute('aria-label',b.title);if(j===i)b.setAttribute('aria-current','step')
  });
  }
- write('h2',title);write('p',copy,'eraText');
+ write('h2',title);catalogueCard(v,{refs});write('p',copy,'eraText');
  if(v.stages.length>1){
   write('small','То же место в разные годы','compareNote');
   const bar=write('div','','yearsOld',panel);
@@ -14463,6 +14503,7 @@ function openCF(cover=false,play=false){
   cine.on=true;$('allMap').classList.add('cinematic');$('cinema').hidden=false;
   $('cfResume').hidden=true;clearTimeout(ambientTimer)
  }
+ if(!cover)$('cinema').classList.remove('presented');
  clearCV();hideSheetCF(false);cine.cover=cover;cine.shown=-1;
  $('cinema').classList.toggle('cover',cover);
  $('cfBrand').inert=cover;
@@ -14490,6 +14531,7 @@ function leaveCF(){
  dist=(lo+hi)*.5;
  cam={x:t.x+(d-dist)*c*sinA,y:t.y+(d-dist)*c*cosA,a:t.a,p:t.p,k:clamp(t.k*d/dist,.019,65)};
  cine.growth=null;cine.train=null;cine.moving=false;cine.on=false;surfCF();
+ $('cinema').classList.remove('presented');
  $('cinema').hidden=true;$('allMap').classList.remove('cinematic');
  const opts=cine.options;climate=opts.climate;autoTime=opts.autoTime;
  for(const [id,checked]of opts.flags)$(id).checked=checked;
@@ -14734,6 +14776,10 @@ $('epochs')?.addEventListener('close',()=>{
  if(cine.on){cine.stamp=null;refresh()}
 });
 
+const chronicle=anapaWeb.museum.timeline({
+ events:DATA.events,stop:takeControl,
+ choose:y=>{takeControl();change(y)}
+});
 initGl();new ResizeObserver(resize).observe(G);change(1989,false);resize();
 restoreCF();
 function frameStreet(stop,near){
@@ -14758,6 +14804,7 @@ function showStreet(stop,hour=stop.hour,near=false){
  panel.replaceChildren();
  write('div','Жизнь города · '+stop.year,'overA');
  write('h2',stop.title);
+ catalogueCard(stop);
  const group=label=>{
   const row=write('div','','lifeYears');
   row.role='group';row.setAttribute('aria-label',label);
