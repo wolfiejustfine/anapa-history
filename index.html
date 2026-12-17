@@ -1015,7 +1015,7 @@ body.atlasOpen #allMap{display:block;background:#18242f;color:#f5f1e9;font:14px 
 }
 </style>
 <link rel="stylesheet" href="epochs.css?v=city-2">
-<link rel="stylesheet" href="stanitsa.css?v=city-2">
+<link rel="stylesheet" href="stanitsa.css?v=life-1">
 </head>
 <body class="atlasOpen"><div id="allMap">
 <section id="pagesTour" aria-label="Анапа сквозь время без WebGL" hidden>
@@ -1027,6 +1027,7 @@ body.atlasOpen #allMap{display:block;background:#18242f;color:#f5f1e9;font:14px 
    <div class="liteChoices">
     <button id="epochLite" type="button" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v20M9 5H3v14h6m6 0h6V5h-6M6 12h3m6 0h3"/></svg>Сравнить эпохи</button>
     <button id="anapaArchive" type="button">Открыть архив <span aria-hidden="true">→</span></button>
+    <button id="lifeLite" type="button" class="stanitsaOpen" data-route="street" aria-haspopup="dialog">Жизнь города · 1913–1985 →</button>
     <div class="cyTrips" role="group" aria-label="Прогулки по окрестностям"><button type="button" class="stanitsaOpen" id="stLite" aria-haspopup="dialog"><span class="stFull">Станица Анапская</span><span class="stNarrow">Анапская</span> <span aria-hidden="true">→</span></button>
     <button type="button" class="stanitsaOpen" id="suLite" data-route="supsekh" aria-haspopup="dialog">Супсех <span aria-hidden="true">→</span></button>
     <button type="button" class="stanitsaOpen" id="djLite" data-route="dzhemete" aria-haspopup="dialog">Джемете <span aria-hidden="true">→</span></button>
@@ -1072,7 +1073,7 @@ body.atlasOpen #allMap{display:block;background:#18242f;color:#f5f1e9;font:14px 
     <button id="djCover" data-route="dzhemete" type="button" class="stanitsaOpen" aria-haspopup="dialog" aria-label="Прогулка по Джемете"><span>Джемете</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
     <button id="cyCover" data-route="tsibanobalka" type="button" class="stanitsaOpen" aria-haspopup="dialog" aria-label="Прогулка по Цибанобалке"><span>Цибанобалка</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
     <button id="vtCover" data-route="vityazevo" type="button" class="stanitsaOpen" aria-haspopup="dialog" aria-label="Прогулка по Витязеву"><span>Витязево</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button></div>
-    <div id="cfMeta"></div></div>
+    <div id="cfMeta"><span></span><button type="button" class="stanitsaOpen" id="lifeCover" data-route="street" aria-haspopup="dialog">Жизнь города →</button></div></div>
   </div>
   <div id="cfCredit"><span>Высокий берег</span>1955 год · Реконструкция</div>
   <div id="cfEras"></div>
@@ -1157,7 +1158,7 @@ body.atlasOpen #allMap{display:block;background:#18242f;color:#f5f1e9;font:14px 
 <p>С 1945 года для улиц и фоновых домов использованы в том числе современные ориентиры. Для ранних поселений использованы современные направления улиц. Дома и участки передают характер местности. Точная планировка неизвестна. Границы и внешний вид зданий условны. Пунктиром показаны приблизительные привязки и пути. В Анапской, Супсехе и Цибанобалке фоновые дома и сады условны. Даты относятся только к подписанным объектам. Рост жилой застройки Цибанобалки в 1971–1974 годах показан схематично. Пути из Анапы в эти три населённых пункта рассчитаны по современным дорогам (OSRM).</p>
 <p>Смена года сохраняет ракурс. Для сравнения двух лет отключите подлёт к новым объектам.</p>
 </div>
-<div id="placebox" hidden><div class="overA">Места</div><h2>Анапа и окрестности</h2><button id="cinemaA">Сто лет у моря →<small>Единая экскурсия · 1892–1991 · 34 эпизода</small></button><button id="stMenu" class="stanitsaOpen" aria-haspopup="dialog">Станица Анапская →<small>12 остановок · 1918–1990</small></button><button id="suMenu" data-route="supsekh" class="stanitsaOpen" aria-haspopup="dialog">Супсех →<small>12 остановок · 1914–1987</small></button><button id="cyMenu" data-route="tsibanobalka" class="stanitsaOpen" aria-haspopup="dialog">Цибанобалка →<small>12 остановок · от мельницы до школы</small></button><button id="lateA">Позднесоветская Анапа →<small>21 остановка · 1985–1991 · жилые кварталы и курорт</small></button><button id="peakA">Расцвет курорта →<small>26 остановок · 1960–1985 · сравнение двух лет</small></button><button id="postwarA">Возвращение курорта →<small>16 остановок · по одной на каждый год с 1945-го по 1960-й</small></button><button id="warA">Анапа в годы войны →<small>13 остановок · 1941–1945</small></button><button id="air44A">Сравнить снимки 1941 и 1944 →<small>Бухта, Анапка и жилые кварталы</small></button><button id="seasonA">Довоенный курорт →<small>12 остановок · Анапа 1920–1941 годов</small></button><button id="air41A">Аэрофотосъёмка 1941 →<small>Город в июне и ноябре на 3D-карте</small></button><button id="tradeA">От базара до гимназии →<small>8 остановок · лавки, пристань и школы</small></button><button id="postcardsA">Старая Анапа на открытках →<small>14 остановок · от маяка до поликлиники</small></button><button id="archA">Архитектура центра →<small>7 остановок · 1957–1989</small></button><button id="lifeA">Жизнь у моря →<small>Пляжи, катера и регата · 1925–1990</small></button><button id="coastA">Пески Пионерского проспекта →<small>11 остановок · 1909–1988</small></button><button id="journeyA">Истории окрестностей →<small>9 остановок · 1918–1974</small></button><button id="demoStart" class="visitA">▷ Облететь весь район</button></div>
+<div id="placebox" hidden><div class="overA">Места</div><h2>Анапа и окрестности</h2><button id="cinemaA">Сто лет у моря →<small>Единая экскурсия · 1892–1991 · 34 эпизода</small></button><button id="lifeMenu" type="button" class="stanitsaOpen" data-route="street" aria-haspopup="dialog">Жизнь города →<small>Один перекрёсток · 1913–1985</small></button><button id="stMenu" class="stanitsaOpen" aria-haspopup="dialog">Станица Анапская →<small>12 остановок · 1918–1990</small></button><button id="suMenu" data-route="supsekh" class="stanitsaOpen" aria-haspopup="dialog">Супсех →<small>12 остановок · 1914–1987</small></button><button id="cyMenu" data-route="tsibanobalka" class="stanitsaOpen" aria-haspopup="dialog">Цибанобалка →<small>12 остановок · от мельницы до школы</small></button><button id="lateA">Позднесоветская Анапа →<small>21 остановка · 1985–1991 · жилые кварталы и курорт</small></button><button id="peakA">Расцвет курорта →<small>26 остановок · 1960–1985 · сравнение двух лет</small></button><button id="postwarA">Возвращение курорта →<small>16 остановок · по одной на каждый год с 1945-го по 1960-й</small></button><button id="warA">Анапа в годы войны →<small>13 остановок · 1941–1945</small></button><button id="air44A">Сравнить снимки 1941 и 1944 →<small>Бухта, Анапка и жилые кварталы</small></button><button id="seasonA">Довоенный курорт →<small>12 остановок · Анапа 1920–1941 годов</small></button><button id="air41A">Аэрофотосъёмка 1941 →<small>Город в июне и ноябре на 3D-карте</small></button><button id="tradeA">От базара до гимназии →<small>8 остановок · лавки, пристань и школы</small></button><button id="postcardsA">Старая Анапа на открытках →<small>14 остановок · от маяка до поликлиники</small></button><button id="archA">Архитектура центра →<small>7 остановок · 1957–1989</small></button><button id="lifeA">Жизнь у моря →<small>Пляжи, катера и регата · 1925–1990</small></button><button id="coastA">Пески Пионерского проспекта →<small>11 остановок · 1909–1988</small></button><button id="journeyA">Истории окрестностей →<small>9 остановок · 1918–1974</small></button><button id="demoStart" class="visitA">▷ Облететь весь район</button></div>
 <div id="lightbox" hidden><div class="overA">Свет и погода</div><h2 id="read3"></h2>
 <input type="range" min="0" max="23.983" step="0.01666667" id="hour3" aria-label="Время суток">
 <div class="times3"><button data-hour="6.25">Утро</button><button data-hour="12">День</button><button data-hour="17.65">Вечер</button><button data-hour="22">Ночь</button></div>
@@ -1483,7 +1484,8 @@ body.atlasOpen #allMap{display:block;background:#18242f;color:#f5f1e9;font:14px 
 <script defer src="dzhemete.js"></script>
 <script defer src="dzhemete-models.js"></script>
 <script defer src="stanitsa-models.js?v=dj-1"></script>
-<script defer src="anapa.js?v=city-2"></script>
+<script defer src="street.js?v=life-1"></script>
+<script defer src="anapa.js?v=life-1"></script>
 <script defer src="preview.js?v=city-2"></script>
-<script defer src="stanitsa-tour.js?v=city-2"></script>
+<script defer src="stanitsa-tour.js?v=life-1"></script>
 </body></html>

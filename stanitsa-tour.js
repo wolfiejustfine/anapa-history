@@ -1,6 +1,7 @@
 (() => {
   'use strict';
   const routes={
+    street:Object.assign(anapaWeb.street,{key:'street',title:'Жизнь города',prefix:'life'}),
     stanitsa:Object.assign(anapaWeb.stanitsa,{key:'stanitsa',title:'Станица Анапская',prefix:'st'}),
     dzhemete:Object.assign(anapaWeb.dzhemete,{key:'dzhemete',title:'Джемете',prefix:'dj'}),
     vityazevo:Object.assign(anapaWeb.vityazevo,{key:'vityazevo',title:'Витязево',prefix:'vt'}),
@@ -11,6 +12,12 @@
   function selectRoute(next){
     if(next===route)return;
     route=next;
+    const street=route.key==='street';
+    dlg.classList.toggle('streetStory',street);
+    $('stExplore').firstChild.nodeValue=street?'Оживить на 3D-карте ':'Открыть место на 3D-карте ';
+    $('stPick').setAttribute('aria-label',street?'Выбрать год':'Остановка маршрута');
+    $('stProgress').setAttribute('aria-label',street?'Годы':'Остановки прогулки');
+    $('stPrev').setAttribute('aria-label',street?'Предыдущий год':'Предыдущая остановка');
     stops=next.stops;
     $('stanitsaTitle').textContent=next.title;
     $('stPick').replaceChildren();
@@ -67,6 +74,7 @@
     $('stPick').add(new Option(title,String(i)));
     const b=document.createElement('button');
     b.type='button'; b.title=title; b.setAttribute('aria-label',title);
+    if(route.key==='street')b.textContent=stop.year;
     b.onclick=()=>go(i);
     $('stProgress').append(b);
     return b;
@@ -83,7 +91,7 @@
     alternate=false;
     $('stDate').textContent=s.period||s.year;
     $('stDate').classList.toggle('period',!!s.period);
-    $('stCount').textContent='Остановка '+(index+1)+' из '+stops.length;
+    $('stCount').textContent=(route.key==='street'?'Вид ':'Остановка ')+(index+1)+' из '+stops.length;
     $('stPick').value=String(index);
     $('stName').textContent=s.title;
     $('stText').textContent=s.text;

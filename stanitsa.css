@@ -208,3 +208,36 @@
  #allMap #cinema .cyTrips .stanitsaOpen,#allMap #cinema #cfBegin{font-size:12px;padding-inline:5px}
  #allMap #cinema #cfBegin svg{display:none}
 }
+
+/* Four dates, one viewpoint */
+#cfIntro #cfMeta{display:flex;align-items:center;gap:14px}
+#allMap #cinema #lifeCover{color:#ffdc94;min-height:32px;font-size:15px;white-space:nowrap;border:1px solid #ffdc948c;border-radius:20px;padding:5px 14px;background:#0d2a3cb8}
+#allMap #cinema #lifeCover:hover{background:#22475a}
+#allMap #pagesTour #lifeLite{grid-column:1/-1;color:#ffdc94}
+#stanitsa.streetStory #stProgress button{border-radius:20px;font-variant-numeric:tabular-nums}
+#stanitsa.streetStory #stProgress button::before{display:none}
+#stanitsa.streetStory #stProgress button:hover{background:#ffffff24}
+#stanitsa.streetStory #stProgress button[aria-current]{background:#ffdf9a22;color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+#allMap #panelA .lifeYears{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:6px 0}
+#allMap #panelA .lifeTools{grid-template-columns:1fr 1fr}
+#allMap #panelA #cardA .lifeYears .visitA{margin:0;padding:8px 2px;min-height:36px;font-size:14px}
+#allMap #panelA #cardA .lifeYears .visitA[aria-pressed=true]{background:#ffdda0;color:#132d36}
+#allMap #panelA #cardA .lifeYears .visitA:hover{box-shadow:inset 0 0 0 1px #ffdda0}
+@media(max-width:741px){
+ #cfIntro #cfMeta>span{display:none}
+ #cfIntro #cfMeta{margin:0 0 0 3px;align-self:end}
+ #allMap #cinema #lifeCover{font-size:14px;min-height:44px}
+}
+@media(max-height:550px) and (min-width:501px){
+ #allMap #cinema #lifeCover{font-size:13px;min-height:30px}
+}
+@media(max-width:540px){
+ #stanitsa.streetStory .stNav{gap:4px;padding-inline:8px}
+ #stanitsa.streetStory #stPrev{padding-inline:6px}
+ #stanitsa.streetStory #stNext{min-width:0;padding-inline:7px;font-size:12px}
+ #stanitsa.streetStory #stProgress button{font-size:12px;min-width:0}
+}
+@media(max-width:360px){
+ #allMap #cinema #lifeCover{padding-inline:8px;font-size:13px}
+ #stanitsa.streetStory #stProgress button{font-size:11px}
+}

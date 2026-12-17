@@ -1733,7 +1733,7 @@ const villageLots=stanitsa.lots.concat(supsekh.lots,tsibanobalka.lots,vityazevo.
 const stationStop=id=>stanitsa.stops.findIndex(stop=>stop.id===id);
 const EARLY=anapaWeb.early;
 const T=THREE;
-let streetEpoch=0,city3=null,simTime=0,ride=false,autoTime=false,lightTime=17.65,climate=0,nightLevel=0,tourMode=false,tourIdx=0,nextStop=0,hideUI=false,hoverSite=null;
+let crossingStart=0,streetEpoch=0,city3=null,simTime=0,ride=false,autoTime=false,lightTime=17.65,climate=0,nightLevel=0,tourMode=false,tourIdx=0,nextStop=0,hideUI=false,hoverSite=null;
 const active3=()=>!!city3;
 // Coordinates match the 1973 survey layer. Each cell has the same diagonal as its visible mesh.
 const metre=Math.hypot(.36,.066);
@@ -3758,6 +3758,7 @@ const train490=(()=>{
  let [x,y,a]=at(r,(back?r.len*2-d:d)+(back?-1:1)*m.shift);
  g.visible=run&&r.year<=year&&(kind!=='car'||(year>=1961||m.phase<.18+(year-1945)*.043)&&cam.k>.81&&Math.hypot(x-cam.x,y-cam.y)<(W+H)*.75/cam.k)&&r.id!==currentRoute;
  if(!g.visible)continue;
+ if(kind==='car'&&year>=1955&&Math.hypot(x-318.77,y-561.24)<22&&Math.hypot(cam.x-318.77,cam.y-561.24)<64&&cam.k>1.3)continue;
  if(kind==='car'&&customPlots.some(v=>!v.flat&&year>=v.phases[0][0]&&year<v.phases.at(-1)[1]&&Math.hypot(x-v.x,y-v.y)<Math.min(16,v.width*.61))){g.visible=false;continue}
  if(kind==='car'&&year<1961&&((x-244.5)**2+(y-373.8)**2<270||(x-79.11)**2+(y-215.25)**2<270)){g.visible=false;continue}
  if(back)a+=pi;let off=kind==='car'?.63:kind==='bus'?.78:0;
@@ -4001,6 +4002,10 @@ function flyGulls(t,k,scanning){
 }
 
  // Fixed architectural meshes in the same scene as the rest of the town.
+ function oldRoad(x){
+  const u=Math.min(1,Math.max(0,(x+16)/11)),v=Math.min(1,Math.max(0,(x-4)/16));
+  return 9.08+.79*x+(2.92-.57*x)*u*u*(3-2*u)*(1-v*v*(3-2*v))
+ }
 // All measurements are estimates. Window panes form one batch per building.
 {
  const ivory=0xfff5dc,white=0xf5f2e7,sand=0xefd4a5,ochre=0xc59365,stone=0xb3a38b,
@@ -5618,6 +5623,39 @@ function flyGulls(t,k,scanning){
    bed(2.54,4.24,4.88,.762,.165)
   }
   function churchHouse(phase){
+   if(phase){
+    promenadeFloor(-5.27,3.54,8.94,0,2.4);
+    for(let i=0;i<4;i++)patch(-1.75+i*.86,7.56,.84,1.12,0xe1cdb1,.084);
+    gardenLight(-4.39,7.34);gardenLight(3.49,7.29);
+    flowers(-3.49,6.45,2.29,.68,0);flowers(3.64,6.37,2.49,.72,1);
+    bench(-3.18,7.56,yardLevel(-3.18,7.56));
+    hedge(-3.51,10.48,2.91,.54,.27);
+    flowers(-3.51,10.98,2.96,.6,2);
+    evergreen(4.62,5.09,2.53);evergreen(5.43,4.49,3.24);
+   }else{
+    promenadeFloor(-4.62,7.24,8.82,0,1.98,true);
+    gardenLight(-3.64,7.36,true);gardenLight(4.15,7.41,true);
+    for(let s of [-1,1]){
+     hedge(s*3.661,6.49,2.41,.7,.41);
+     flowers(s*3.52,6.98,2.28,.512,2);
+    }
+    bench(5.44,7.38,yardLevel(5.44,7.38));
+    // Short, terrain-following cobbled lane, in front of the approach.
+    for(let i=-32;i<44;i++){
+     const x=i*.5,u=x+.5;
+     const P=(d,q,h)=>surfPoint(d,oldRoad(d)+q,h);
+     for(const j of [-1,0,1]){
+      const z=j*1.14;
+      F([P(x,z-.57,.088),P(x,z+.57,.088),P(u,z+.57,.088),P(u,z-.57,.088)],(i+j)%2?0xa89880:0xa4937a)
+     }
+     for(const s of [-1,1]){
+      const z=s*1.71;
+      F([P(x,z-.072,.112),P(x,z+.072,.112),P(u,z+.072,.112),P(u,z-.072,.112)],ivory)
+     }
+    }
+   }
+   // The post-war street grid predates the removal of the bell tower.
+   if(phase===3)phase=0;
    const churchColor=phase?0xdcc9a5:0xb6d5ca,roof=0x485c68;
    function cross(x,h,z,r){
     B(x,h,z,r*.068,r*1.27,r*.077,brass);
@@ -7629,7 +7667,7 @@ function flyGulls(t,k,scanning){
   ['school2','gymnasium',1914,1920,0],['school2','gymnasium',1920,1938,1],['school2','gymnasium',1938,1942,2],
   ['lamp','lighthouse',1908,1909,3],['lamp','lighthouse',1909,1943,0],['lamp','lighthouse',1943,1955,1],['lamp','lighthouse',1955,1992,2],
   ['bud','hydro',1900,1943],['pink','rose',1911,1945],
-  ['temple','churchHouse',1892,1964,0],['temple','churchHouse',1964,1991,1],['temple','churchHouse',1991,1992,2],
+  ['temple','churchHouse',1892,1945,0],['temple','churchHouse',1945,1964,3],['temple','churchHouse',1964,1991,1],['temple','churchHouse',1991,1992,2],
   ['kryukova','estate',1913,1945],
   ['hall','hall',1908,1943],['hall','ruin',1943,1953],
   ['garden','kiosk',1893,1943],['pier','portOffice',1913,1942],
@@ -7651,12 +7689,12 @@ function flyGulls(t,k,scanning){
    o.frustumCulled=false;o.count=0;o.castShadow=false;o.receiveShadow=true;
    o.instanceMatrix.setUsage(T.DynamicDrawUsage);root.add(o);return o
   }
-  const ell=batch(new T.IcosahedronGeometry(1,1),1450),brick=batch(unit,1900);
+  const ell=batch(new T.IcosahedronGeometry(1,1),1900),brick=batch(unit,2150);
   const post=batch(new T.CylinderGeometry(.5,.5,1,9),1670);
   const bell=batch(new T.CylinderGeometry(.321,.506,1,9),415);
   const rim=batch(new T.TorusGeometry(1,.077,5,14),28);
   // The scene caches its sun shadows. Contact shadows move with each animated instance.
-  const contact=batch(new T.CircleGeometry(1,12),160);
+  const contact=batch(new T.CircleGeometry(1,12),210);
   contact.material=new T.MeshBasicMaterial({transparent:true,opacity:.23,depthWrite:false,side:T.DoubleSide});
   const palette=new Map(),tmp=new T.Object3D();
   const cream=0xf8e7c7,coal=0x323336,oak=0x795133,tan=0xb98251,gold=0xd6ac52,blue=0x2a465e;
@@ -7892,6 +7930,131 @@ function flyGulls(t,k,scanning){
     part(brick,2.927,3.145,0,.113,.237,.666,k%2?cream:blue)
    }
   }
+  // Summer street clothes. No attempt to identify individual pedestrians.
+  function passer(i,x,z,a,phase,h,child=false,standing=false){
+   const old=year<1920,pre=year<1942,late=year>=1975;
+   const dress=i%3===0||i%5===1,scale=(child?.78:1.04)+.049*sin(i*7);
+   const shirt=child&&!pre?cream:(pre?[cream,0xe6c6a4,0x778775,0x754836,blue,0xe8dbc3]:[0xe7954e,cream,0x67a8b7,0xb7352b,0x4f706b,0xf5c858])[i%6];
+   const dark=old?0x493b43:i%2?blue:0x754836;
+   const skin=[0xd5a072,0xe4b88e,0xc08660][i%3];
+   const stride=standing?0:sin(phase),bob=standing?.004*sin(phase):.016*stride*stride;
+   base(x,z,h,a,scale);
+   part(contact,0,.014,0,.184,.113,1,coal,0,-pi/2);
+   for(const side of [-1,1]){
+    const f=stride*side,lift=standing?0:.047*Math.max(0,side*cos(phase));
+    const ankle=.131*f,knee=.066*f+.026+.44*lift;
+    rod(0,.333+bob,knee,.203+lift*.52,side*.046,.078,dress?skin:dark);
+    rod(knee,.203+lift*.52,ankle,.055+lift,side*.046,dress?.049:.072,dress?skin:dark);
+    part(ell,ankle+.027,.033+lift,side*.046,.072,.034,.04,coal);
+    if(child&&late&&i===25&&side===1){
+     rod(0,.496+bob,.095,.614+bob,.108,.073,shirt);
+     rod(.095,.614+bob,.144,.753+bob,.124,.053,skin);
+     part(ell,.144,.757+bob,.124,.041,.039,.037,skin);
+     continue
+    }
+    const holding=(old&&dress&&i%2===0&&side===1);
+    const hand=holding?.171:.003-.108*f,hy=holding?.49:.27+.033*f*f;
+    rod(0,.496+bob,-.063*f,.372+bob,side*.108,.072,shirt);
+    rod(-.063*f,.372+bob,hand,hy,side*.124,.052,pre?shirt:skin);
+    part(ell,hand,hy,side*.124,.034,.035,.034,skin);
+    if(holding){
+     part(post,.171,.705,.124,.014,.571,.014,oak);
+     part(bell,.171,.933,.124,.812,.126,.812,i%4?cream:0xbf6957);
+     part(ell,.171,.992,.124,.258,.047,.258,cream);
+     part(post,.171,1.049,.124,.021,.065,.021,gold)
+    }
+   }
+   const hem=old?.054:pre?.115:late?.247:.186;
+   if(dress)part(bell,-.016,.5*(hem+.398)+bob,0,old?.328:.273,.398-hem,.29,child?blue:old?dark:shirt);
+   part(bell,0,.438+bob,0,.197,.229,.234,shirt);
+   part(bell,0,.345+bob,0,.203,.033,.24,dress?dark:oak);
+   part(post,0,.559+bob,0,.076,.08,.076,skin);
+   face(i,0,.641+bob,0,skin,old||(!pre&&i%4===0&&!child));
+   if(old&&dress)part(ell,-.043,.739+bob,.085,.043,.039,.043,berry);
+   if(pre&&!old&&!dress){
+    part(ell,.011,.707+bob,0,.101,.042,.085,dark);
+    part(ell,.073,.697+bob,0,.067,.012,.074,dark)
+   }
+   if(dress&&!old)part(ell,-.057,.635+bob,0,.045,.089,.073,i%2?0x57392f:0x98603f);
+   if(child&&!pre){
+    for(let s of [-1,1])part(brick,.104,.499+bob,s*.039,.023,.14,.037,0xbf3028,.17,s*.55);
+    part(brick,-.123,.421+bob,0,.094,.172,.192,late?0xb03d26:oak);
+    part(brick,-.17,.456+bob,0,.02,.055,.17,tan);
+    if(late&&i===25){
+     // A model glider carried home from the workshop.
+     part(brick,.144,.802+bob,.124,.756,.048,.053,0xd1361f);
+     part(brick,.239,.838+bob,.124,.164,.035,.99,0xffdb78);
+     for(const side of [-1,1])part(brick,.239,.838+bob,.124+.451*side,.167,.039,.091,0xd1361f);
+     part(brick,-.171,.828+bob,.124,.102,.026,.354,0xffdb78);
+     part(brick,-.187,.881+bob,.124,.082,.131,.03,0xd1361f)
+    }
+   }
+  }
+  function crossroads(t,foot,drive){
+   const v=oldById.get('temple');
+   if(year<1912||year>=1942&&year<1955||Math.hypot(v.x-cam.x,v.y-cam.y)>64)return;
+   site(v);
+   const pre=year<1942,old=year<1920,club=year>=1964&&year<1991,late=year>=1975;
+   const hour=lightTime,evening=hour>16&&hour<19.7;
+   if(foot){
+    const n=hour<8?4:evening?18:12;
+    // Two counterflows along the pavement. Rounded ends prevent instant reversals.
+    const length=pre?10.3:6.8,r=.277,half=length+pi*r;
+    for(let i=0;i<n;i++){
+     const dist=t*(.452+.014*(i%3))+i*half*2/n;
+     const u=dist%half,dir=dist%(2*half)<half?1:-1,q=Math.max(0,(u-length)/r);
+     const x=dir*(Math.min(length,u)-length/2+r*sin(q))+(pre?1:-.85);
+     const z=(pre?8.82:9.16)-dir*r*cos(q);
+     passer(i+3,x,z,(dir>0?0:pi)+q,dist*12.7+i,level(x,z)+.086);
+    }
+    if(club&&hour>9&&hour<18.9){
+     for(let j=0;j<(late?7:4);j++){
+      const glider=late&&j===1;
+      const x=glider?1.32:-1.52+(j%4)*.484,z=glider?8.23:8.029+Math.floor(j/4)*.43;
+      passer(j+24,x,z,glider?.71:-1.47+.36*sin(j+1),t+j,level(x,z)+.089,true,true)
+     }
+     passer(1,-2.16,7.99,.23,t,level(-2.16,7.99)+.089,false,true)
+    }else if(hour>8){
+     for(let j=0;j<3;j++){
+      const x=1.54+j*.44,z=7.94+.16*cos(j*2.7);
+      passer(j+7,x,z,j===0?.34:j===1?1.32:2.79,t+j,level(x,z)+.084,false,true)
+     }
+    }
+   }
+   if(!drive)return;
+   if(pre){
+    // Offset the illustrated road from the stairs. The first stretch converges
+    // on the old plan outside the square.
+    const s=t*(old?.68:1.12);
+    for(let j=0;j<2;j++){
+     const dist=(s+29+j*29)%58-29;
+     const x=.784*dist, z=oldRoad(x);
+     const yaw=Math.atan((oldRoad(x+.1)-oldRoad(x-.1))*5);
+     if(!old&&j===0)roadCar(x,z,level(x,z)+.101,yaw,'truck',0x446255,s/.194);
+     else wagon(x,z,yaw,level(x,z)+.101,s,true,j===1,j?0x884331:0x224b4c)
+    }
+   }else{
+    const carCount=late?7:4;
+    // Follow the two measured streets around their corner. A quadratic fillet
+    // keeps the vehicle tangent continuous at the change of direction.
+    const point=u=>{
+     const x=-3.1+(u<0?-.635:-.773)*u;
+     return [x,19.42+(u<0?.773:-.635)*u]
+    };
+    const path=u=>{
+     if(Math.abs(u)>=2.8)return point(u);
+     const a=point(-2.8),b=point(2.8),p=(u+2.8)/5.6;
+     return [0,1].map(i=>a[i]*(1-p)**2+2*[-3.1,19.42][i]*p*(1-p)+b[i]*p*p)
+    };
+    for(let j=0;j<carCount;j++){
+     const s=t*2.47+j*88/carCount;
+     const u=(s+24)%88-34;
+     const [x,z]=path(u),[xx,zz]=path(u+.02),yaw=Math.atan2(zz-z,xx-x);
+     const type=late&&!j?'bus':j===1||!late&&!j?'taxi':'saloon';
+     roadCar(x,z,level(x,z)+.038,yaw,type,[late?0xbd4e31:0x659794,0xe4b44f,0x893b32,0xc1dbce,0x405e7a,0xe5d1a5,0x457768][j],s/(type==='bus'?.212:.146))
+    }
+   }
+  }
   function newSeasonLife(t,foot,drive,day,radius){
    for(const v of seasons){
     const id=v.id;
@@ -8092,6 +8255,7 @@ function flyGulls(t,k,scanning){
    const day=lightTime>=5.6&&lightTime<19.7&&climate!==1&&climate!==3;
    const foot=day&&$('visitorsA').checked,drive=day&&$('trafficA').checked;
    const radius=34+Math.max(W,H/Math.max(.29,cam.p))*.84/cam.k;
+   crossroads(t-crossingStart,foot,drive);
    const near=id=>{let v=oldById.get(id);site(v);return Math.hypot(v.x-cam.x,v.y-cam.y)<radius&&year>=v.from&&year<v.end};
       if(foot){
     // Both lanes are parameterised in local ground coordinates. Foot placement
@@ -8705,6 +8869,7 @@ function resize(){
  G.width=Math.round(W*ratio);G.height=Math.round(H*ratio);
  const front=drawer==='cardA'&&$('cardA').querySelector('.archActions');
  if(cine.on){cine.shown=-1;poseCF();refresh()}
+ else if(drawer==='cardA'&&$('cardA').querySelector('.lifeYears'))frameStreet(anapaWeb.street.stops.find(s=>s.year===year),$('cardA').querySelector('.lifeYears').dataset.near==='1');
  else if(front)frameFacade((front.dataset.late?lateWalks:front.dataset.peak?highSeason:front.dataset.post?seasons:front.dataset.war?warViews:front.dataset.season?resortViews:front.dataset.old?oldWalk:centralViews)[+front.dataset.index],front.dataset.head==='1',true);
  else if(active&&!drawer)fit(active,true,true);else if(following)followAt(cursor);else refresh();
  $('tipA').textContent=small()?'':'Левая кнопка — сдвиг　·　Правая — вращение　·　Колесо — масштаб';
@@ -8784,6 +8949,10 @@ function card(a){
  if(a.id==='an'||stationStop(a.id)>=0||a.id==='an12'){
   const pos=a.id==='an12'?stationStop('anStadium'):Math.max(0,stationStop(a.id));
   button(panel,'Прогулка по станице →',()=>stanitsa.open(pos),'visitA')
+ }
+ if(a.id==='temple'){
+  const pos=anapaWeb.street.stops.findLastIndex(s=>s.year<=year);
+  button(panel,'Жизнь города · 4 эпохи →',()=>anapaWeb.street.open(Math.max(0,pos)),'visitA')
  }
  const suStop=supsekh.stops.findIndex(v=>v.id===a.id);
  if(a.id==='su'||suStop>=0)button(panel,'Прогулка по Супсеху →',()=>supsekh.open(Math.max(0,suStop)),'visitA');
@@ -8928,6 +9097,7 @@ function searchList(){
  let q=norm($('queryA').value),box=$('resultsA');box.replaceChildren();
  let matches=s=>q.split(' ').every(v=>norm(s).includes(v));
  function item(a,b,fn){let t=button(box,a,fn,'itemA');if(b)write('small',b,'',t)}
+ if(!q||matches('Жизнь города перекрёсток у Онуфриевского храма Дом пионеров планер 1913 1935 1965 1985'))item('Жизнь города','Один перекрёсток · 1913–1985',()=>anapaWeb.street.open(Math.max(0,anapaWeb.street.stops.findIndex(s=>q.includes(s.year)))));
  if(!q||matches('Анапа сквозь время сто лет у моря экскурсия фильм 1892 1991'))item('Сто лет у моря','Экскурсия по городу · 1892–1991',()=>openCF(true));
  if(!q||matches('Позднесоветская Анапа микрорайоны 1985 1986 1987 1988 1989 1990 1991'))item('Позднесоветская Анапа','21 остановка · 1985–1991',()=>lateWalk());
  if(q)for(const [i,v]of lateWalks.entries()){
@@ -14219,6 +14389,7 @@ function showSheetCF(type){
  for(const id of ['cfTop','cfPlayer','cfCover','cvPanel'])$(id).inert=true;
  if(type==='index'){
   $('cfName').textContent='Главы экскурсии';
+  button(p,'Жизнь города · 1913–1985 →',()=>{hideSheetCF(false);anapaWeb.street.open(0)},'cfLink');
   button(p,'По Витязеву · 12 остановок →',()=>{hideSheetCF(false);vityazevo.open(0)},'cfLink');
   button(p,'По Джемете · 12 остановок →',()=>{hideSheetCF(false);dzhemete.open(0)},'cfLink');
   button(p,'По Цибанобалке · 12 остановок →',()=>{hideSheetCF(false);tsibanobalka.open(0)},'cfLink');
@@ -14332,7 +14503,7 @@ $('cfSeek').onpointermove=e=>{
 };
 $('cfSeek').onpointerleave=$('cfSeek').onpointerup=()=>{$('cfTip').hidden=true};
 $('cfTimer').lastElementChild.textContent='/ '+stampCF(lengthCF);
-$('cfMeta').textContent=chaptersCF.length+' глав　·　'+shotsCF.length+' эпизода　·　'+stampCF(lengthCF);
+$('cfMeta').firstElementChild.textContent=chaptersCF.length+' глав　·　'+shotsCF.length+' эпизода　·　'+stampCF(lengthCF);
 for(const [j,c]of chaptersCF.entries()){
  let b=button($('cfEras'),shotsCF[c.first].year,()=>jumpCF(c.first,true));
  write('small',c.name,'',b);b.title=c.name;b.setAttribute('aria-label',shotsCF[c.first].year+' · '+c.name);
@@ -14516,7 +14687,69 @@ $('epochs')?.addEventListener('close',()=>{
 
 initGl();new ResizeObserver(resize).observe(G);change(1989,false);resize();
 restoreCF();
-stanitsa.has3D=supsekh.has3D=tsibanobalka.has3D=vityazevo.has3D=dzhemete.has3D=()=>!!city3;
+function frameStreet(stop,near){
+ const v=oldById.get(stop.id),dz=near?8.3:stop.dz;
+ const stacked=W<=730&&H>520;
+ const px=stacked?.5:.5-Math.min(.28,(H<=520?172:195)/W),py=stacked?.26:.455;
+ const span=(near?12:stop.span)*(stacked?1.06:Math.max(1.42,W/Math.max(276,W-406)));
+ flight=null;
+ cam=cinePose(v.x-dz*sin(v.angle),v.y+dz*cos(v.angle),span,near?2.45:stop.height,
+              near?-.55:stop.azimuth,near?.312:stop.pitch,px,py);
+ $('pitchA').value=Math.round(cam.p*100);refresh()
+}
+function showStreet(stop,hour=stop.hour,near=false){
+ if(!city3)return;
+ if(cine.on)leaveCF();
+ takeControl();closePanel();active='';change(stop.year,false);
+ crossingStart=simTime;
+ autoTime=$('cycle3').checked=false;
+ setSun(hour);frameStreet(stop,near);
+ show('cardA');
+ const panel=$('cardA'),{stops,open}=anapaWeb.street;
+ panel.replaceChildren();
+ write('div','Жизнь города · '+stop.year,'overA');
+ write('h2',stop.title);
+ const group=label=>{
+  const row=write('div','','lifeYears');
+  row.role='group';row.setAttribute('aria-label',label);
+  return row
+ };
+ const years=group('Год на карте');
+ for(const s of stops){
+  const b=button(years,s.year,()=>showStreet(s,lightTime,near),'visitA');
+  b.setAttribute('aria-pressed',String(s===stop))
+ }
+ const hours=group('Время суток');
+ for(const [h,name] of [[7.5,'Утро'],[stop.hour,'День'],[18,'Вечер'],[21.5,'Ночь']]){
+  const b=button(hours,name,()=>{
+   setSun(h);
+   for(const a of hours.children)a.setAttribute('aria-pressed',String(a===b));
+  },'visitA');
+  b.setAttribute('aria-pressed',String(h===hour))
+ }
+ const tools=group('Вид и движение');
+ tools.classList.add('lifeTools');
+ const closeUp=button(tools,'',()=>{near=!near;frameStreet(stop,near);sync()},'visitA');
+ const motion=$('motion3');
+ const play=button(tools,'',()=>{motion.checked=!motion.checked;sync();refresh()},'visitA');
+ function sync(){
+  closeUp.textContent=near?'К перекрёстку':'К крыльцу';
+  years.dataset.near=near?'1':'0';
+  play.textContent=motion.checked?'Пауза':'Оживить';
+  play.setAttribute('aria-label',motion.checked?'Остановить движение':'Включить движение')
+ }
+ sync();
+ if(!$('trafficA').checked||!$('visitorsA').checked||climate===1||climate===3)
+  write('p','Часть сцены скрыта. Видимость людей и транспорта зависит от настроек карты и погоды.');
+ write('p',stop.text);
+
+ write('p',stop.accuracy);
+ const back=button(panel,'К четырём видам →',()=>open(stops.indexOf(stop),back),'visitA');
+ sources(stop.urls);
+ years.querySelector('[aria-pressed=true]').focus({preventScroll:true})
+}
+anapaWeb.street.showOnMap=stop=>showStreet(stop);
+anapaWeb.street.has3D=stanitsa.has3D=supsekh.has3D=tsibanobalka.has3D=vityazevo.has3D=dzhemete.has3D=()=>!!city3;
 stanitsa.showOnMap=supsekh.showOnMap=tsibanobalka.showOnMap=vityazevo.showOnMap=dzhemete.showOnMap=stop=>{
  if(stop.autumn)vityazevo.setAutumn(stop.hour===stop.autumn);
  if(cine.on)leaveCF();
