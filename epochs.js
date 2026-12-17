@@ -101,7 +101,6 @@
 
   function open(place, source) {
     trigger = source;
-    byId('seaPreview').pause();
     select(place);
     dialog.showModal();
   }

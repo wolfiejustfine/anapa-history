@@ -1,6 +1,6 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Анапа сквозь время · 1892–1991</title>
-<meta name="description" content="Анапа с 1892 по 1991 год на интерактивной 3D-карте. Пройдите экскурсию по городу или отправьтесь в морскую прогулку.">
+<meta name="description" content="Анапа с 1892 по 1991 год на интерактивной 3D-карте. Сравните эпохи, пройдите экскурсию по городу и откройте пять маршрутов по окрестностям.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Анапа сквозь время · 1892–1991">
 <meta property="og:locale" content="ru_RU">
@@ -964,20 +964,8 @@ body.atlasOpen #allMap{display:block;background:#18242f;color:#f5f1e9;font:14px 
 #allMap #cinema #cvPanel[hidden]{display:none}
 @media(max-width:750px),(max-height:550px){.cvSelect{font-size:12px;padding:0 3px;gap:3px}}
 @media(max-width:370px){#allMap #cinema .cvSelect svg{display:none}}
-#allMap #cinema #cfTools #cfSea,#allMap #cinema #cvTransport{display:inline-flex;align-items:center;color:#fff4d8;background:#0b283cac;border:1px solid #fff3d56b;border-radius:32px}
-#allMap #cinema #cfTools #cfSea{padding:9px 15px;gap:8px}
-#allMap #cinema #cfTools #cfSea svg{color:var(--gold)}
-#allMap #cinema #cfTools #cfSea:hover{background:#12384ced}
-#allMap #cinema #cvTransport button{border-radius:24px;padding:7px;min-width:40px}
-#allMap #cinema #cvTransport #cvMotion{background:var(--gold);color:var(--ink)}
-#allMap #cinema #cvTransport #cvSurf[aria-pressed=true]{color:var(--gold)}
 #allMap #cinema #cfTools [hidden]{display:none!important}
-#allMap #cinema #cvPick optgroup{background:#082335;color:#ffe4ae}
 @media(max-width:920px){#cfChapters span,#cfAlbum span{display:none}#allMap #cinema #cfMap{margin-left:2px}}
-@media(max-width:750px),(max-aspect-ratio:4/5){
- #allMap #cinema #cfTools #cfSea{padding:6px 9px;min-height:34px;gap:5px}
- #allMap #cinema #cfTools #cvTransport button{min-width:34px;min-height:34px;padding:6px}
-}
 @media(max-width:475px){
  #allMap #cinema #cfBrand small{display:none}
  #allMap #cinema #cfBrand{gap:5px;font-size:17px}
@@ -989,7 +977,6 @@ body.atlasOpen #allMap{display:block;background:#18242f;color:#f5f1e9;font:14px 
  #allMap #cinema #cfBrand svg{width:34px}
  #allMap #cinema{--inset:15px}
 }
-@media(max-width:330px){#allMap #cinema #cfTools #cfSea svg{display:none}}
 #allMap #cinema #cfBrand .cfName{white-space:nowrap}
 #allMap #cinema.cover #cfBrand .cfName{display:none}
 #allMap #cinema.cover #cfBrand small{margin-top:0;font-size:clamp(9px,1vw,12px);white-space:nowrap}
@@ -1007,44 +994,37 @@ body.atlasOpen #allMap{display:block;background:#18242f;color:#f5f1e9;font:14px 
 </style><style>
 #allMap #pagesTour[hidden]{display:none!important}
 #allMap #pagesTour{position:absolute;inset:0;z-index:500;display:flex;padding:5.5vw;overflow:auto;background:radial-gradient(ellipse at 85% 20%,#265365,transparent 58%),linear-gradient(145deg,#142c40,#0c212c 68%,#0a1a26);color:#fff7e6}
-#pagesTour .seaFrame{width:min(100%,1560px);display:grid;grid-template-columns:32fr 60fr;gap:5vw;align-items:center;margin:auto}
-#pagesTour .seaIntro{padding-bottom:12px}
+#pagesTour .liteFrame{width:min(100%,1560px);display:grid;grid-template-columns:32fr 60fr;gap:5vw;align-items:center;margin:auto}
+#pagesTour .liteIntro{padding-bottom:12px}
 #allMap #pagesTour h1{font:400 clamp(48px,5.95vw,98px)/1.02 Georgia,serif;color:#fff4db;letter-spacing:-.05em;margin:19px 0 7px;text-align:left}
-#pagesTour .seaYears{font:600 14px/1.1 Arial,sans-serif;letter-spacing:2px;display:flex;align-items:center;gap:12px;color:#ffdd9e}
-#pagesTour .seaYears span{height:1px;width:62px;background:#ffdd9e99}
+#pagesTour .liteYears{font:600 14px/1.1 Arial,sans-serif;letter-spacing:2px;display:flex;align-items:center;gap:12px;color:#ffdd9e}
+#pagesTour .liteYears span{height:1px;width:62px;background:#ffdd9e99}
 #allMap #pagesTour h1 em{display:block;white-space:nowrap;font-size:.73em;line-height:1.16;letter-spacing:-.03em;color:#f6ead1}
-#allMap #pagesTour .seaHelp{max-width:39em;margin:26px 0 24px;font:400 clamp(15px,1.15vw,19px)/1.55 Arial,sans-serif;color:#d9e1e4}
+#allMap #pagesTour .liteHelp{max-width:39em;margin:26px 0 24px;font:400 clamp(15px,1.15vw,19px)/1.55 Arial,sans-serif;color:#d9e1e4}
 #allMap #pagesTour #anapaArchive{background:#ffdf9f;color:#122735;font:600 16px/1.2 Arial,sans-serif;padding:14px 23px;border-radius:32px}
 #allMap #pagesTour #anapaArchive:hover{background:#fff0c8}
 #anapaArchive span{padding-left:12px}
-#pagesTour .seaClip{min-width:0}
-#pagesTour .seaPlayer{position:relative}
-#allMap #pagesTour #seaStart{position:absolute;inset:0;display:grid;place-items:center;width:100%;height:100%;padding:0;background:transparent;border:none;border-radius:12px}
-#allMap #pagesTour #seaStart[hidden]{display:none}
-#pagesTour #seaStart svg{width:clamp(44px,5vw,72px);height:auto;color:#123046;fill:#ffdfa6;filter:drop-shadow(0 3px 12px #00182299)}
-#pagesTour #seaStart:hover svg{fill:#fff0d6}
-#pagesTour #seaStart:focus-visible{outline:3px solid #ffdfa6;outline-offset:5px}
-#pagesTour video{display:block;width:100%;height:auto;aspect-ratio:auto 40/21;background:#071e2b;border-radius:12px;box-shadow:0 12px 64px #01081150}
-#pagesTour .seaCaption{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:19px;font:14px/1.3 Arial,sans-serif;color:#dae4e8}
-#pagesTour .seaCaption a{color:#ffdc9e;text-underline-offset:4px}
+#pagesTour figure{min-width:0;margin:0}
+#pagesTour figure img{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#071e2b;border-radius:12px;box-shadow:0 12px 64px #01081150}
+#pagesTour figcaption{color:#dae4e8;font:14px/1.4 Arial,sans-serif;margin-top:14px}
 @media(max-width:820px){
- #pagesTour .seaFrame{max-width:590px;grid-template-columns:1fr;gap:24px}
+ #pagesTour .liteFrame{max-width:590px;grid-template-columns:1fr;gap:24px}
  #allMap #pagesTour{padding:32px 5.2vw}
- #allMap #pagesTour .seaHelp{margin:16px 0}
- #pagesTour .seaCaption{font-size:13px;margin-top:14px}
+ #allMap #pagesTour .liteHelp{margin:16px 0}
+ #pagesTour figcaption{font-size:13px;margin-top:10px}
 }
 </style>
-<link rel="stylesheet" href="epochs.css?v=dj-1">
-<link rel="stylesheet" href="stanitsa.css?v=dj-1">
+<link rel="stylesheet" href="epochs.css?v=city-2">
+<link rel="stylesheet" href="stanitsa.css?v=city-2">
 </head>
 <body class="atlasOpen"><div id="allMap">
 <section id="pagesTour" aria-label="Анапа сквозь время без WebGL" hidden>
- <div class="seaFrame">
-  <div class="seaIntro">
-   <div class="seaYears">1892 <span></span> 1991</div>
+ <div class="liteFrame">
+  <div class="liteIntro">
+   <div class="liteYears">1892 <span></span> 1991</div>
    <h1>Анапа <em>сквозь время</em></h1>
-   <p class="seaHelp">Сравните Анапу разных лет или выберите прогулку по окрестностям. Для свободного обзора 3D-карты нужен WebGL 2.</p>
-   <div class="seaChoices">
+   <p class="liteHelp">Сравните Анапу разных лет или выберите прогулку по окрестностям. Для свободного обзора 3D-карты нужен WebGL 2.</p>
+   <div class="liteChoices">
     <button id="epochLite" type="button" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v20M9 5H3v14h6m6 0h6V5h-6M6 12h3m6 0h3"/></svg>Сравнить эпохи</button>
     <button id="anapaArchive" type="button">Открыть архив <span aria-hidden="true">→</span></button>
     <div class="cyTrips" role="group" aria-label="Прогулки по окрестностям"><button type="button" class="stanitsaOpen" id="stLite" aria-haspopup="dialog"><span class="stFull">Станица Анапская</span><span class="stNarrow">Анапская</span> <span aria-hidden="true">→</span></button>
@@ -1054,12 +1034,10 @@ body.atlasOpen #allMap{display:block;background:#18242f;color:#f5f1e9;font:14px 
     <button type="button" class="stanitsaOpen" id="vtLite" data-route="vityazevo" aria-haspopup="dialog">Витязево <span aria-hidden="true">→</span></button></div>
    </div>
   </div>
-  <div class="seaClip">
-   <div class="seaPlayer"><video id="seaPreview" width="960" height="540" controls playsinline preload="none" aria-label="Морская прогулка по Анапе, 24 секунды" poster="anapa-history-banner.jpg?v=1892-1991"></video>
-    <button id="seaStart" hidden type="button" aria-label="Смотреть морскую прогулку, 24 секунды"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27"/><path d="M22 17v22l18-11z" fill="currentColor"/></svg></button>
-   </div>
-   <div class="seaCaption"><span>Морская прогулка · 24 сек.</span><a href="anapa-surf.mp4?v=1892-1991" download>Скачать MP4 ↓</a></div>
-  </div>
+  <figure>
+   <img id="liteView" width="1440" height="810" alt="Маяк и дом смотрителя на Высоком берегу на закате">
+   <figcaption>Анапа, 1955 год · Маяк на Высоком берегу · 3D-реконструкция</figcaption>
+  </figure>
  </div>
 </section>
 
@@ -1078,10 +1056,6 @@ body.atlasOpen #allMap{display:block;background:#18242f;color:#f5f1e9;font:14px 
   </button>
   <div id="cfTools">
    <button type="button" id="epochOpen" aria-haspopup="dialog" aria-label="Сравнить эпохи" title="Сравнить эпохи"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v20M9 5H3v14h6m6 0h6V5h-6M6 12h3m6 0h3"/></svg><span><span>Сравнить </span>эпохи</span></button>
-   <button id="cfSea" aria-label="Море — шесть живых видов" title="Море в движении"><svg viewBox="0 0 24 24"><path d="M2 7q2.5-3 5 0t5 0 5 0 5 0M2 12q2.5-3 5 0t5 0 5 0 5 0M2 17q2.5-3 5 0t5 0 5 0 5 0"/></svg><span>Море</span></button>
-   <div id="cvTransport" role="group" aria-label="Движение и звук" hidden>
-    <button id="cvMotion" aria-label="Пауза"></button><button id="cvSurf" aria-label="Включить прибой" aria-pressed="false"></button>
-   </div>
    <button id="cfAlbum" title="Виды города" aria-label="Виды города" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 6h4l2-2h6l2 2h4v14H3z"/><circle cx="12" cy="12.5" r="4"/></svg><span>Виды города</span></button>
    <button id="cfChapters" aria-label="Список глав" title="Открыть главы"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1"/></svg><span>Главы</span></button>
    <button id="cfScreen" title="На весь экран" aria-label="На весь экран"><svg viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5"/></svg></button>
@@ -1483,7 +1457,7 @@ body.atlasOpen #allMap{display:block;background:#18242f;color:#f5f1e9;font:14px 
  </div>
  <div id="epochFeedback" role="status" hidden></div>
 </dialog>
-<script defer src="epochs.js?v=dj-1"></script>
+<script defer src="epochs.js?v=city-2"></script>
 <script defer src="history.js"></script>
 <script defer src="urban.js"></script>
 <script defer src="early.js"></script>
@@ -1509,7 +1483,7 @@ body.atlasOpen #allMap{display:block;background:#18242f;color:#f5f1e9;font:14px 
 <script defer src="dzhemete.js"></script>
 <script defer src="dzhemete-models.js"></script>
 <script defer src="stanitsa-models.js?v=dj-1"></script>
-<script defer src="anapa.js?v=dj-1"></script>
-<script defer src="preview.js?v=time-1892-1991"></script>
-<script defer src="stanitsa-tour.js?v=dj-1"></script>
+<script defer src="anapa.js?v=city-2"></script>
+<script defer src="preview.js?v=city-2"></script>
+<script defer src="stanitsa-tour.js?v=city-2"></script>
 </body></html>

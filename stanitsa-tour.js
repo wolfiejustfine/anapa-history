@@ -146,7 +146,6 @@
     if(dlg.open)return;
     selectRoute(entry);
     origin=button||document.activeElement;
-    $('seaPreview').pause();
     go(i);
     dlg.showModal();
   };

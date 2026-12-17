@@ -3487,7 +3487,7 @@ function sailing(t,run){
  for(let q of boatTracks.values())q.mesh.visible=false;
  for(let [i,m] of sailboats.entries()){
   let race=year===1990;
-  m.visible=run&&$('sailsA').checked&&year>=1980&&climate!==1&&climate!==3&&(lightTime>=6&&lightTime<19.5||isSea()&&currentCV()[0]==='regatta')&&i<(race?16:6);
+  m.visible=run&&$('sailsA').checked&&year>=1980&&climate!==1&&climate!==3&&lightTime>=6&&lightTime<19.5&&i<(race?16:6);
   if(!m.visible)continue;
   const lane=i%4,rx=36+lane*7,ry=18+lane*5;
   let q=t*(.035-.002*lane)+[.36,.63,1.52,3.8,1.82,3.62,4.27,5.04,3.4,4.21,5.36,.84,4.67,5.56,.86,1.35][i];
@@ -3738,7 +3738,7 @@ const train490=(()=>{
   const same=r.id===currentRoute;
   g.visible=run&&year>=r.year&&(!r.until||year<=r.until)&&(!same||kind==='bus');
   if(!g.visible)continue;
-  const {x,y,a,speed,d}=m===ferry&&seaStart!==null?ferryPose():m.plan.sample(now+m.phase*m.plan.total);
+  const {x,y,a,speed,d}=m.plan.sample(now+m.phase*m.plan.total);
   if(same){
    // During a guided ride retain traffic coming the other way.
    let tangent=at(r,d)[2];
@@ -3906,10 +3906,7 @@ const train490=(()=>{
  }
  let a=ray.intersectObjects(available,false)[0];if(a){let key=a.object.userData.keys[a.faceIndex];if(get(key)&&layers.has(get(key).cat))return key}
  }
- const ferry=mobiles.find(m=>m.r.id==='marine');
- // Use the very same running launch for camera and water simulation.
- function ferryPose(){return ferry.plan.sample(15+simTime-seaStart)}
-  // Static town reflection is cached. Only the moving hulls enter the smaller
+ // Static town reflection is cached. Only the moving hulls enter the smaller
  // live pass. Three.js layers keep the wake, foam and seabirds out of it.
  sky.layers.enable(2);sun.layers.enable(2);
  let lastLive='',lastHull=null;
@@ -3977,22 +3974,19 @@ const flocks=[
  [253,621,13,5.3,1.51,3.26,4],[223,722,19,11,0,4.52,6],
  [61,821,22,12,0,8.6,6],[-1856,1579,22,7,-.64,4,5],
  [49,574,22,13,0,5.3,4],[-1468,1237,14,7,0,3.71,4],
- [675,819,11,4,2.41,15,3],[0,0,9,4,0,4.56,3,true]
-].map(([x,z,rx,rz,a,h,count,escort],j)=>({x,z,rx,rz,a,h,escort,j,birds:Array.from({length:count},(_,i)=>makeGull(i+j*3))}));
+ [675,819,11,4,2.41,15,3]
+].map(([x,z,rx,rz,a,h,count],j)=>({x,z,rx,rz,a,h,j,birds:Array.from({length:count},(_,i)=>makeGull(i+j*3))}));
 function flyGulls(t,k,scanning){
  const show=$('gullsA').checked&&!scanning&&k>.92&&lightTime>5.3&&lightTime<19.68&&climate!==1&&climate!==3;
  for(let f of flocks){
-  let x=f.x,z=f.z;
-  if(f.escort){x=ferry.g.position.x;z=ferry.g.position.z+4}
-  const active=show&&(!f.escort||trackingSea())&&Math.hypot(x-cam.x,z-cam.y)<(W+H*.69)/k+f.rx+48;
+  const {x,z}=f;
+  const active=show&&Math.hypot(x-cam.x,z-cam.y)<(W+H*.69)/k+f.rx+48;
   for(let i=0;i<f.birds.length;i++){
    const {g,wings}=f.birds[i];g.visible=active;if(!active)continue;
    const b=i*1.41+f.j*2.15,rx=f.rx*(.97+.19*cos(b)),rz=f.rz*(1+.22*sin(b));
    const omega=(3.18+.57*sin(b*1.77))/f.rx,phase=omega*t+b;
    const u=rx*cos(phase),v=rz*sin(phase),c=cos(f.a),s=sin(f.a);
-   const heading=f.escort?-ferry.g.rotation.y:0;
-   const shift=f.escort?3.85/omega:0;
-   const dx=-rx*sin(phase)+shift*cos(heading),dz=rz*cos(phase)+shift*sin(heading);
+   const dx=-rx*sin(phase),dz=rz*cos(phase);
    const bank=Math.min(.57,rx*rz*omega/Math.max(1,dx*dx+dz*dz)*.89);
    const effort=sCurve(-.32,.42,sin(.91*t+2.7*b))*.92;
    const beat=t*(10.61+cos(b))+b,heave=.073*effort*cos(beat+.3);
@@ -8347,7 +8341,7 @@ function flyGulls(t,k,scanning){
 
  const cineHouses=landmark.children.filter(o=>String(o.userData.key||'').startsWith('h:49223396-'));
  let addresses=Array.from(bgMap.values()).filter(a=>a.addr!=='Фоновая застройка');
- return {addresses,rideView,draw:paint3,pick:pick3,bg:bgMap,alt,at,soft,ferryPose}
+ return {addresses,rideView,draw:paint3,pick:pick3,bg:bgMap,alt,at,soft}
 }
 
 const marks=[1892,1913,1920,1932,1941,1945,1955,1965,1973,1980,1991];
@@ -8690,9 +8684,9 @@ let ambientTimer=0,lastHash=0;function paint(now){
  if(cine.on){
   if(!cine.drawer&&!document.hidden&&!$('epochs')?.open&&!$('stanitsa')?.open){
    if(cine.run)refresh();
-   else if(seaLive()||seaCover()){
+   else if(animateCover()){
     clearTimeout(ambientTimer);
-    ambientTimer=setTimeout(refresh,seaCover()?(city3.soft?195:48):city3.soft?55:12)
+    ambientTimer=setTimeout(refresh,city3.soft?195:48)
    }
   }
   return
@@ -14184,7 +14178,7 @@ function poseCF(){
 }
 function stepCF(time){
  if(!cine.on)return;
- if((seaLive()||seaCover())&&!cine.drawer&&!document.hidden&&cine.stamp!==null)simTime+=clamp((time-cine.stamp)*.001,0,.24);
+ if(animateCover()&&!cine.drawer&&!document.hidden&&cine.stamp!==null)simTime+=clamp((time-cine.stamp)*.001,0,.24);
  if(cine.run&&!cine.drawer&&cine.stamp!==null){
   const step=Math.max(0,time-cine.stamp)*.001*cine.rate;
   cine.t=Math.min(lengthCF,cine.t+step);
@@ -14301,7 +14295,7 @@ function leaveCF(){
  $('cinema').hidden=true;$('allMap').classList.remove('cinematic');
  const opts=cine.options;climate=opts.climate;autoTime=opts.autoTime;
  for(const [id,checked]of opts.flags)$(id).checked=checked;
- $('cfResume').hidden=false;$('cfResume').lastElementChild.textContent=returnCV?(lastCV>=townCV.length?'К морю':'К видам города'):cine.seen?'К экскурсии':'Экскурсия';
+ $('cfResume').hidden=false;$('cfResume').lastElementChild.textContent=returnCV?'К видам города':cine.seen?'К экскурсии':'Экскурсия';
  $('pitchA').value=cam.p*100;setSun(lightTime);change(year,false);last=0;focusCF(G);refresh()
 }
 function toggleCF(){
@@ -14310,7 +14304,7 @@ function toggleCF(){
 }
 $('cfResume').onclick=()=>{
  if(!returnCV){openCF(!cine.seen,false);return}
- openCF(cine.cover,false);showCV(lastCV,modeCV,true)
+ openCF(cine.cover,false);showCV(lastCV,modeCV)
 };
 $('cinemaA').onclick=()=>openCF(true,false);
 $('cfBrand').onclick=()=>openCF(true);
@@ -14355,9 +14349,8 @@ document.addEventListener('keydown',e=>{
  if(e.key==='Escape'){e.preventDefault();if(cine.drawer)hideSheetCF();else if(viewCV>=0)exitCV();else leaveCF();return}
  if(cine.drawer||e.target.matches('select'))return;
  if(viewCV>=0){
-  if(e.code==='Space'&&isSea()&&!e.repeat&&!e.target.matches('button')){e.preventDefault();$('cvMotion').click();return}
   if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();nextCV(e.key==='ArrowLeft'?-1:1)}
-  if(e.key==='Home'||e.key==='End'){e.preventDefault();showCV(isSea()?(e.key==='Home'?townCV.length:viewsCV.length-1):(e.key==='Home'?0:townCV.length-1))}
+  if(e.key==='Home'||e.key==='End'){e.preventDefault();showCV(e.key==='Home'?0:viewsCV.length-1)}
   return
  }
  if(e.code==='Space'&&!e.repeat){
@@ -14377,7 +14370,7 @@ document.addEventListener('visibilitychange',()=>{
 // A soft surf bed is synthesized locally, only after an explicit click.
 let surf=null;
 function surfCF(){
- const live=cine.sound&&cine.on&&(cine.run||seaLive())&&!cine.drawer&&!document.hidden;
+ const live=cine.sound&&cine.on&&cine.run&&!cine.drawer&&!document.hidden;
  if(!surf)return;
  const t=surf.audio.currentTime;
  surf.gain.gain.setTargetAtTime(live?.21:0,t,.17);
@@ -14401,7 +14394,7 @@ $('cfSound').onclick=()=>{
    filter.type='lowpass';filter.frequency.value=3760;source.buffer=buf;source.loop=true;
    gain.gain.value=0;source.connect(filter).connect(gain).connect(audio.destination);source.start();
    surf={audio,gain}
-  }catch{$('cvSurf').disabled=$('cfSound').disabled=true;$('cfSound').title='Браузер не поддерживает звук';return}
+  }catch{$('cfSound').disabled=true;$('cfSound').title='Браузер не поддерживает звук';return}
  }
  cine.sound=!cine.sound;surfIconCF();surfCF()
 };
@@ -14409,12 +14402,11 @@ function surfIconCF(){
  const b=$('cfSound');b.setAttribute('aria-pressed',String(cine.sound));
  b.title=b.ariaLabel=cine.sound?'Выключить прибой':'Включить прибой';
  b.innerHTML='<svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z '+(cine.sound?'M16 8q4 4 0 8M19 5q7 7 0 14':'M16 10l5 5m0-5-5 5')+'"/></svg>';
- const other=$('cvSurf');other.innerHTML=b.innerHTML;other.title=b.title;other.setAttribute('aria-label',b.title);other.setAttribute('aria-pressed',String(cine.sound))
 }
 surfIconCF();
 // Fixed 3D viewpoints work without textures downloaded from a server.
 // Do not change the film playhead while looking at the individual streets.
-const townCV=[
+const viewsCV=[
   ["beacon", 1955, "Маяк на Высоком берегу", 662.99, 804.96, 34, 11.9, -1.5, 0.329, 18.9, "У дома смотрителя зацвели розы. Через калитку видна дорожка к полосатой башне."],
   ["coast", 1975, "У кромки Высокого берега", 662.99, 804.96, 31, 9.3, 0.033, 0.265, 17.83, "Посмотрите с моря на прогулочную дорожку вдоль обрыва. Её изгибы повторяют рельеф берега."],
   ["white", 1909, "Дом смотрителя", 662.99, 804.96, 30, 11.4, -2.81, 0.346, 17.4, "Рядом с первой башней стоит дом смотрителя. На верхней площадке видны тонкие перила."],
@@ -14427,35 +14419,9 @@ const townCV=[
   ["roofs", 1978, "Дворы у маяка", 657.7, 814.81, 38, 4, -2.355, 0.51, 16.4, "За оградой маяка начинаются тихие дворы. Вечером в домах загорается свет."],
   ["district", 1986, "Жилые кварталы", 699, -249, 104, 13.2, -1.074, 0.47, 16.45, "Вдоль пешеходной дорожки вырос ряд многоэтажек. Цвет балконов меняется от секции к секции."],
   ["sail", 1991, "«Парус» на мысе", 520.11, 861.82, 40, 15, 0.115, 0.38, 17.2, "Между цветниками проложена аллея. Над входом видны ступенчатые террасы «Паруса»."]
-]
-,seaCV=[
- ["surf",1986,"Прибой на Центральном пляже",67,445,43,1.4,-0.79,0.477,14.4,"У полосатых зонтов гребни накатывают на песок. За полосой пены на волнах покачиваются купальщики."],
- ["launch",1979,"На катере в Джемете",115,724,31,2.1,0.69,0.3,15.87,"Камера следует за пассажирским катером. За кормой расходятся два гребня, а между ними тает пенный след."],
- ["regatta",1990,"Паруса в бухте",65,568,57,4.4,-0.28,0.344,15.2,"Лодки кренятся на поворотах. По тонким полосам на воде можно проследить курс каждой из них."],
- ["liner",1962,"На рейде",61,814,51,6.6,-0.36,0.277,16.6,"Мимо белого борта пролетают чайки. Рябь дробит отражения иллюминаторов и гирлянды флажков."],
- ["dunes",1979,"У песков Джемете",-1856,1573,53,2,1.7,0.32,18.71,"У берега сквозь бирюзовую воду просвечивает песок. За буйками полоса мелководья постепенно темнеет."],
- ["cape",1975,"Чайки у маяка",671,814,62,15,1.66,0.305,18.75,"Последние лучи солнца ложатся на Высокий берег. Под обрывом белеет прибой, над водой кружат чайки."]
-]
-,viewsCV=townCV.concat(seaCV);
-let seaStart=null,seaMotion=!reduce;
-function isSea(){return cine.on&&viewCV>=townCV.length}
-function trackingSea(){return isSea()&&currentCV()[0]==='launch'}
-function seaLive(){return isSea()&&seaMotion}
-function seaCover(){return cine.on&&cine.cover&&viewCV<0&&!reduce&&seaMotion}
-function seaControls(){
- const sea=isSea();
- $('cfSea').hidden=sea;$('cvTransport').hidden=!sea;
- $('cinema').classList.toggle('maritime',sea);
- const b=$('cvMotion');
- b.title=seaMotion?'Пауза':'Продолжить движение';
- b.setAttribute('aria-label',b.title);
- b.innerHTML='<svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="'+(seaMotion?'M5 4h5v16H5zM14 4h5v16h-5z':'M6 3l14 9-14 9z')+'"/></svg>';
- cine.stamp=null;surfCF()
-}
-function nextCV(delta){
- const count=isSea()?seaCV.length:townCV.length,first=isSea()?townCV.length:0;
- showCV(first+(viewCV-first+count+delta)%count)
-}
+];
+function animateCover(){return cine.on&&cine.cover&&viewCV<0&&!reduce}
+function nextCV(delta){showCV(viewCV+delta)}
 const lightCV=[null,8.35,14,19.09,21.5];
 let viewCV=-1,modeCV=0,returnCV=false,lastCV=0;
 function currentCV(){return viewsCV[viewCV]}
@@ -14466,18 +14432,14 @@ function frameCV(){
  const tall=W/H<.9,smallH=H<551;
  const uy=smallH?.453:tall?.358:W<1151?.407:.438;
  const zoom=tall?1.09:smallH?.847:(id==='coast'||id==='white')?.866:.951;
- if(trackingSea()){
-  const m=city3.ferryPose();
-  cam=cinePose(m.x+2.7,m.y-.84,span,h,a,p,.5,uy,zoom)
- }else cam=cinePose(x,y,span,h,a,p,.5,uy,zoom);
+ cam=cinePose(x,y,span,h,a,p,.5,uy,zoom);
  cine.train=null;cine.growth=null;cine.moving=false;
  $('cfCut').style.opacity=0
 }
-function showCV(index,mode=modeCV,resume=false){
+function showCV(index,mode=modeCV){
  if(!city3)return;
  if(!cine.on)openCF(true);
  hideSheetCF(false);runCF(false);
- if(viewsCV[index]?.[0]==='launch'&&index!==viewCV&&(!resume||seaStart===null))seaStart=simTime;
  viewCV=lastCV=(viewsCV.length+index)%viewsCV.length;modeCV=clamp(Number(mode)||0,0,4);
  const row=currentCV();
  $('cfCover').hidden=$('cfPlayer').hidden=true;$('cvPanel').hidden=false;
@@ -14487,16 +14449,14 @@ function showCV(index,mode=modeCV,resume=false){
  $('cfAlbum').setAttribute('aria-label',$('cfAlbum').lastElementChild.textContent);
  $('cfAlbum').title=$('cfAlbum').lastElementChild.textContent;
  $('cvDate').textContent=row[1];$('cvName').textContent=row[2];
- const first=isSea()?townCV.length:0;
- $('cvNumber').textContent=(isSea()?'Море ':'Город ')+String(viewCV+1-first).padStart(2,'0')+' / '+(isSea()?seaCV:townCV).length;
- seaControls();
+ $('cvNumber').textContent='Город '+String(viewCV+1).padStart(2,'0')+' / '+viewsCV.length;
  $('cvDescription').textContent=row[10];
  $('cvPick').value=viewCV;$('cvLighting').value=modeCV;
  frameCV();refresh();
  if(document.activeElement.closest('#cfPlayer,#cfCover'))focusCF($('cfAlbum'))
 }
 function clearCV(){
- viewCV=-1;returnCV=false;seaControls();
+ viewCV=-1;returnCV=false;
  $('cvPanel').hidden=true;$('cinema').classList.remove('gallery');
  $('cfAlbum').setAttribute('aria-pressed','false');
  $('cfAlbum').setAttribute('aria-label','Виды города');
@@ -14505,21 +14465,20 @@ function clearCV(){
 function exitCV(){openCF(cine.cover,false)}
 function bookmarkCV(){
  const m=location.hash.match(/^#view=([a-z]+)\.([0-4])$/);
- if(!city3||!m)return false;
+ if(!m)return false;
  const index=viewsCV.findIndex(v=>v[0]===m[1]);
- if(index<0)return false;
+ if(index<0){
+  // Don't copy a retired viewpoint into shared links from the WebGL-free cover.
+  try{history.replaceState(history.state,'',location.href.split('#')[0])}catch{}
+  return false
+ }
+ if(!city3)return false;
  showCV(index,+m[2]);return true
 }
-for(const [label,start,list] of [['Виды города',0,townCV],['Море',townCV.length,seaCV]]){
- const group=document.createElement('optgroup');group.label=label;$('cvPick').appendChild(group);
- for(const [i,row] of list.entries()){
-  const opt=write('option',row[1]+' · '+row[2],'',group);opt.value=start+i
- }
+for(const [i,row] of viewsCV.entries()){
+ const opt=write('option',row[1]+' · '+row[2],'',$('cvPick'));opt.value=i
 }
-$('cfSea').onclick=()=>{showCV(townCV.length,0);focusCF($('cvMotion'))};
-$('cvMotion').onclick=()=>{seaMotion=!seaMotion;seaControls();refresh()};
-$('cvSurf').onclick=()=>{$('cfSound').click()};
-$('cfAlbum').onclick=()=>viewCV>=0?exitCV():showCV(lastCV<townCV.length?lastCV:0);
+$('cfAlbum').onclick=()=>viewCV>=0?exitCV():showCV(lastCV);
 $('cvLeft').onclick=()=>nextCV(-1);
 $('cvRight').onclick=()=>nextCV(1);
 $('cvPick').onchange=e=>showCV(+e.target.value);

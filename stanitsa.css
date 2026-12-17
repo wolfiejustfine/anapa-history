@@ -123,11 +123,11 @@
 #cfIntro #cfMeta{grid-column:1/-1;margin:0 0 0 4px}
 #cfIntro .cyTrips{display:flex;gap:9px}
 #cfBegin .stShort{display:none}
-#allMap #cinema .cyTrips .stanitsaOpen,#allMap #pagesTour .seaChoices .stanitsaOpen{
+#allMap #cinema .cyTrips .stanitsaOpen,#allMap #pagesTour .liteChoices .stanitsaOpen{
  color:#fff5da;background:#0d2a3cb8;border:1px solid #ffe6b98c;border-radius:35px;
  min-height:54px;padding:12px 17px;gap:9px;font-weight:500;white-space:nowrap
 }
-#allMap #cinema .cyTrips .stanitsaOpen:hover,#allMap #pagesTour .seaChoices .stanitsaOpen:hover{background:#22475a}
+#allMap #cinema .cyTrips .stanitsaOpen:hover,#allMap #pagesTour .liteChoices .stanitsaOpen:hover{background:#22475a}
 #allMap #cinema .cyTrips svg{color:#ffdc94;width:18px}
 @media(max-width:1535px){
  #allMap #cinema .cyTrips svg,#stCover span span{display:none}
@@ -165,16 +165,16 @@
  #stDate.period{font-size:23px}
  #stanitsa #stChange{top:6px;right:6px;font-size:12px;min-height:36px;padding:6px 12px}
 }
-#pagesTour .seaIntro{container-type:inline-size;min-width:0}
-#pagesTour .seaChoices{display:grid;grid-template-columns:1.18fr 1fr;max-width:430px}
+#pagesTour .liteIntro{container-type:inline-size;min-width:0}
+#pagesTour .liteChoices{display:grid;grid-template-columns:1.18fr 1fr;max-width:430px}
 #pagesTour .cyTrips{grid-column:1/-1;display:grid;grid-template-columns:1.18fr 1fr;gap:7px}
-#allMap #pagesTour .seaChoices button:is(.stanitsaOpen,#epochLite,#anapaArchive){padding-inline:6px;gap:6px;min-height:44px;min-width:0}
+#allMap #pagesTour .liteChoices button:is(.stanitsaOpen,#epochLite,#anapaArchive){padding-inline:6px;gap:6px;min-height:44px;min-width:0}
 #pagesTour .stFull,#pagesTour .cyTrips button [aria-hidden=true]{display:none}
 #pagesTour .stNarrow{display:inline}
 @container(max-width:355px){
- #pagesTour .seaChoices{gap:7px;grid-template-columns:1.14fr 1fr}
- #pagesTour .seaChoices button [aria-hidden=true]{display:none}
- #allMap #pagesTour .seaChoices button:is(.stanitsaOpen,#epochLite,#anapaArchive){font-size:13px;padding-inline:4px}
+ #pagesTour .liteChoices{gap:7px;grid-template-columns:1.14fr 1fr}
+ #pagesTour .liteChoices button [aria-hidden=true]{display:none}
+ #allMap #pagesTour .liteChoices button:is(.stanitsaOpen,#epochLite,#anapaArchive){font-size:13px;padding-inline:4px}
 }
 
 @media(max-width:741px){
