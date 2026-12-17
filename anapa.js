@@ -13541,6 +13541,8 @@ const badges={
 for(let [id,[title,d]]of Object.entries(badges)){
  let b=$(id)||document.createElement('button');b.id=id;b.title=title;b.setAttribute('aria-label',title);
  b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="'+d+'"/></svg>';
+ const labels={searchA:'Поиск',layerA:'Слои',places3:'Места',sun3:'Свет',tripsA:'Маршруты',cam3:'Камера',help3:'О карте'};
+ write('span',labels[id],'mapToolLabel',b);
  $('headA').appendChild(b)
 }
 $('placebox').append($('fastA'));$('infobox').append($('archiveA'));$('cambox').append($('rightA'));$('cambox').append($('pitchA'));
@@ -14292,7 +14294,9 @@ function poseCF(){
  cine.growth=null;cine.train=null;cine.moving=false;
  if(cine.cover){
   dateCF(1955);lightTime=19.10;
-  cam=cinePose(662.99,804.96,narrow?22:33,11.93,-1.32,.39,narrow?.678:.709,narrow?.302:.49,narrow?1.025:1);
+  // Leave room for the header above the lantern, including on portrait tablets.
+  const span=narrow?Math.max(22,48*W/H):33;
+  cam=cinePose(662.99,804.96,span,11.93,-1.32,.39,narrow?.678:.709,narrow?.34:.49);
   return
  }
  const i=idxCF(),s=shotsCF[i],next=shotsCF[i+1],elapsed=cine.t-i*slotCF;
@@ -14378,7 +14382,8 @@ function hideSheetCF(returnFocus=true){
  if(!cine.drawer)return;
  cine.drawer='';$('cfShade').hidden=$('cfDrawer').hidden=true;
  for(const id of ['cfTop','cfPlayer','cfCover','cvPanel'])$(id).inert=false;
- if(returnFocus)focusCF(cine.focus);cine.focus=null;
+ if(returnFocus)focusCF(cine.focus?.getClientRects().length?cine.focus:cine.cover?$('cfBegin'):$('cfPlay'));
+ cine.focus=null;
  cine.stamp=null;surfCF();refresh()
 }
 function showSheetCF(type){
@@ -14387,14 +14392,35 @@ function showSheetCF(type){
  const p=$('cfList'),i=idxCF(),s=shotsCF[i];
  $('cfShade').hidden=$('cfDrawer').hidden=false;p.replaceChildren();
  for(const id of ['cfTop','cfPlayer','cfCover','cvPanel'])$(id).inert=true;
- if(type==='index'){
+ if(type==='nearby'||type==='menu'){
+  const mobile=type==='menu';
+  $('cfName').textContent=mobile?'Меню':'Окрестности';
+  if(mobile){
+   for(const [id,title] of [['epochOpen','Сравнить эпохи'],['cfAlbum','Виды города'],['lifeCover','Жизнь города'],['cfChapters','Главы экскурсии'],['cfScreen','На весь экран']]){
+    if(id==='cfScreen'&&!document.fullscreenEnabled)continue;
+    const target=$(id),b=button(p,id==='cfScreen'&&document.fullscreenElement?'Выйти из полноэкранного режима':title,()=>{
+     hideSheetCF();
+     target.click();
+     if(id==='cfAlbum')focusCF(target)
+    },'menuLink');
+    b.prepend(target.querySelector('svg').cloneNode(true))
+   }
+   write('h3','Окрестности','',p)
+  }
+  for(const [key,pic]of [['stanitsa','st-park'],['supsekh','su-vines'],['dzhemete','dj-pier'],['tsibanobalka','cy-mill'],['vityazevo','vt-winery']]){
+   const route=anapaWeb[key],list=route.stops;
+   const b=button(p,'',()=>{
+    const from=cine.focus;
+    hideSheetCF();route.open(0,from)
+   },'placeLink');
+   b.setAttribute('aria-haspopup','dialog');
+   const img=new Image();img.src=pic+'.jpg';img.alt='';b.append(img);
+   const desc=write('span',route.title,'',b);
+   write('small',list[0].year+' – '+list.at(-1).year+'  ·  '+list.length+' остановок','',desc);
+   write('span','→','placeArrow',b)
+  }
+ }else if(type==='index'){
   $('cfName').textContent='Главы экскурсии';
-  button(p,'Жизнь города · 1913–1985 →',()=>{hideSheetCF(false);anapaWeb.street.open(0)},'cfLink');
-  button(p,'По Витязеву · 12 остановок →',()=>{hideSheetCF(false);vityazevo.open(0)},'cfLink');
-  button(p,'По Джемете · 12 остановок →',()=>{hideSheetCF(false);dzhemete.open(0)},'cfLink');
-  button(p,'По Цибанобалке · 12 остановок →',()=>{hideSheetCF(false);tsibanobalka.open(0)},'cfLink');
-  button(p,'По Супсеху · 12 остановок →',()=>{hideSheetCF(false);supsekh.open(0)},'cfLink');
-  button(p,'По станице Анапской · 12 остановок →',()=>{hideSheetCF(false);stanitsa.open(0)},'cfLink');
   for(const [j,v]of shotsCF.entries()){
    const c=chaptersCF[v.chapter];
    if(c.first===j)write('h3',String(v.chapter+1).padStart(2,'0')+'　'+c.name,'',p);
@@ -14439,6 +14465,7 @@ function openCF(cover=false,play=false){
  }
  clearCV();hideSheetCF(false);cine.cover=cover;cine.shown=-1;
  $('cinema').classList.toggle('cover',cover);
+ $('cfBrand').inert=cover;
  $('cfCover').hidden=!cover;$('cfPlayer').hidden=cover;
  if(!cover)cine.seen=true;
  poseCF();runCF(play&&!cover);
@@ -14466,7 +14493,7 @@ function leaveCF(){
  $('cinema').hidden=true;$('allMap').classList.remove('cinematic');
  const opts=cine.options;climate=opts.climate;autoTime=opts.autoTime;
  for(const [id,checked]of opts.flags)$(id).checked=checked;
- $('cfResume').hidden=false;$('cfResume').lastElementChild.textContent=returnCV?'К видам города':cine.seen?'К экскурсии':'Экскурсия';
+ $('cfResume').hidden=false;$('cfResume').title=$('cfResume').lastElementChild.textContent=returnCV?'К видам города':cine.seen?'К экскурсии':'На главную';
  $('pitchA').value=cam.p*100;setSun(lightTime);change(year,false);last=0;focusCF(G);refresh()
 }
 function toggleCF(){
@@ -14482,7 +14509,11 @@ $('cfBrand').onclick=()=>openCF(true);
 $('cfBegin').onclick=()=>{cine.t=0;openCF(false,true)};
 $('cfChapters').onclick=$('cfIndex').onclick=()=>showSheetCF('index');
 $('cfScreen').onclick=()=>$('screen3').click();
-$('cfMap').onclick=leaveCF;
+$('cfExplore').onclick=$('cfMap').onclick=leaveCF;
+$('cfNearby').onclick=()=>showSheetCF('nearby');
+$('cfMenu').onclick=()=>showSheetCF('menu');
+$('cfContents').onclick=()=>showSheetCF('index');
+if(!document.fullscreenEnabled)$('cfScreen').hidden=true;
 $('cfPlay').onclick=$('cfScene').onclick=toggleCF;
 $('cfPrev').onclick=()=>jumpCF(idxCF()-1,cine.run);
 $('cfNext').onclick=()=>jumpCF(idxCF()+1,cine.run);
@@ -14503,14 +14534,31 @@ $('cfSeek').onpointermove=e=>{
 };
 $('cfSeek').onpointerleave=$('cfSeek').onpointerup=()=>{$('cfTip').hidden=true};
 $('cfTimer').lastElementChild.textContent='/ '+stampCF(lengthCF);
-$('cfMeta').firstElementChild.textContent=chaptersCF.length+' глав　·　'+shotsCF.length+' эпизода　·　'+stampCF(lengthCF);
+$('cfDuration').textContent=stampCF(lengthCF);
+$('cfBegin').setAttribute('aria-label','Смотреть экскурсию, '+stampCF(lengthCF));
+$('cfEras').addEventListener('keydown',e=>{
+ const buttons=[...$('cfEras').children],index=buttons.indexOf(e.target);
+ if(index<0)return;
+ const target={ArrowRight:index+1,ArrowLeft:index-1,Home:0,End:buttons.length-1}[e.key];
+ if(target===undefined)return;
+ e.preventDefault();
+ e.stopPropagation();
+ const b=buttons[clamp(target,0,buttons.length-1)];
+ focusCF(b);b.scrollIntoView({block:'nearest',inline:'nearest'})
+});
+$('cfContents').firstElementChild.textContent='Все '+shotsCF.length+' эпизода';
 for(const [j,c]of chaptersCF.entries()){
- let b=button($('cfEras'),shotsCF[c.first].year,()=>jumpCF(c.first,true));
- write('small',c.name,'',b);b.title=c.name;b.setAttribute('aria-label',shotsCF[c.first].year+' · '+c.name);
+ const b=button($('cfEras'),'',()=>jumpCF(c.first,true));
+ const img=new Image();img.alt='';img.src='chapter-'+(j+1)+'.jpg';img.decoding='async';b.append(img);
+ const last=(chaptersCF[j+1]?.first??shotsCF.length)-1;
+ const range=shotsCF[c.first].year+'–'+shotsCF[last].year;
+ write('span',range,'chapterYear',b);
+ write('small',c.name,'',b);b.title=c.name;b.setAttribute('aria-label',range+' · '+c.name);
  if(j)write('i','','',$('cfMarks')).style.left=(100*c.first/shotsCF.length)+'%'
 }
 document.addEventListener('keydown',e=>{
  if(!cine.on||e.altKey||e.ctrlKey||e.metaKey)return;
+ if(cine.cover&&$('cfEras').contains(e.target)&&['ArrowRight','ArrowLeft','Home','End'].includes(e.key))return;
  e.stopImmediatePropagation();
  if(e.key==='Tab'&&cine.drawer){
   const keys=[...$('cfDrawer').querySelectorAll('a,button')];
@@ -14614,6 +14662,7 @@ function showCV(index,mode=modeCV){
  viewCV=lastCV=(viewsCV.length+index)%viewsCV.length;modeCV=clamp(Number(mode)||0,0,4);
  const row=currentCV();
  $('cfCover').hidden=$('cfPlayer').hidden=true;$('cvPanel').hidden=false;
+ $('cfBrand').inert=false;
  $('cinema').classList.add('gallery');$('cinema').classList.remove('cover');
  $('cfAlbum').setAttribute('aria-pressed','true');
  $('cfAlbum').lastElementChild.textContent=cine.cover?'На обложку':'К экскурсии';

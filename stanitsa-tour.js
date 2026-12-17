@@ -172,7 +172,8 @@
     version++;setUrl(null);
     if(origin){
       const fallback=$(route.prefix+($('pagesTour').hidden?'Cover':'Lite'));
-      (origin!==document.body&&origin.getClientRects().length?origin:fallback).focus({preventScroll:true});
+      const dest=origin!==document.body&&origin.getClientRects().length?origin:fallback;
+      (dest.getClientRects().length?dest:$('cfMenu').getClientRects().length?$('cfMenu'):$('cfNearby')).focus({preventScroll:true});
     }
   });
   dlg.addEventListener('click',e=>{

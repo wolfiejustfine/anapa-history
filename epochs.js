@@ -128,7 +128,8 @@
     ++request;
     setUrl(null);
     const fallback = byId('pagesTour').hidden ? byId('epochOpen') : byId('epochLite');
-    (trigger || fallback).focus({preventScroll:true});
+    const dest=trigger || fallback;
+    (dest.getClientRects().length?dest:byId('cfMenu')).focus({preventScroll:true});
   });
   byId('epochCopy').onclick = async () => {
     const url = new URL(location.pathname, location.href);

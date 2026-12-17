@@ -778,7 +778,6 @@ body.atlasOpen #allMap{display:block;background:#18242f;color:#f5f1e9;font:14px 
 #allMap #cinema #cfIntro h1 em{display:block;white-space:nowrap;margin-left:.14em;font-size:clamp(30px,min(5.3vw,7.3vh),90px);font-style:italic;letter-spacing:-.028em;line-height:1.1}
 #allMap #cinema #cfBegin{background:var(--gold);color:var(--ink);border-radius:50px;min-height:54px;padding:14px 28px 14px 24px;gap:12px;font-weight:600;margin-top:clamp(24px,5.3vh,70px);font-size:16px}
 #allMap #cinema #cfBegin:hover,#allMap #cinema #cfPlay:hover{background:#fff1d2}
-#cfMeta{margin:14px 0 0 5px;color:#fffaeadb;font-size:14px;letter-spacing:.18px}
 #cfCredit{text-align:right;position:absolute;right:var(--inset);bottom:24%;font-size:12px;line-height:1.7;color:#fff4dbea;text-shadow:0 1px 5px #000b}
 #cfCredit span{font:italic 21px Georgia,serif;color:#fff;display:block;margin-bottom:3px}
 #cfEras{display:grid;grid-template-columns:repeat(6,1fr);gap:0;position:absolute;bottom:clamp(33px,6.8vh,84px);left:var(--inset);right:var(--inset)}
@@ -855,7 +854,6 @@ body.atlasOpen #allMap{display:block;background:#18242f;color:#f5f1e9;font:14px 
  #allMap #cinema #cfIntro h1{font-size:clamp(77px,min(24vw,12vh),124px);margin:7px 0 0 -.044em}
  #allMap #cinema #cfIntro h1 em{font-size:clamp(29px,min(10vw,4.7vh),48px)}
  #allMap #cinema #cfBegin{font-size:15px;min-height:48px;margin-top:24px;padding:10px 21px}
- #cfMeta{margin:12px 0 0 2px;font-size:13px}
  #cinema.cover #cfVignette{background:linear-gradient(0deg,#071824 0%,#071725bf 27%,#06172845 58%,transparent 75%),linear-gradient(180deg,#081826aa,transparent 23%)}
  #cfEras{grid-template-columns:repeat(3,1fr);bottom:33px;row-gap:14px}
  #allMap #cinema #cfEras button{padding:9px 1px 0 1px;font-size:20px;min-height:28px}
@@ -885,7 +883,6 @@ body.atlasOpen #allMap{display:block;background:#18242f;color:#f5f1e9;font:14px 
  #allMap #cinema #cfIntro h1{font-size:17vh;margin-top:4px}
  #allMap #cinema #cfIntro h1 em{font-size:7.1vh}
  #allMap #cinema #cfBegin{min-height:36px;margin-top:13px;font-size:14px;padding:7px 14px}
- #cfMeta{margin:5px 0;font-size:11px}
  #cfEras{grid-template-columns:repeat(6,1fr);bottom:12px}
  #allMap #cinema #cfEras button{font-size:17px;padding-top:6px;min-height:30px}
  #cfStory{bottom:68px}#cfTransport{bottom:5px}
@@ -1015,7 +1012,8 @@ body.atlasOpen #allMap{display:block;background:#18242f;color:#f5f1e9;font:14px 
 }
 </style>
 <link rel="stylesheet" href="epochs.css?v=city-2">
-<link rel="stylesheet" href="stanitsa.css?v=life-1">
+<link rel="stylesheet" href="stanitsa.css?v=atlas-1">
+<link rel="stylesheet" href="atlas.css?v=1">
 </head>
 <body class="atlasOpen"><div id="allMap">
 <section id="pagesTour" aria-label="Анапа сквозь время без WebGL" hidden>
@@ -1028,7 +1026,7 @@ body.atlasOpen #allMap{display:block;background:#18242f;color:#f5f1e9;font:14px 
     <button id="epochLite" type="button" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v20M9 5H3v14h6m6 0h6V5h-6M6 12h3m6 0h3"/></svg>Сравнить эпохи</button>
     <button id="anapaArchive" type="button">Открыть архив <span aria-hidden="true">→</span></button>
     <button id="lifeLite" type="button" class="stanitsaOpen" data-route="street" aria-haspopup="dialog">Жизнь города · 1913–1985 →</button>
-    <div class="cyTrips" role="group" aria-label="Прогулки по окрестностям"><button type="button" class="stanitsaOpen" id="stLite" aria-haspopup="dialog"><span class="stFull">Станица Анапская</span><span class="stNarrow">Анапская</span> <span aria-hidden="true">→</span></button>
+    <h2 class="liteHeading">Окрестности</h2><div class="cyTrips" role="group" aria-label="Прогулки по окрестностям"><button type="button" class="stanitsaOpen" id="stLite" aria-haspopup="dialog"><span class="stFull">Станица Анапская</span><span class="stNarrow">Анапская</span> <span aria-hidden="true">→</span></button>
     <button type="button" class="stanitsaOpen" id="suLite" data-route="supsekh" aria-haspopup="dialog">Супсех <span aria-hidden="true">→</span></button>
     <button type="button" class="stanitsaOpen" id="djLite" data-route="dzhemete" aria-haspopup="dialog">Джемете <span aria-hidden="true">→</span></button>
     <button type="button" class="stanitsaOpen" id="cyLite" data-route="tsibanobalka" aria-haspopup="dialog">Цибанобалка <span aria-hidden="true">→</span></button>
@@ -1058,6 +1056,9 @@ body.atlasOpen #allMap{display:block;background:#18242f;color:#f5f1e9;font:14px 
   <div id="cfTools">
    <button type="button" id="epochOpen" aria-haspopup="dialog" aria-label="Сравнить эпохи" title="Сравнить эпохи"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v20M9 5H3v14h6m6 0h6V5h-6M6 12h3m6 0h3"/></svg><span><span>Сравнить </span>эпохи</span></button>
    <button id="cfAlbum" title="Виды города" aria-label="Виды города" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 6h4l2-2h6l2 2h4v14H3z"/><circle cx="12" cy="12.5" r="4"/></svg><span>Виды города</span></button>
+   <button id="lifeCover" type="button" class="stanitsaOpen coverOnly" data-route="street" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20v-1a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v1M12.5 7.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0M16 4.5a3.5 3.5 0 0 1 0 6.5m1 3.25A5 5 0 0 1 21 19v1"/></svg>Жизнь города</button>
+   <button id="cfNearby" type="button" class="coverOnly" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M16.5 7.5l-3 6-6 3 3-6z"/></svg>Окрестности</button>
+   <button id="cfMenu" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg>Меню</button>
    <button id="cfChapters" aria-label="Список глав" title="Открыть главы"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1"/></svg><span>Главы</span></button>
    <button id="cfScreen" title="На весь экран" aria-label="На весь экран"><svg viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5"/></svg></button>
    <button id="cfMap" title="Исследовать карту в этом месте"><svg viewBox="0 0 24 24"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"/></svg>На карту</button>
@@ -1067,16 +1068,19 @@ body.atlasOpen #allMap{display:block;background:#18242f;color:#f5f1e9;font:14px 
   <div id="cfIntro">
    <div class="cfKicker"><span>1892</span><i></i><span>1991</span></div>
    <h1>Анапа <em>сквозь время</em></h1>
-   <div class="stPair"><button id="cfBegin"><svg viewBox="0 0 24 24"><path d="M6 4v16l14-8z" fill="currentColor"/></svg><span><span class="stLong">Смотреть экскурсию</span><span class="stShort">Экскурсия</span></span></button>
-    <div class="cyTrips" role="group" aria-label="Прогулки по окрестностям"><button id="stCover" type="button" class="stanitsaOpen" aria-haspopup="dialog" aria-label="Прогулка по станице Анапской"><span><span>Станица </span>Анапская</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
-    <button id="suCover" data-route="supsekh" type="button" class="stanitsaOpen" aria-haspopup="dialog" aria-label="Прогулка по Супсеху"><span>Супсех</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
-    <button id="djCover" data-route="dzhemete" type="button" class="stanitsaOpen" aria-haspopup="dialog" aria-label="Прогулка по Джемете"><span>Джемете</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
-    <button id="cyCover" data-route="tsibanobalka" type="button" class="stanitsaOpen" aria-haspopup="dialog" aria-label="Прогулка по Цибанобалке"><span>Цибанобалка</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
-    <button id="vtCover" data-route="vityazevo" type="button" class="stanitsaOpen" aria-haspopup="dialog" aria-label="Прогулка по Витязеву"><span>Витязево</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button></div>
-    <div id="cfMeta"><span></span><button type="button" class="stanitsaOpen" id="lifeCover" data-route="street" aria-haspopup="dialog">Жизнь города →</button></div></div>
+   <div class="cfActions">
+    <button id="cfBegin" aria-label="Смотреть экскурсию"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l14-8z" fill="currentColor"/></svg><span><span class="longAction">Смотреть экскурсию</span><span class="shortAction">Экскурсия</span></span><small id="cfDuration"></small></button>
+    <button id="cfExplore"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5 9 3l6 2.5L21 3v15.5L15 21l-6-2.5L3 21zM9 3v15.5m6-13V21"/></svg><span>Открыть карту</span></button>
+   </div>
   </div>
-  <div id="cfCredit"><span>Высокий берег</span>1955 год · Реконструкция</div>
-  <div id="cfEras"></div>
+  <div id="cfCredit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg>Высокий берег<span>1955</span></div>
+  <section id="cfShelf" aria-labelledby="cfShelfTitle">
+   <div class="shelfHead">
+    <h2 id="cfShelfTitle">Главы экскурсии</h2><i></i>
+    <button id="cfContents" aria-haspopup="dialog"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+   </div>
+   <div id="cfEras"></div>
+  </section>
  </div>
  <div id="cfPlayer" hidden>
   <button id="cfScene" aria-label="Поставить на паузу"></button>
@@ -1128,7 +1132,7 @@ body.atlasOpen #allMap{display:block;background:#18242f;color:#f5f1e9;font:14px 
  </aside>
  <small id="cfAttribution">3D-реконструкция　 /　 © OpenStreetMap · OpenFreeMap · Terrain Tiles</small>
 </section>
-<button id="cfResume" title="Экскурсия по городу с 1892 по 1991 год" hidden><svg viewBox="0 0 24 24" width="15" height="15"><path fill="currentColor" d="M6 4v16l14-8z"/></svg><span>Экскурсия</span></button>
+<button id="cfResume" title="На главную" hidden><svg viewBox="0 0 24 24" width="15" height="15"><path fill="currentColor" d="M6 4v16l14-8z"/></svg><span>На главную</span></button>
 <div id="boot3" role="status"><img width="1200" height="630" src="anapa-history-banner.jpg?v=1892-1991" fetchpriority="high" alt="Анапа сквозь время · 1892–1991"><small>Собираем город у моря…</small></div><canvas id="scene3"></canvas><div id="top3"><button id="title3" title="Вернуться к бухте">Анапа сквозь время</button><button id="sceneTime"><b id="time3">17:39</b><span id="modeIndicator"></span><span id="yr3">1989</span></button><span id="nowebgl" hidden>Включите аппаратное ускорение и WebGL 2. Архив доступен через ⓘ.</span></div>
 <div id="demo3" hidden><span id="demoText"></span><button id="demoNext">Дальше →</button><button id="demoEnd" aria-label="Завершить облёт">×</button></div>
 <canvas id="globeA" tabindex="0" aria-label="Общая карта Анапы. Стрелки сдвигают карту, клавиши Q и E поворачивают её."></canvas>
@@ -1158,7 +1162,32 @@ body.atlasOpen #allMap{display:block;background:#18242f;color:#f5f1e9;font:14px 
 <p>С 1945 года для улиц и фоновых домов использованы в том числе современные ориентиры. Для ранних поселений использованы современные направления улиц. Дома и участки передают характер местности. Точная планировка неизвестна. Границы и внешний вид зданий условны. Пунктиром показаны приблизительные привязки и пути. В Анапской, Супсехе и Цибанобалке фоновые дома и сады условны. Даты относятся только к подписанным объектам. Рост жилой застройки Цибанобалки в 1971–1974 годах показан схематично. Пути из Анапы в эти три населённых пункта рассчитаны по современным дорогам (OSRM).</p>
 <p>Смена года сохраняет ракурс. Для сравнения двух лет отключите подлёт к новым объектам.</p>
 </div>
-<div id="placebox" hidden><div class="overA">Места</div><h2>Анапа и окрестности</h2><button id="cinemaA">Сто лет у моря →<small>Единая экскурсия · 1892–1991 · 34 эпизода</small></button><button id="lifeMenu" type="button" class="stanitsaOpen" data-route="street" aria-haspopup="dialog">Жизнь города →<small>Один перекрёсток · 1913–1985</small></button><button id="stMenu" class="stanitsaOpen" aria-haspopup="dialog">Станица Анапская →<small>12 остановок · 1918–1990</small></button><button id="suMenu" data-route="supsekh" class="stanitsaOpen" aria-haspopup="dialog">Супсех →<small>12 остановок · 1914–1987</small></button><button id="cyMenu" data-route="tsibanobalka" class="stanitsaOpen" aria-haspopup="dialog">Цибанобалка →<small>12 остановок · от мельницы до школы</small></button><button id="lateA">Позднесоветская Анапа →<small>21 остановка · 1985–1991 · жилые кварталы и курорт</small></button><button id="peakA">Расцвет курорта →<small>26 остановок · 1960–1985 · сравнение двух лет</small></button><button id="postwarA">Возвращение курорта →<small>16 остановок · по одной на каждый год с 1945-го по 1960-й</small></button><button id="warA">Анапа в годы войны →<small>13 остановок · 1941–1945</small></button><button id="air44A">Сравнить снимки 1941 и 1944 →<small>Бухта, Анапка и жилые кварталы</small></button><button id="seasonA">Довоенный курорт →<small>12 остановок · Анапа 1920–1941 годов</small></button><button id="air41A">Аэрофотосъёмка 1941 →<small>Город в июне и ноябре на 3D-карте</small></button><button id="tradeA">От базара до гимназии →<small>8 остановок · лавки, пристань и школы</small></button><button id="postcardsA">Старая Анапа на открытках →<small>14 остановок · от маяка до поликлиники</small></button><button id="archA">Архитектура центра →<small>7 остановок · 1957–1989</small></button><button id="lifeA">Жизнь у моря →<small>Пляжи, катера и регата · 1925–1990</small></button><button id="coastA">Пески Пионерского проспекта →<small>11 остановок · 1909–1988</small></button><button id="journeyA">Истории окрестностей →<small>9 остановок · 1918–1974</small></button><button id="demoStart" class="visitA">▷ Облететь весь район</button></div>
+<div id="placebox" hidden><div class="overA">Места</div><h2>Анапа и окрестности</h2>
+<button id="cinemaA">Сто лет у моря<small>Единая экскурсия · 1892–1991 · 34 эпизода</small></button>
+<button id="lifeMenu" type="button" class="stanitsaOpen" data-route="street" aria-haspopup="dialog">Жизнь города<small>Один перекрёсток · 1913–1985</small></button>
+<h3>Окрестности</h3>
+<button id="stMenu" class="stanitsaOpen" aria-haspopup="dialog">Станица Анапская<small>12 остановок · 1918–1990</small></button>
+<button id="suMenu" data-route="supsekh" class="stanitsaOpen" aria-haspopup="dialog">Супсех<small>12 остановок · 1914–1987</small></button>
+<button id="djMenu" class="stanitsaOpen" data-route="dzhemete" aria-haspopup="dialog">Джемете<small>12 остановок · 1903–1985</small></button>
+<button id="cyMenu" data-route="tsibanobalka" class="stanitsaOpen" aria-haspopup="dialog">Цибанобалка<small>12 остановок · от мельницы до школы</small></button>
+<button id="vtMenu" class="stanitsaOpen" data-route="vityazevo" aria-haspopup="dialog">Витязево<small>12 остановок · 1905–1984</small></button>
+<button id="journeyA">Истории окрестностей<small>9 остановок · 1918–1974</small></button>
+<h3>Город по эпохам</h3>
+<button id="seasonA">Довоенный курорт<small>12 остановок · Анапа 1920–1941 годов</small></button>
+<button id="warA">Анапа в годы войны<small>13 остановок · 1941–1945</small></button>
+<button id="postwarA">Возвращение курорта<small>16 остановок · по одной на каждый год с 1945-го по 1960-й</small></button>
+<button id="peakA">Расцвет курорта<small>26 остановок · 1960–1985 · сравнение двух лет</small></button>
+<button id="lateA">Позднесоветская Анапа<small>21 остановка · 1985–1991 · жилые кварталы и курорт</small></button>
+<h3>Тематические прогулки</h3>
+<button id="postcardsA">Старая Анапа на открытках<small>14 остановок · от маяка до поликлиники</small></button>
+<button id="tradeA">От базара до гимназии<small>8 остановок · лавки, пристань и школы</small></button>
+<button id="archA">Архитектура центра<small>7 остановок · 1957–1989</small></button>
+<button id="lifeA">Жизнь у моря<small>Пляжи, катера и регата · 1925–1990</small></button>
+<button id="coastA">Пески Пионерского проспекта<small>11 остановок · 1909–1988</small></button>
+<h3>Аэрофотосъёмка</h3>
+<button id="air41A">Аэрофотосъёмка 1941<small>Город в июне и ноябре на 3D-карте</small></button>
+<button id="air44A">Сравнить снимки 1941 и 1944<small>Бухта, Анапка и жилые кварталы</small></button>
+<button id="demoStart" class="visitA">▷ Облететь весь район</button></div>
 <div id="lightbox" hidden><div class="overA">Свет и погода</div><h2 id="read3"></h2>
 <input type="range" min="0" max="23.983" step="0.01666667" id="hour3" aria-label="Время суток">
 <div class="times3"><button data-hour="6.25">Утро</button><button data-hour="12">День</button><button data-hour="17.65">Вечер</button><button data-hour="22">Ночь</button></div>
@@ -1458,7 +1487,7 @@ body.atlasOpen #allMap{display:block;background:#18242f;color:#f5f1e9;font:14px 
  </div>
  <div id="epochFeedback" role="status" hidden></div>
 </dialog>
-<script defer src="epochs.js?v=city-2"></script>
+<script defer src="epochs.js?v=atlas-1"></script>
 <script defer src="history.js"></script>
 <script defer src="urban.js"></script>
 <script defer src="early.js"></script>
@@ -1485,7 +1514,7 @@ body.atlasOpen #allMap{display:block;background:#18242f;color:#f5f1e9;font:14px 
 <script defer src="dzhemete-models.js"></script>
 <script defer src="stanitsa-models.js?v=dj-1"></script>
 <script defer src="street.js?v=life-1"></script>
-<script defer src="anapa.js?v=life-1"></script>
+<script defer src="anapa.js?v=atlas-1"></script>
 <script defer src="preview.js?v=city-2"></script>
-<script defer src="stanitsa-tour.js?v=life-1"></script>
+<script defer src="stanitsa-tour.js?v=atlas-1"></script>
 </body></html>
