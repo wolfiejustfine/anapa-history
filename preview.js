@@ -1,4 +1,5 @@
 (()=>{
+  if(window.gLiteURL)return;
  const $=s=>document.getElementById(s);
  const notice=$('nowebgl'),tour=$('pagesTour');
  function update(){

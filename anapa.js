@@ -1734,6 +1734,8 @@ const stationStop=id=>stanitsa.stops.findIndex(stop=>stop.id===id);
 const EARLY=anapaWeb.early;
 const T=THREE;
 let crossingStart=0,streetEpoch=0,city3=null,simTime=0,ride=false,autoTime=false,lightTime=17.65,climate=0,nightLevel=0,tourMode=false,tourIdx=0,nextStop=0,hideUI=false,hoverSite=null;
+const inEpisode=!!window.gLiteURL;
+let episode=null;
 const active3=()=>!!city3;
 // Coordinates match the 1973 survey layer. Each cell has the same diagonal as its visible mesh.
 const metre=Math.hypot(.36,.066);
@@ -1788,6 +1790,13 @@ function perspective(x,y,z,t){
 }
 function ground3(u,v,t){return rayGround(u,v,t)}
 function makeCity(){
+ // Normal atlas remains synchronous. Episode yields between construction phases
+ // so keyboard and pointer input on the offline bypass can be dispatched.
+ const job=buildCity();let part;
+ do{part=job.next()}while(!part.done);
+ return part.value;
+}
+function* buildCity(){
  const canvas=$('scene3'),gl=canvas.getContext('webgl2',{antialias:true,alpha:false,powerPreference:'high-performance'});
  if(!gl)return null;
  const renderer=new T.WebGLRenderer({canvas,context:gl,antialias:true}),scene=new T.Scene(),camera=new T.PerspectiveCamera(20,1,1,50000);
@@ -2029,7 +2038,9 @@ if(early){
  seed=texSeed;let map=new T.CanvasTexture(el);map.colorSpace=T.SRGBColorSpace;map.anisotropy=4;return map
  }
  const patchSize={value:1920};
- const patchCenter={value:new T.Vector2(-720,-640)};let patchNow=null;const maps=[tex(-7000,-7500,15000,small()?2048:3072),tex(-720,-640,1920,small()?3072:4096)];
+ const patchCenter={value:new T.Vector2(-720,-640)};let patchNow=null;const maps=[tex(-7000,-7500,15000,inEpisode?2048:small()?2048:3072)];
+ yield;
+ maps.push(tex(-720,-640,1920,inEpisode?3072:small()?3072:4096));yield;
  let oldMaps=null,periodMaps=null,hadEarly=false,wasPeriod=false;const localTex={value:maps[1]}; // One transparent atlas for two illustrative park plans. Only confirmed stages are enabled.
 const parkPlan=document.createElement('canvas');parkPlan.width=1536;parkPlan.height=1024;
 const parkMap=new T.CanvasTexture(parkPlan);parkMap.colorSpace=T.SRGBColorSpace;
@@ -2298,6 +2309,7 @@ rock.onBeforeCompile=s=>{
 };
 solid(wallsGeo,rock,floor,false);
 
+ yield;
  const streets=new Map(),gardenTiles=[];
  const structures=new T.Group();scene.add(structures);
  const verts=new Map(),types=new Map(),alt=new Map(),picks=[],bgMap=new Map();
@@ -2663,6 +2675,7 @@ solid(wallsGeo,rock,floor,false);
   `);
  };
 
+ yield;
  for(let B of verts.values()){
  let g=new T.BufferGeometry();
  for(let [k,d,size]of [['position',B.P,3],['uv',B.U,2],['color',B.C,3]])g.setAttribute(k,new T.Float32BufferAttribute(d,size));
@@ -2670,6 +2683,7 @@ solid(wallsGeo,rock,floor,false);
  let o=solid(g,facade,structures);o.userData={keys:B.id,yr:B.yr,end:B.end,bg:B.bg};picks.push(o)
  }
  verts.clear();
+ yield;
  const treeGroup=new T.Group();scene.add(treeGroup);
  let batches=new Map();
  for(let layer of [base,EARLY])for(let [x,y,r]of layer.trees){
@@ -3018,6 +3032,7 @@ solid(wallsGeo,rock,floor,false);
   }
  }
 
+ yield;
  const lenses=[];
  function illuminate(){
   for(let {beam,flare,historic} of lenses){
@@ -3789,6 +3804,7 @@ const train490=(()=>{
  }
  }
  }
+ yield;
  let key='',lastShadow='',lastReflect='',lastRender=0,ray=new T.Raycaster(),available=[];
  const sCurve=(a,b,x)=>{let t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)};
  function light(){
@@ -3810,8 +3826,10 @@ const train490=(()=>{
  function paint3(){
  parkUpdate(year);
  let k=cam.k,detail=$('detailA').checked,d=depth(cam),q=Math.sqrt(1-cam.p*cam.p);
- if(canvas.width!==Math.floor(W*renderer.getPixelRatio())||canvas.height!==Math.floor(H*renderer.getPixelRatio())){
- renderer.setPixelRatio(soft?Math.min(1,1460/W):Math.min(ratio,1.75));renderer.setSize(W,H,false);
+ if(inEpisode&&renderer.getPixelRatio()!==(soft?Math.min(1,1460/W):Math.min(ratio,1.75))||canvas.width!==Math.floor(W*renderer.getPixelRatio())||canvas.height!==Math.floor(H*renderer.getPixelRatio())){
+ const px=soft?Math.min(1,1460/W):Math.min(ratio,1.75);
+ if(renderer.getPixelRatio()!==px)renderer.setPixelRatio(px);
+ if(canvas.width!==Math.floor(W*px)||canvas.height!==Math.floor(H*px))renderer.setSize(W,H,false);
  }
  let early=year<1945;cyPower.value=year>=1952?1:0;
  const countryPatch=year<1971&&!early&&Math.abs(cam.x+3180)<590&&Math.abs(cam.y-456)<480;
@@ -8503,9 +8521,27 @@ function flyGulls(t,k,scanning){
   }
  })();
 
+ yield;
  const cineHouses=landmark.children.filter(o=>String(o.userData.key||'').startsWith('h:49223396-'));
  let addresses=Array.from(bgMap.values()).filter(a=>a.addr!=='Фоновая застройка');
- return {addresses,rideView,draw:paint3,pick:pick3,bg:bgMap,alt,at,soft}
+ function drawExhibit(model,rect){
+  const px=Math.min(1.35,ratio), oldColor=renderer.getClearColor(new T.Color()), alpha=renderer.getClearAlpha();
+  const shadows=renderer.shadowMap.needsUpdate;
+  try {
+   renderer.setRenderTarget(null);
+   if(renderer.getPixelRatio()!==px)renderer.setPixelRatio(px);
+   if(canvas.width!==Math.floor(W*px)||canvas.height!==Math.floor(H*px))renderer.setSize(W,H,false);
+   renderer.setViewport(rect.left,H-rect.bottom,rect.width,rect.height);
+   renderer.shadowMap.needsUpdate=true;
+   renderer.render(model.scene,model.camera);
+  } finally {
+   renderer.setRenderTarget(null);renderer.setViewport(0,0,W,H);
+   renderer.setClearColor(oldColor,alpha);renderer.shadowMap.needsUpdate=shadows;
+   // paint3 restores the city resolution before drawing again.
+  }
+ }
+ return {addresses,rideView,draw:paint3,pick:pick3,bg:bgMap,alt,at,soft,drawExhibit,
+  resources:()=>({...renderer.info.memory})}
 }
 
 const marks=[1892,1913,1920,1932,1941,1945,1955,1965,1973,1980,1991];
@@ -8830,6 +8866,7 @@ function labelLayer(){
 function refresh(){if(!dirty&&opened){dirty=true;requestAnimationFrame(paint)}}
 let ambientTimer=0,lastHash=0;function paint(now){
  dirty=false;if(!opened||!W||!H||$('stanitsa')?.open)return;
+ if(inEpisode){episode?.frame(now);return}
  let dt=last?Math.min(110,now-last):0;last=now;
  if(flight){
   let sample=flight.step(now);cam=sample.pose;if(sample.done)flight=null
@@ -8871,6 +8908,7 @@ function resize(){
  let w=G.clientWidth,h=G.clientHeight;if(!w||!h||w===W&&h===H)return;
  W=w;H=h;ratio=Math.min(devicePixelRatio||1,2);
  G.width=Math.round(W*ratio);G.height=Math.round(H*ratio);
+ if(inEpisode){refresh();return}
  const front=drawer==='cardA'&&$('cardA').querySelector('.archActions');
  if(cine.on){cine.shown=-1;poseCF();refresh()}
  else if(drawer==='cardA'&&$('cardA').querySelector('.lifeYears'))frameStreet(anapaWeb.street.stops.find(s=>s.year===year),$('cardA').querySelector('.lifeYears').dataset.near==='1');
@@ -9280,7 +9318,7 @@ function release(e){
 G.onpointerup=G.onlostpointercapture=G.onpointercancel=release;
 G.onwheel=e=>{e.preventDefault();escapeMotion();let p=pos(e);zoomPin(cam,p,p,cam.k*Math.exp(-e.deltaY*(e.deltaMode?.032:.0015)),cam.a)};
 window.addEventListener('keydown',e=>{
- if(!opened||e.ctrlKey||e.altKey||e.metaKey)return;
+ if(inEpisode||!opened||e.ctrlKey||e.altKey||e.metaKey)return;
  if(e.key==='Escape'){takeControl();closePanel();return}
  if(e.target.matches('input,select,textarea'))return;
  let d={ArrowLeft:[70,0],ArrowRight:[-70,0],ArrowUp:[0,70],ArrowDown:[0,-70]}[e.key];
@@ -13761,7 +13799,7 @@ function readUrl(){
  climate=clamp(Math.round(f),0,3);$('weather3').value=climate;setSun(h);refresh()
 }
 window.addEventListener('keydown',e=>{
- if(!opened||e.target.matches('input,select,textarea')||e.ctrlKey||e.altKey||e.metaKey)return;
+ if(inEpisode||!opened||e.target.matches('input,select,textarea')||e.ctrlKey||e.altKey||e.metaKey)return;
  if(e.code==='KeyN')$('night3').click();
  if(e.code==='KeyM')tourMode?takeControl():startTrip3();
  if(e.code==='KeyH'||e.key==='Escape'&&hideUI){hideUI=!hideUI;$('allMap').classList.toggle('clean3',hideUI)}
@@ -14771,7 +14809,7 @@ function restoreCF(){
  }else if(city3)openCF(true);
  else fit('bayview',true)
 }
-window.addEventListener('hashchange',restoreCF);
+if(!inEpisode)window.addEventListener('hashchange',restoreCF);
 $('epochs')?.addEventListener('close',()=>{
  if(cine.on){cine.stamp=null;refresh()}
 });
@@ -14780,8 +14818,39 @@ const chronicle=anapaWeb.museum.timeline({
  events:DATA.events,stop:takeControl,
  choose:y=>{takeControl();change(y)}
 });
-initGl();new ResizeObserver(resize).observe(G);change(1989,false);resize();
-restoreCF();
+if(inEpisode){
+ $('allMap').inert=true;
+ requestAnimationFrame(()=>requestAnimationFrame(async ()=>{
+  try{
+   const job=buildCity();
+   while(true){
+    const part=job.next();
+    if(part.done){city3=part.value;break}
+    await new Promise(resolve=>requestAnimationFrame(resolve));
+   }
+  }catch(e){console.warn('3D',e)}
+  if(!city3){location.replace(window.gLiteURL);return}
+  active='';change(1975,false);setSun(17.18);resize();
+  new ResizeObserver(resize).observe(G);
+  if(!window.GStart||!window.GExhibit||!window.GStory){location.replace(window.gLiteURL);return}
+  episode=window.GStart({
+   refresh, resources:city3.resources, drawExhibit:city3.drawExhibit,
+   drawCity(t,y){
+    if(year!==y)change(y,false);
+    const tall=H>W;
+    const mix=(a,b)=>a+(b-a)*t;
+    cam=cinePose(mix(230,272),mix(475,480),mix(tall?680:1090,tall?360:485),10,
+     mix(-.87,-.57),mix(.425,.62),mix(tall?.5:.58,tall?.5:.35),mix(tall?.38:.50,tall?.30:.46));
+    city3.draw();
+    return proj(...local73(items.find(i=>i.id==='CITY-05').pt),3);
+   }
+  });
+  $('boot3').hidden=true;refresh()
+ }));
+}else{
+ initGl();new ResizeObserver(resize).observe(G);change(1989,false);resize();
+ restoreCF();
+}
 function frameStreet(stop,near){
  const v=oldById.get(stop.id),dz=near?8.3:stop.dz;
  const stacked=W<=730&&H>520;

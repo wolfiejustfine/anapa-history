@@ -1,4 +1,13 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>
+if(new URLSearchParams(location.search).get('gorgippia')==='heracles'){
+  document.documentElement.classList.add('underAnapa');
+  const q = new URLSearchParams(location.search);
+  window.gLiteURL = 'gorgippia/lite.html?step='+encodeURIComponent(q.get('step')||'bay');
+  if(q.get('lite')==='1') location.replace(gLiteURL);
+  document.write('<link rel="stylesheet" href="gorgippia/exhibit.css">');
+}
+</script>
 <title>Анапа сквозь время · 1892–1991</title>
 <meta name="description" content="Анапа с 1892 по 1991 год на интерактивной 3D-карте. Сравните эпохи, пройдите экскурсию по городу и откройте пять маршрутов по окрестностям.">
 <meta property="og:type" content="website">
@@ -394,7 +403,7 @@ dialog{max-width:min(660px,94vw);max-height:87vh;padding:25px;border:1px solid v
 }
 #allMap{display:none}
 body.atlasOpen{display:block;overflow:hidden;height:100dvh}
-body.atlasOpen>:not(#allMap,#epochs,#stanitsa){display:none!important}
+body.atlasOpen>:not(#allMap,#epochs,#stanitsa,#gorgippia){display:none!important}
 body.atlasOpen #allMap{position:fixed;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden;background:#e1d7ac}
 #returnAtlas{background:#ffedc8;color:var(--deep);font-weight:bold;flex-shrink:0}
 #topA,#timeA,#fastA,#headA{display:flex;align-items:center}
@@ -1016,7 +1025,18 @@ body.atlasOpen #allMap{display:block;background:#18242f;color:#f5f1e9;font:14px 
 <link rel="stylesheet" href="atlas.css?v=1">
 <link rel="stylesheet" href="museum.css?v=1">
 </head>
-<body class="atlasOpen"><div id="allMap">
+<body class="atlasOpen">
+<script>
+if(window.gLiteURL){
+ document.title='Под улицами Анапы · Анапа сквозь время';
+ document.write('<main id="gorgippia"><div id="gLoading"><div><small>Анапа сквозь время / История 01</small><h1>Под улицами Анапы</h1><p>Историческая реконструкция · 1975</p><p role="status">Готовим город…</p><a id="gSpare">Открыть упрощённый вид →</a></div></div></main>');
+ document.getElementById('gSpare').href=gLiteURL;
+ window.addEventListener('error',()=>{
+  if(document.getElementById('gSpare'))location.replace(gLiteURL);
+ });
+}
+</script>
+<div id="allMap">
 <section id="pagesTour" aria-label="Анапа сквозь время без WebGL" hidden>
  <div class="liteFrame">
   <div class="liteIntro">
@@ -1522,7 +1542,12 @@ body.atlasOpen #allMap{display:block;background:#18242f;color:#f5f1e9;font:14px 
 <script defer src="stanitsa-models.js?v=dj-1"></script>
 <script defer src="street.js?v=life-1"></script>
 <script defer src="museum.js?v=1"></script>
-<script defer src="anapa.js?v=museum-1"></script>
+<script>
+if(window.gLiteURL) for(const file of ['story.ru','exhibit','controller']){
+ document.write('<script defer src="gorgippia/'+file+'.js"><\/script>');
+}
+</script>
+<script defer src="anapa.js?v=gorgippia-1"></script>
 <script defer src="preview.js?v=city-2"></script>
 <script defer src="stanitsa-tour.js?v=atlas-1"></script>
 </body></html>

@@ -1,0 +1,225 @@
+html.underAnapa, .underAnapa body {margin:0;background:#102527;color:#fbf7ec;overflow:hidden}
+.underAnapa body>:not(#allMap,#gorgippia),.underAnapa #allMap>:not(#fieldA),.underAnapa #fieldA>:not(#scene3,#globeA),.underAnapa #fieldA:before,.underAnapa #fieldA:after {display:none!important}
+.underAnapa #allMap,.underAnapa #fieldA {position:fixed!important;inset:0!important;width:100%!important;height:100%!important;pointer-events:none}
+.underAnapa #globeA {visibility:hidden}
+#gorgippia {position:fixed;inset:0;z-index:2147483600;font:17px/1.45 "Segoe UI",Arial,sans-serif;color:#fbf7ec}
+#gLoading{position:absolute;inset:0;display:grid;align-items:center;padding:6vw;background:linear-gradient(90deg,#062326fa,transparent),#103f42 url(assets/bay.jpg) center/cover}
+#gLoading a{color:#fbf7ec;text-decoration:underline;display:inline-block;padding:13px 0}
+#gLoading h1{font:normal clamp(38px,6vw,92px)/1 Georgia,serif;color:#fbf7ec;max-width:7em;margin:28px 0}
+@media (orientation:portrait){#gLoading{background-image:linear-gradient(0deg,#062326fa,transparent),url(assets/bay-p.jpg);align-items:end}}
+#gorgippia {--paper:#fbf7ec;--ink:#103f42;--gold:#ffda99;--rust:#a74726;--gutter:clamp(18px,3vw,54px);isolation:isolate;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:14px;padding:max(15px,env(safe-area-inset-top)) max(var(--gutter),env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(var(--gutter),env(safe-area-inset-left));background:linear-gradient(180deg,#071d22bc,transparent 15%,transparent 84%,#071d2299);text-align:left;letter-spacing:normal}
+#gorgippia * {box-sizing:border-box}
+#gorgippia [hidden] {display:none!important}
+#gorgippia.gCity {background:linear-gradient(0deg,#051e23ed,transparent 19%,transparent 75%,#082326d9)}
+#gorgippia[data-stage=bay] {background:linear-gradient(0deg,#051e23df,transparent 22%,transparent 75%,#082326a6),linear-gradient(90deg,#061f26fa,#08232bc9 28%,transparent 70%)}
+#gBackdrop,#gFade {position:absolute;inset:0;pointer-events:none;background-size:cover;background-position:center}
+#gFade{z-index:-1;background-color:#102527;opacity:0}
+#gFade.fromCity {background-image:linear-gradient(#10252744,#10252788),url(assets/street.jpg)}
+#gorgippia.gCity.gLite #gBackdrop{z-index:-3;background-color:#174452}
+#gorgippia.gLite.gCity:before{content:"";position:absolute;inset:0;z-index:-2;background:inherit}
+#gorgippia:not(.gCity) #gBackdrop {display:none}
+#gorgippia button,#gorgippia a {display:flex;align-items:center;justify-content:center;min-height:46px;min-width:46px;max-width:100%;font:600 16px/1.26 "Segoe UI",Arial,sans-serif;letter-spacing:normal;cursor:pointer;padding:10px 16px;color:inherit;background:none;border:1px solid #103f4240;border-radius:8px;white-space:normal;text-transform:none;touch-action:manipulation;text-align:center;box-shadow:none}
+#gorgippia a{justify-content:start;padding:9px 0;color:#15545b;text-decoration:underline;border:none;text-align:left}
+#gorgippia button:hover,#gorgippia a:hover{background:#103f4210;border-color:currentColor}
+#gorgippia button:active {transform:translateY(1px)}
+#gorgippia :focus-visible:not(h1){outline:3px solid #fcb85a;outline-offset:3px;box-shadow:0 0 0 4px #103f42}
+#gTop,#gBottom,#gBrand,#gNav,#gHead {display:flex;align-items:center;justify-content:space-between;gap:12px}
+#gBrand{font-weight:600;letter-spacing:1.55px;font-size:14px;text-transform:uppercase;text-shadow:0 1px 5px #021315}
+#gBrand svg{color:var(--gold);flex-shrink:0}
+#gNav button{background:#0b3035eb;border-color:#fbf7ec61;border-radius:30px}
+#gNav button:hover{background:#19585d}
+#gMenu span{margin-left:10px}
+#gWorkspace{display:grid;grid-template-columns: minmax(0,1fr) clamp(340px,31vw,500px);gap:var(--gutter);align-items:center;min-height:0}
+#gVisual{position:relative;width:100%;height:100%;container-type:size;display:grid;place-items:center;min-height:0}
+#gFrame{position:relative;width:min(100cqw,112cqh);aspect-ratio:1.12;max-height:100%}
+.gCity #gFrame{visibility:hidden}
+#gStill,#gLeaders,#gDrag,#gSubstitute{position:absolute;inset:0;width:100%;height:100%;border:none}
+#gSubstitute{display:grid;place-content:center;text-align:center}
+#gSubstitute div{font-size:100px;background:#edd2ab;color:#9e4127;border:12px ridge #e1c49b;transform:rotateY(-38deg);box-shadow:-48px 0 #af8353}
+#gLeaders {pointer-events:none;filter:drop-shadow(0 1px 2px #121000)}
+#gLeaders b {position:absolute;left:24%;top:16%;transform:translate(-50%,-50%);white-space:nowrap;line-height:1.2;color:var(--paper);font-size:clamp(14px,2.7cqw,19px);padding:7px 10px;border-radius:4px;background:#103f42}
+#gLeaders b+b {left:80%}
+#gDrag {touch-action:none;cursor:grab;inset:24% 13%;width:74%;height:49%}
+#gDrag:active {cursor:grabbing}
+#gTrack {position:absolute;color:var(--paper);display:flex;align-items:center;background:#08282df5;border-radius:32px;gap:8px;padding:4px;box-shadow:0 4px 19px #06101170;border:1px solid #ffffff50}
+#gTrack.vertical{flex-direction:column;right:0;top:21%;height:65%}
+#gTrack.horizontal{bottom:2%;left:50%;transform:translateX(-50%);width:min(92%,465px)}
+#gTip {font-weight:600;white-space:nowrap;padding:0 9px}
+#gTrack.vertical #gTip {font-size:27px;line-height:1.1}
+#gRange{flex:1;appearance:none;background:none;width:100%;height:48px;min-width:48px;min-height:48px;cursor:grab;touch-action:none;padding:0;margin:0}
+#gTrack.vertical #gRange{writing-mode:vertical-lr;direction:ltr;width:48px;height:100%}
+#gRange::-webkit-slider-runnable-track{background:linear-gradient(#759493,#759493) center/100% 4px no-repeat}
+#gTrack.vertical #gRange::-webkit-slider-runnable-track{background-size:4px 100%}
+#gRange::-webkit-slider-thumb{appearance:none;background:radial-gradient(circle,#9b4428 15%,#ffda99 17%);height:46px;width:46px;border-radius:50%;border:3px solid #fbf7ec;box-shadow:0 1px 8px #0005}
+#gCard,#gDialog{padding:clamp(22px,2.2vw,40px);margin:0;color:var(--ink);background:var(--paper);border:0;border-radius:15px;box-shadow:0 16px 70px #00101245;max-height:100%;overflow:auto;overscroll-behavior:contain}
+#gKicker {color:#963d20;font:700 13px/1.4 "Segoe UI",Arial,sans-serif;text-transform:uppercase;letter-spacing:1.45px;margin-bottom:12px}
+#gorgippia h1,#gorgippia h2 {font:normal clamp(34px,2.8vw,54px)/1.07 Georgia,"Times New Roman",serif;color:inherit;letter-spacing:-.025em;outline:none;margin:0;text-wrap:balance}
+#gorgippia p {font:inherit;margin:14px 0;color:inherit}
+#gorgippia .gNote {color:#475f5c;font-size:16px}
+#gorgippia .gChoice {font-size:15px;line-height:1.4;font-weight:600;margin-top:16px}
+#gorgippia .gSite {font-size:16px;font-weight:600;line-height:1.3;padding:10px 0;border-top:1px solid #103f4230}
+#gActions,#gCopy {display:flex;flex-direction:column;align-items:stretch}
+#gActions {gap:8px;margin-top:15px}
+#gCopy button.gOption{background:#fffdf6;text-align:left;justify-content:flex-start;gap:13px;border:1px solid #95aaa7;padding:13px 15px;margin-top:12px;font-size:17px}
+#gCopy button.gOption:hover{background:#ffefd6;border-color:var(--rust)}
+.gOption b{color:var(--rust);font:normal 25px Georgia,serif}
+#gActions button.gPrimary,#gDialog button[aria-pressed=true]{background:var(--ink);color:var(--paper);border:0;min-height:53px;font-size:17px}
+#gActions button.gPrimary:hover,#gDialog button[aria-pressed=true]:hover{background:#205b60}
+#gActions button.gBack{border:0;align-self:start;padding:8px 0;color:#315451}
+#gorgippia[data-stage=bay] #gWorkspace{display:flex;align-items:center}
+#gorgippia[data-stage=bay] #gVisual{display:none}
+#gorgippia[data-stage=bay] #gCard{padding:12px 0 12px 2vw;border:0;background:none;color:var(--paper);box-shadow:none;border-radius:0;text-shadow:0 2px 8px #091a21}
+#gorgippia[data-stage=bay] h1 {font-size:clamp(74px,7vw,118px);line-height:.96;max-width:6.8em}
+#gorgippia[data-stage=bay] #gKicker {color:var(--gold);font-size:16px;letter-spacing:2.1px}
+.gSubtitle {color:var(--gold);font:italic clamp(24px,2.15vw,36px)/1.2 Georgia,serif;margin:15px 0}
+#gorgippia[data-stage=bay] p{font-size:clamp(19px,1.55vw,26px);max-width:22em;text-wrap:balance}
+#gorgippia[data-stage=bay] button.gPrimary{background:var(--gold);color:#082c31;border-radius:32px;padding:17px 30px;align-self:start;min-height:58px;font-size:19px}
+#gorgippia[data-stage=bay] button.gPrimary:hover{background:#ffeabd}
+#gBottom{font-size:14px;line-height:1.38;color:#fbf7ec;align-items:end;text-shadow:0 1px 4px #000}
+#gCredit{text-align:right;white-space:pre-line}
+#gMark{font-weight:600;letter-spacing:.28px}
+#gorgippia[data-stage=bay] #gMark:after{content:"Anapa AI Lab · Независимый прототип";display:block;font-weight:400}
+#gorgippia.gLite #gMark:before{content:"Упрощённый вид · ";color:var(--gold)}
+#gPlace{position:absolute;background:var(--ink);border:1px solid #fff9;border-radius:6px;padding:7px 10px;font-size:15px;font-weight:600;transform:translate(-50%,calc(-100% - 25px));pointer-events:none}
+#gPlace:after{content:"";position:absolute;top:calc(100% + 13px);left:calc(50% - 12px);width:22px;height:22px;border-radius:50%;background:#ffda9955;border:2px solid #ffda99;box-shadow:0 0 0 5px #103f4290}
+#gDialog{margin:auto;position:fixed;max-height:92dvh;width:min(590px,94vw);max-width:94vw;font:17px/1.4 "Segoe UI",Arial,sans-serif}
+#gDialog::backdrop{background:#071d22af}
+#gDialog[data-kind=timeline]{margin:auto 3vw auto auto;width:min(490px,94vw)}
+#gDialog[data-kind=timeline]::backdrop{background:#061f2614}
+#gHead{margin-bottom:16px}
+#gHead h2{font-size:32px}
+#gClose{padding:0;font-size:28px}
+#gContent h3{margin:18px 0 0;font:600 19px/1.3 "Segoe UI",Arial,sans-serif;color:var(--rust)}
+#gDialog[data-kind=presenter] #gContent {display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#gDialog .gYears{display:flex;flex-wrap:wrap;gap:5px}
+#gDialog .gYears button{flex:1;padding:6px}
+#gorgippia .gSr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+@media (orientation:portrait),(max-width:760px){
+ #gorgippia{--gutter:16px;gap:8px;font-size:16px}
+ #gWorkspace{grid-template-columns:100%;grid-template-rows:minmax(0,1fr) auto;gap:10px}
+ #gCard{padding:18px 22px;max-height:48dvh;align-self:end;width:min(100%,650px);margin:auto}
+ #gorgippia h1{font-size:34px}
+ #gActions{display:flex;flex-flow:row wrap;align-items:center;margin-top:8px}
+ #gActions button:not(.gBack){flex:auto}
+ #gorgippia button.gBack{padding:7px;align-self:center}
+ #gorgippia p{margin:8px 0}
+ #gBottom{font-size:13px;gap:2px;display:block;text-align:center}
+ #gCredit{text-align:center}
+ #gorgippia:not(.gCity) #gCredit{display:none}
+ #gorgippia[data-stage=bay]{background:linear-gradient(180deg,#061f26bb,transparent 23%,#061f2640 33%,#06242ae6 56%,#061f26)}
+ #gorgippia[data-stage=bay] #gWorkspace{align-items:flex-end}
+ #gorgippia[data-stage=bay] #gCard{margin:0 auto;padding:10px 0 2vh}
+ #gorgippia[data-stage=bay] h1{font-size:clamp(46px,11vw,80px)}
+ #gFade.fromCity{background-image:url(assets/street-p.jpg)}
+ #gDialog[data-kind=timeline]{margin:auto auto 3vh}
+ #gNav,#gTop,#gBrand{gap:6px}
+ #gorgippia #gNav button{padding:6px 11px;font-size:15px}
+ #gBrand{font-size:12px;letter-spacing:1px}
+ #gTrack.vertical{right:-6px}
+}
+@media (max-width:550px){
+ #gorgippia{--gutter:12px;padding-top:max(8px,env(safe-area-inset-top));padding-bottom:max(9px,env(safe-area-inset-bottom))}
+ #gorgippia h1{font-size:28px}
+ #gorgippia #gMenu span,#gBrand svg{display:none}
+ #gBrand{font-size:11px;letter-spacing:.6px}
+ #gKicker{font-size:11px;letter-spacing:.9px;margin-bottom:6px}
+ #gCard{padding:13px 15px;max-height:52dvh}
+ #gActions{gap:5px}
+ #gorgippia #gCard button{font-size:16px;min-height:44px;padding:7px 9px}
+ #gorgippia #gCopy .gOption{gap:8px;margin-top:8px}
+ #gorgippia #gActions .gPrimary{min-height:48px}
+ #gorgippia .gSite {padding:5px 0;font-size:15px}
+ #gorgippia .gChoice {margin-top:7px}
+ #gorgippia p{line-height:1.28;margin:6px 0}
+ #gorgippia[data-stage=bay] #gCard{padding:0 6px 1.5vh}
+ #gorgippia[data-stage=bay] .gSubtitle{font-size:21px;margin:9px 0}
+ #gorgippia[data-stage=bay] #gKicker{font-size:14px}
+ #gorgippia[data-stage=bay] #gActions .gPrimary{font-size:18px;padding:15px 25px}
+ #gTrack.horizontal{bottom:0;width:99%}
+ #gTrack.horizontal #gTip{font-size:14px}
+ #gTrack.vertical {height:76%;top:18%}
+ #gLeaders b{font-size:13px;padding:5px}
+ #gBottom{font-size:12px}
+ #gDialog {padding:18px}
+ #gDialog button {padding:7px}
+}
+@media (max-height:790px) and (min-width:761px) and (orientation:landscape){
+ #gCard{padding:22px}
+ #gorgippia p{margin:9px 0}
+ #gActions{margin-top:9px}
+}
+
+#gorgippia{grid-template-columns:minmax(0,1fr);box-sizing:border-box}
+#gorgippia[data-stage=bay] h1 {max-width:6.35em}
+#gorgippia[data-stage=bay] #gKicker{font-weight:600}
+#gorgippia:not(.gCity) #gFrame{overflow:hidden;border-radius:12px}
+#gorgippia[data-stage=wall] #gFrame {box-shadow:0 10px 40px #0414168c}
+#gorgippia[data-stage=cut] #gFrame {width:min(calc(100cqw - 50px),112cqh);margin-right:46px}
+#gorgippia[data-stage=cut] #gTrack {right:0}
+#gorgippia[data-stage=wall] #gTrack {bottom:1.5%}
+#gorgippia button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+
+#gorgippia[data-stage=return] #gActions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#gorgippia[data-stage=return] #gActions button {padding:8px;align-self:stretch}
+#gorgippia[data-stage=return] #gActions button.gBack {grid-column:1;grid-row:2}
+@media (max-width:550px){
+ #gorgippia[data-stage=return] #gCard{max-height:55dvh;padding:11px 14px}
+ #gorgippia[data-stage=return] #gKicker{display:none}
+ #gorgippia[data-stage=return] #gActions {gap:4px;margin-top:3px}
+ #gorgippia[data-stage=return] #gActions button {padding:4px;font-size:15px}
+ #gorgippia[data-stage=return] #gCopy .gNote{font-size:14px}
+ #gorgippia[data-stage=return] #gActions .gPrimary {font-size:16px}
+ #gorgippia[data-stage=hall] #gCard{max-height:55dvh}
+}
+
+#gorgippia #gLoading h1{font-size:clamp(44px,7vw,100px);max-width:6.35em;line-height:.96;margin:18px 0}
+#gorgippia #gLoading small{font-size:14px;color:#ffda99}
+#gorgippia #gSpare{color:#103f42;background:#ffda99;display:inline-flex;padding:12px 19px;border-radius:32px;text-decoration:none}
+@media (orientation:landscape) and (max-height:550px){
+ #gorgippia{--gutter:12px;gap:4px;padding-top:5px;padding-bottom:5px;font-size:16px}
+ #gorgippia #gWorkspace{grid-template-columns:minmax(0,1fr) min(48vw,390px);grid-template-rows:minmax(0,1fr);gap:10px}
+ #gorgippia #gCard{padding:9px 13px;max-height:100%;align-self:center;display:flex;flex-direction:column;overflow:hidden}
+ #gorgippia #gCard h1{font-size:25px;line-height:1.04;flex-shrink:0}
+ #gorgippia #gCard #gKicker{font-size:11px;margin:0 0 4px;line-height:1.2}
+ #gorgippia #gCard #gCopy{overflow-y:auto;min-height:0;scrollbar-width:thin;padding:0 4px}
+ #gorgippia #gCard #gCopy>*{flex-shrink:0}
+ #gorgippia #gCard #gActions{flex:none;display:flex;flex-flow:row wrap;gap:4px;margin-top:5px;align-items:center}
+ #gorgippia #gCard #gActions button,#gorgippia #gCopy button{padding:5px 8px;min-height:44px;font-size:15px;margin-top:1px}
+ #gorgippia #gCard #gActions button:not(.gBack){flex:auto}
+ #gorgippia #gCopy .gOption {gap:6px}
+ #gorgippia #gCopy .gOption b {font-size:18px}
+ #gorgippia #gCard p,#gorgippia #gCard .gChoice {margin:4px 0;line-height:1.2}
+ #gorgippia #gBottom{display:flex;align-items:center;font-size:12px}
+ #gorgippia #gBottom #gCredit{text-align:right}
+ #gorgippia #gBrand{font-size:12px}
+ #gorgippia[data-stage=bay] #gCard{margin:0;padding:5px;text-align:left;overflow-y:auto}
+ #gorgippia[data-stage=bay] #gCard h1{font-size:42px}
+ #gorgippia[data-stage=bay] .gSubtitle {margin:3px 0;font-size:19px}
+ #gorgippia[data-stage=bay] #gCard p{font-size:16px}
+ #gorgippia[data-stage=wall] #gTrack{bottom:0;padding:0}
+ #gorgippia #gTrack.horizontal{width:98%}
+ #gorgippia #gTip{font-size:14px}
+ #gorgippia #gLeaders b{font-size:12px;padding:4px}
+ #gorgippia[data-stage=return] #gCard #gActions{display:grid}
+ #gorgippia[data-stage=return] #gCard #gKicker{display:none}
+}
+
+#gorgippia #gSpare{position:absolute;top:max(18px,env(safe-area-inset-top));right:20px}
+#gorgippia:has(#gDialog[open][data-kind=timeline]) #gCard{visibility:hidden}
+
+@media (orientation:landscape) and (max-height:550px){
+ #gorgippia #gPlace{display:none}
+ #gorgippia[data-stage=hall] #gCopy:has(.gOption){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}
+ #gorgippia[data-stage=hall] #gCopy>:not(.gOption){grid-column:1/-1}
+ #gorgippia[data-stage=hall] #gCard #gCopy p {margin:2px 0}
+ #gorgippia[data-stage=hall] #gCard #gTitle {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ #gorgippia[data-stage=hall] #gCard #gCopy button {padding:4px;justify-content:center;text-align:center}
+ #gorgippia[data-stage=hall] #gCard #gCopy button b {display:none}
+ #gorgippia[data-stage=bay]{background:linear-gradient(90deg,#061f26fd,#061f26ae 54%,#061f2633 86%),linear-gradient(0deg,#061f26b0,transparent 30%,transparent 72%,#061f26aa)}
+ #gorgippia[data-stage=bay] #gCard #gActions button {flex:none}
+ #gorgippia[data-stage=street] #gCard:has(.gChoice) #gTitle {font-size:21px}
+ #gorgippia[data-stage=street] #gCard .gSite {padding:4px 0}
+ #gorgippia[data-stage=street] #gCard #gKicker{display:none}
+}
+@media (orientation:landscape) and (max-width:970px){#gorgippia #gPlace{display:none}}

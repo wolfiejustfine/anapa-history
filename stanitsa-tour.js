@@ -1,5 +1,6 @@
 (() => {
   'use strict';
+  if(window.gLiteURL)return;
   const routes={
     street:Object.assign(anapaWeb.street,{key:'street',title:'Жизнь города',prefix:'life'}),
     stanitsa:Object.assign(anapaWeb.stanitsa,{key:'stanitsa',title:'Станица Анапская',prefix:'st'}),
