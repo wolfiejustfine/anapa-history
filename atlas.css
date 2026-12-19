@@ -75,6 +75,19 @@
 #cfExplore svg{color:var(--gold)}
 #allMap #cinema #cfIntro #cfBegin:hover {background:#ffedc5}
 #allMap #cinema #cfIntro #cfExplore:hover {background:#18374ae6;border-color:var(--gold)}
+#allMap .museumLink {
+ display:inline-flex;align-items:center;gap:9px;min-height:44px;
+ color:var(--atlas-gold);text-decoration:none;font:500 clamp(15px,1.15vw,19px)/1.25 Arial,sans-serif;
+}
+#allMap .museumLink span{font-size:1.3em}
+#allMap .museumLink:is(:hover,:focus-visible){color:var(--atlas-text);text-decoration:underline;text-underline-offset:4px}
+#allMap .museumLink:focus-visible{outline:2px solid var(--atlas-gold);outline-offset:3px}
+#allMap #cfGorgippia{align-self:flex-start;flex-shrink:0;margin-top:8px;text-shadow:0 1px 5px #061721}
+#allMap #cfGorgippia svg{width:1.55em;height:1.55em;stroke-width:2.4}
+#allMap #pagesTour .museumLink{grid-column:1/-1;justify-content:center;border:1px solid var(--atlas-line);border-radius:11px;background:#183948}
+@media(max-width:420px) {
+ #allMap .museumLink{font-size:clamp(13px,3.8vw,15px);gap:6px}
+}
 #cinema.cover #cfCredit {
  display:flex;align-items:center;gap:9px;position:absolute;right:var(--inset);
  bottom:calc(var(--shelf) + 4vh);color:var(--ivory);font:italic 20px/1.3 Georgia,serif;text-shadow:0 1px 6px #000;
@@ -149,7 +162,7 @@
   background:linear-gradient(0deg,#061b29 0%,#071c2bfd 14%,#061c2ad6 33%,#071e3082 53%,transparent 78%),
    linear-gradient(60deg,#061e32bf,transparent 66%),linear-gradient(180deg,#041c2bbb,transparent 24%);
  }
- #cinema.cover #cfIntro {justify-content:end;padding-bottom:clamp(20px,5.8vh,64px)}
+ #cinema.cover #cfIntro {justify-content:end;padding-bottom:clamp(10px,2.4vh,30px)}
  #allMap #cinema #cfIntro h1{font-size:clamp(71px,min(26vw,12vh),143px)}
  #allMap #cinema #cfIntro h1 em{font-size:.435em}
  #cinema #cfIntro .cfKicker{font-size:13px;gap:11px}
@@ -184,6 +197,7 @@
  .shelfHead{margin-bottom:5px}
 }
 @media(max-height:550px){
+ #allMap #cfGorgippia{margin-top:0;font-size:13px;min-height:36px}
  #allMap #cinema.cover{--top:52px;--thumb:76px;--foot:10px;--shelf:104px}
  #cinema.cover #cfIntro {justify-content:center;padding-bottom:0}
  #allMap #cinema #cfIntro h1{font-size:clamp(44px,14vh,75px);margin-top:.04em}
@@ -195,6 +209,10 @@
  #cfEras .chapterYear{font-size:19px}
  #allMap #cinema #cfShelf #cfEras small{font-size:11px}
  #allMap #cinema.cover #cfTools #cfMenu{min-height:37px}
+}
+@media(max-height:340px) {
+ #allMap #cinema.cover{--thumb:60px;--shelf:88px}
+ #cfIntro .cfActions{margin-top:9px}
 }
 
 /* Chapters, destinations and viewing controls */

@@ -337,6 +337,7 @@ window.GStart=function(adapter){
      button(c,'Источники',()=>panel('sources'),'','sources');
      if(!lite)button(c,'Упрощённый вид',backup,'','lite');
      else button(c,'Открыть в 3D',()=>location.assign('../index.html?gorgippia=heracles&step='+s.stage));
+     button(c,'Минутный показ',()=>location.assign((lite?'../':'')+'00-Museum.html'),'','museum');
      button(c,'Вернуться в атлас',()=>location.assign((lite?'../':'')+'index.html'),'','atlas');
    }else if(kind==='timeline'){
      const row=put(c,'div','','gYears'),body=put(c,'p',''),note=put(c,'p','','gNote');
