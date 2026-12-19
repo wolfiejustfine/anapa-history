@@ -3,7 +3,7 @@
 body{margin:0;background:#0e1616;color:var(--paper);font:17px/1.44 "Segoe UI",Arial,sans-serif}
 [hidden]{display:none!important}
 button,a,input{font:inherit;color:inherit;touch-action:manipulation}
-button,a{cursor:pointer;min-height:46px;min-width:46px;border:0;padding:10px 16px;background:none;border-radius:28px;display:inline-flex;align-items:center;justify-content:center;gap:12px;line-height:1.22;text-decoration:none}
+button,a{cursor:pointer;min-height:46px;min-width:46px;border:0;padding:10px 16px;background:none;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;gap:12px;line-height:1.22;text-decoration:none}
 button:hover,a:hover{background:#ffde9e18}
 :focus-visible:not(h1){outline:3px solid #fff4bb;outline-offset:3px}
 button:active{transform:translateY(1px)}
@@ -29,15 +29,13 @@ header,footer,.brand,.bar{display:flex;align-items:center;justify-content:space-
 header{height:clamp(54px,8vh,104px);align-self:start;border-bottom:1px solid #ffe6bc40;padding-bottom:12px}
 .brand{font:normal clamp(23px,2.1vw,36px)/1 var(--serif);gap:10px}
 .brand svg{color:var(--gold)}
-.brand small,#kicker{font:600 13px/1.4 "Segoe UI",Arial,sans-serif;letter-spacing:2px;text-transform:uppercase}
-.brand small{border-left:1px solid #fbf0df77;padding-left:22px;margin-left:10px;letter-spacing:1.7px;font-size:12px}
-#guide{font-size:16px;border:1px solid #fff6d555;background:#0a181870}
-#guide:hover{border-color:var(--gold)}
+#guide{font-size:16px}
+#guide:hover{color:var(--gold)}
 #story{display:grid;grid-template-columns:38% minmax(0,1fr);align-items:center;min-height:0;opacity:calc(1 - var(--fly)*1.5)}
 #museum:not([data-scene=cut]) #story{opacity:1}
 #words{position:relative;z-index:2;max-height:100%;padding:12px 0}
-#kicker{display:flex;align-items:center;color:var(--gold);gap:15px;margin-bottom:clamp(14px,2.8vh,35px)}
-#kicker:before{content:"";height:1px;width:36px;background:currentColor}
+#kicker{font:400 clamp(15px,1.35vw,22px)/1.25 "Segoe UI",Arial,sans-serif;color:var(--gold);margin-bottom:clamp(11px,2.2vh,28px)}
+
 h1,h2,p{margin:0;font-weight:400}
 h1{font:normal clamp(44px,4.6vw,104px)/1.02 var(--serif);letter-spacing:-.036em;outline:none;text-wrap:balance}
 [data-scene=cut] h1,[data-scene=light] h1{font-size:clamp(56px,5.75vw,124px);width:113%}
@@ -45,11 +43,16 @@ em{display:block;color:var(--gold);letter-spacing:-.04em}
 #lead{font-size:clamp(18px,1.56vw,29px);max-width:22em;text-wrap:pretty;margin-top:clamp(15px,3.8vh,42px);line-height:1.38;color:#fcf5e7}
 [data-scene=cut]:not(.open) #lead{max-width:14em}
 #buttons{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:clamp(22px,5vh,58px)}
-#advance,.pick{padding:16px 25px;background:linear-gradient(115deg,#ffe6b4,#f2c07c);color:#251d14;font-weight:600;box-shadow:0 6px 25px #0e0a061f}
-#advance:after{content:"→";font:22px/1 Arial,sans-serif}
+#advance{padding:16px 25px;background:var(--gold);color:#251d14;font-weight:600}
+#menu .pick{color:var(--gold);font-weight:600}
+#advance:after{font:22px/1 Arial,sans-serif}
 #advance[data-do=open]:after{content:"↓"}
-#advance:hover,.pick:hover{background:#fff0c8}
-#second,#lesson{font-size:16px;border:1px solid #fbe0bc55}
+#advance[data-do=edge]:after{content:"→"}
+#advance:hover{background:#fff0c8}
+[data-scene=final] #advance{background:none;color:var(--paper);font-weight:400;border:1px solid #fceaca6b}
+[data-scene=final] #advance:hover{background:#ffde9e18}
+:where(#buttons) #second,#lesson{font-size:16px}
+#second,#lesson{text-decoration:underline;text-underline-offset:4px}
 #work{height:100%;position:relative;min-width:0;min-height:0;touch-action:none;user-select:none;cursor:grab}
 #object{position:absolute;inset:1% 0 7% 0;pointer-events:none}
 #intro{width:100%;height:100%;object-fit:contain;filter:drop-shadow(3px 24px 23px #040e13aa)}
@@ -85,7 +88,7 @@ em{display:block;color:var(--gold);letter-spacing:-.04em}
 footer{height:clamp(48px,8vh,84px);font-size:14px;line-height:1.34;color:#f6e8d1;gap:16px}
 footer button{padding:6px 0;font-size:15px;color:#fce5b5}
 #mapCredit{font-size:12px;line-height:1.6}
-#notice{margin-left:auto;text-align:right}
+#notice{margin-left:auto;text-align:right;color:#f4e3c9}
 #evidence{text-decoration:underline;text-underline-offset:4px}
 
 .withArt{background:#121514!important;grid-template-rows:auto minmax(0,1fr) auto auto!important}
@@ -103,10 +106,9 @@ footer button{padding:6px 0;font-size:15px;color:#fce5b5}
 #seam{left:calc((.5 + .5 * var(--unveil)) * 100%);width:2px;background:#ffe8b5}
 #seam:after{top:50%}
 .both #seam{display:none}
-#mythCaption{color:#f6dfbd;font-size:14px;text-align:center}
+#mythCaption{color:#fff3dd;font-size:14px;text-align:center}
 .withArt #story{grid-row:3;display:block;padding-top:10px}
 .withArt #words{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:30px;padding:0}
-.withArt #words #kicker{margin:0 0 6px}
 .withArt #buttons{grid-column:2;grid-row:1/4;max-width:36vw;justify-content:end;margin-top:0}
 .withArt h1{font-size:clamp(28px,2.55vw,52px)}
 .withArt #lead{max-width:55em;margin-top:6px;font-size:clamp(16px,1.28vw,23px)}
@@ -142,17 +144,15 @@ dialog a{margin-top:7px;color:var(--gold)}
  header{height:60px;padding-bottom:7px}
  .brand{gap:7px;font-size:clamp(22px,5.7vw,34px)}
  .brand svg{width:30px}
- .brand small{display:none}
  #guide{font-size:15px;gap:7px;padding:8px 12px}
  #story{grid-template-columns:100%;grid-template-rows:minmax(0,1fr) auto;gap:6px}
  #words{grid-row:2;padding:0}
  #work{grid-row:1}
- #kicker{font-size:12px;gap:10px;margin-bottom:8px;letter-spacing:1.5px}
- #kicker:before{width:24px}
  #words h1,#museum[data-scene=cut] h1,#museum[data-scene=light] h1{font-size:clamp(34px,7vw,58px);width:auto;line-height:1.04}
  #museum[data-scene=cut] h1{font-size:clamp(35px,8.35vw,62px)}
  #words em{display:inline}
  #lead{font-size:clamp(16px,3.8vw,22px);margin-top:8px;max-width:34em!important;line-height:1.32}
+ #kicker{margin-bottom:8px}
  #buttons{margin-top:15px;gap:8px}
  #buttons button,#lesson{min-height:47px;font-size:16px;padding:10px 14px}
  #advance{flex:1}
@@ -185,11 +185,10 @@ dialog a{margin-top:7px;color:var(--gold)}
  .withArt #words{display:block}
  .withArt #story{padding-top:12px}
  .withArt #buttons{margin-top:13px;max-width:none;justify-content:start}
- .withArt #kicker{font-size:11px;letter-spacing:1px}
  .withArt #words h1{font-size:32px}
  .withArt #words #lead{font-size:16px}
  [data-scene=final] #buttons{display:grid;grid-template-columns:1fr 1fr}
- [data-scene=final] #buttons #second{grid-row:2;grid-column:1/3;background:#fff2ce10}
+ [data-scene=final] #second{min-width:0}
  [data-scene=final] #buttons :is(button,a){font-size:15px;padding:7px}
  [data-scene=final] #buttons #advance:after{display:none}
 }
@@ -198,16 +197,14 @@ dialog a{margin-top:7px;color:var(--gold)}
  #words h1{font-size:clamp(38px,5.25vw,62px)}
  #buttons{margin-top:24px}
  #buttons button,#lesson{padding:10px 15px;font-size:16px}
- #kicker{font-size:12px;letter-spacing:1.4px}
  #lead{font-size:18px}
  .withArt #words h1{font-size:30px}
 }
 @media (orientation:landscape) and (max-height:590px){
  #museum{--pad:17px;padding-top:4px;padding-bottom:3px}
  header{height:48px;padding-bottom:2px}
- .brand small{display:none}
  #words{padding:0}
- #kicker{margin-bottom:5px;font-size:11px;letter-spacing:1px}
+ #kicker{margin-bottom:5px;font-size:13px}
  #words h1,[data-scene=cut] #words h1{font-size:clamp(29px,4vw,38px)}
  #lead{margin-top:6px;font-size:16px;line-height:1.22}
  #story{grid-template-columns:43% 1fr}
@@ -227,14 +224,12 @@ dialog a{margin-top:7px;color:var(--gold)}
  .withArt #story{padding-top:4px}
  .withArt #buttons{max-width:40vw}
  .half span{font-size:14px}
- #museum.withArt #kicker{font-size:10px;margin-bottom:2px}
 }
 @media (max-height:760px) and (orientation:portrait){
  #words h1,#museum[data-scene=cut] #words h1,#museum[data-scene=light] #words h1{font-size:32px}
  #buttons{margin-top:10px}
  .horizontal #cue{top:-12px;font-size:13px}
  #labels span{font-size:13px}
- #words #kicker{font-size:11px;letter-spacing:.8px}
  .withArt #words h1{font-size:27px}
 }
 
@@ -257,7 +252,6 @@ dialog a{margin-top:7px;color:var(--gold)}
  .withArt #words #buttons{justify-content:start;max-width:none;margin-top:8px}
  .withArt #words button,.withArt #lesson{padding:6px 10px;min-height:44px;font-size:14px}
  .withArt #words #advance:after{display:none}
- #museum.withArt #kicker:before{display:none}
  .withArt #mythCaption{line-height:1.2;font-size:12px;max-width:29em;text-wrap:balance}
  .withArt #picture{width:min(100cqw,calc((100cqh - 34px)*1.125));aspect-ratio:1.125}
  .half{width:100%;transform:translateX(calc(-100% * var(--unveil)))}
@@ -265,4 +259,8 @@ dialog a{margin-top:7px;color:var(--gold)}
  .half span{font-size:clamp(14px,2.1vw,22px);white-space:normal;width:100%;text-align:center;bottom:0;padding:4px 2px}
  #seam,#drape{display:none}
  [data-scene=final] #buttons{gap:6px}
+}
+
+@media(min-width:900px) and (min-height:640px){
+ #notice,#mythCaption{font-size:clamp(15px,1.17vw,20px)}
 }

@@ -129,9 +129,13 @@ fs.mkdirSync(dir,{recursive:true});
    await press('#guide');await shot('menu');
    const f=path.join(dir,'Локальная проба.png');
    await p.screenshot({path:f});await choose('#menu .pick',f);await key('Escape');
-   await jump('final');await choose('#second',path.join(base,'gorgippia/assets/bay.jpg'));
+   await jump('final');
+   assert(await $('footer #second[data-do=photo]').isVisible());
+   assert((await $('#mythCaption').innerText()).includes('ИИ-иллюстрация'));
+   await choose('#second',path.join(base,'gorgippia/assets/bay.jpg'));
    await choose('#second',path.join(base,'gorgippia/assets/c20.webp'));
    await click('restart');assert.equal(await $('#local').getAttribute('src'),null);
+   assert.equal(await $('#buttons #second').count(),1);
    assert.equal(await p.evaluate(()=>localStorage.length+sessionStorage.length),0);
    await press('#evidence');await shot('references');assert.equal(await $('#notes a').count(),4);await key('Escape');note('PNG JPEG WebP local URLs revoked')
  }else if(mode==='missing'){
@@ -159,6 +163,9 @@ fs.mkdirSync(dir,{recursive:true});
    const start=Date.now();await click('restart');await current('cut');note('reset ms incl 240ms guard',Date.now()-start);
    await jump('stone');await click('edge');await press('#second');await action('display');assert(!await $('#labels').isVisible());await press('#second');assert(await $('#labels').isVisible());note('edge button and reverse ok')
  }else if(mode==='old'){
+   await p.goto(pathToFileURL(path.join(base,'00-Lite.html')).href,{waitUntil:'commit'});
+   await p.waitForURL(url+'?lite=1');await idle();
+   assert(await $('#reserve').isVisible());await action('open');note('short presentation without WebGL');
    for(const [name,stage] of [['01-Start','bay'],['02-Wall','wall'],['03-Lite','bay']]){
      await p.goto(pathToFileURL(path.join(base,name+'.html')).href,{timeout:60000});
      await $('#gorgippia[data-ready][data-stage='+stage+']').waitFor({timeout:55000});await shot(name);note(name,stage)

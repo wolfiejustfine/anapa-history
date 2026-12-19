@@ -8,13 +8,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; img-src 'self' file: blob:; style-src 'self' file: 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Под улицами Анапы · Горгиппия</title>
 <link rel="icon" href="gorgippia/assets/arch.svg" type="image/svg+xml">
-<link rel="stylesheet" href="gorgippia/museum.css">
+<link rel="stylesheet" href="gorgippia/museum.css?v=2">
 <script defer src="gorgippia/story.ru.js"></script>
 <script defer src="gorgippia/assets/anchors.js"></script>
 <script defer src="three.min.js"></script>
 <script defer src="gorgippia/exhibit.js"></script>
 <script defer src="gorgippia/museum-view.js"></script>
-<script defer src="gorgippia/museum.js"></script>
+<script defer src="gorgippia/museum.js?v=2"></script>
 </head>
 <body>
 <main id="museum" data-scene="cut">
@@ -29,19 +29,19 @@
       <svg aria-hidden="true" width="38" height="38" viewBox="0 0 42 42" stroke="currentColor" stroke-width="1.7" fill="none">
         <path d="M4 35h34M7 30v-9a14 14 0 0 1 28 0v9m-22 0v-9a8 8 0 0 1 16 0v9M21 7v6M10 12l5 4m12 0 5-4M7 21h6m16 0h6M3 39h36"/>
       </svg>
-      <span>Горгиппия</span><small>Анапа сквозь время</small>
+      <span>Горгиппия</span>
     </div>
     <button id="guide" aria-haspopup="dialog">Ведущему <svg aria-hidden="true" width="20" height="16" viewBox="0 0 20 16" stroke="currentColor" stroke-width="1.5"><path d="M1 4h18M1 12h18"/></svg></button>
   </header>
   <div id="story">
     <div id="words">
-      <div id="kicker">Анапа · 1975 год</div>
+      <div id="kicker">Анапа, 1975 год</div>
       <h1 id="title" tabindex="-1">Под улицами <em>Анапы</em></h1>
       <p id="lead">Что скрывалось под улицей Горького?</p>
       <div id="buttons">
         <button id="advance">Открыть разрез</button>
         <button id="second" hidden></button>
-        <a id="lesson" href="01-Start.html" hidden>Полная история ↗</a>
+        <a id="lesson" href="01-Start.html" hidden>Полная история</a>
       </div>
     </div>
     <div id="work">
@@ -68,13 +68,13 @@
       <div id="seam" aria-hidden="true"></div>
       <input id="reveal" type="range" min="0" max="100" step="1" value="0" aria-label="Открыть второй подвиг">
     </div>
-    <div id="mythCaption">Современная иллюстрация двух мифов · Не копия фрески</div>
+    <div id="mythCaption">ИИ-иллюстрация по мотивам мифов. Подлинник здесь не показан.</div>
   </section>
   <footer>
     <button id="back" hidden>← Назад</button>
-    <div id="mapCredit">Вид из «Анапы сквозь время» · историческая реконструкция<br>© OpenStreetMap · OpenFreeMap · Terrain Tiles</div>
-    <span id="notice">Учебный разрез · форма и глубина условны</span>
-    <button id="evidence">Основания</button>
+    <div id="mapCredit">«Анапа сквозь время». Реконструкция города<br>© OpenStreetMap · OpenFreeMap · Terrain Tiles</div>
+    <span id="notice">Учебная модель. Глубина условна.</span>
+    <button id="evidence">Источники</button>
   </footer>
   <div id="live" aria-live="polite" class="sr"></div>
 </main>
@@ -89,11 +89,11 @@
   </div>
   <label class="check"><input id="reduced" type="checkbox"> Без анимации</label>
   <button id="sourceOpen">Основания и источники</button>
-  <a href="01-Start.html">Полная история ↗</a>
+  <a href="01-Start.html">Полная история</a>
   <a href="index.html">Вернуться в атлас</a>
 </dialog>
 <dialog id="notes" aria-labelledby="notesTitle">
-  <div class="bar"><h2 id="notesTitle">Основания</h2><button class="close" aria-label="Закрыть">×</button></div>
+  <div class="bar"><h2 id="notesTitle">Источники и границы реконструкции</h2><button class="close" aria-label="Закрыть">×</button></div>
   <p>При строительных работах в 1975 году на улице Горького обнаружили каменный склеп II–III веков н. э. Росписи выпилили с частью камня и передали реставраторам.</p>
   <p id="curator"></p>
   <p>Современная ИИ-иллюстрация двух мифов создана для прототипа. Она не принадлежит музею и не воспроизводит фреску.</p>

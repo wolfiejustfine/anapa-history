@@ -80,7 +80,7 @@
    if(b){const em=document.createElement('em');em.textContent=b;$('title').append(' ',em)}
  }
  function copy(kicker,head,accent,lead){
-   $('kicker').textContent=kicker;title(head,accent);$('lead').textContent=lead;$('lead').hidden=!lead
+   $('kicker').hidden=!kicker;$('kicker').textContent=kicker;title(head,accent);$('lead').textContent=lead;$('lead').hidden=!lead
  }
  function ui(focus=false){
    const {scene}=s,isArt=scene==='art'||scene==='final',cut=scene==='cut',stone=scene==='stone';
@@ -95,53 +95,56 @@
    $('notice').hidden=isArt;
    $('lesson').hidden=scene!=='final';
    $('beam').hidden=scene!=='light';
-   $('notice').textContent=cut?'Учебный разрез · форма и глубина условны':
-     scene==='light'?'Учебная модель · поиск светом условен':
-     scene==='case'?'Учебный образец · условный орнамент и витрина':'Учебный образец · условный орнамент';
+   $('notice').textContent=cut?'Учебная модель. Глубина условна.':
+     scene==='light'?'Рисунок на модели условный.':
+     scene==='case'?'Модель фрагмента и витрины.':'Учебная модель. Орнамент условный.';
    slider.hidden=!cut&&!stone;
    slider.className=cut?'vertical':'horizontal';
    input.setAttribute('aria-orientation',cut?'vertical':'horizontal');
    input.setAttribute('aria-label',cut?'Разрез улицы':'Извлечь и повернуть камень');
+   // В финале действие ведущего находится в нижней строке, отдельно от вопроса.
+   const before=scene==='final'?$('evidence'):$('lesson');
+   if($('second').nextElementSibling!==before)before.before($('second'));
    secondary('','');
    if(cut){
      if(s.opened){
-       copy('Улица Горького · 1975','Склеп','Геракла','Строители рыли котлован и наткнулись на свод склепа II–III веков н. э.');
+       copy('Улица Горького, 1975 год','Склеп','Геракла','Когда строители рыли котлован, они наткнулись на свод склепа II–III веков н. э.');
        main('Заглянуть внутрь','inside')
      }else{
-       copy('Анапа · 1975 год','Под улицами','Анапы','Что скрывалось под улицей Горького?');
+       copy('Анапа, 1975 год','Под улицами','Анапы','Что скрывалось под улицей Горького?');
        main('Открыть разрез','open')
      }
    }else if(scene==='light'){
-     copy('Склеп Геракла','Свет','в склепе',s.found?'В свете проступила роспись. Проведите лучом по её краю.':'Проведите лучом по кладке. Найдите роспись.');
+     copy('',s.found?'Роспись':'Что скрыто',s.found?'на стене':'в темноте?',s.found?'На стенах склепа изобразили подвиги Геракла.':'Проведите лучом по кладке.');
      if(s.found)main('Как её сохранили?','method');else main('Найти роспись','find')
    }else if(stone){
      if(!s.seen){
-       copy('Роспись на стене','Как спасти роспись,','если она часть стены?','Потяните камень вправо. Продолжайте движение, чтобы увидеть его край.');
+       copy('','Как перенести роспись,','если она часть стены?','');
        main('Показать край','edge');
      }else{
-       copy('Спасение росписи','Вместе','с камнем','Специалисты выпилили роспись вместе с частью камня и передали фрагмент реставраторам.');
+       copy('','Вместе','с камнем','Чтобы сохранить роспись, специалисты выпилили часть стены и передали её реставраторам.');
        main('В витрину','display');
        secondary(s.yaw>=45?'Вид спереди':'Показать край',s.yaw>=45?'front':'edge')
      }
    }else if(scene==='case'){
-     copy('От образца к коллекции','Что на','подлиннике?','На одном из фрагментов сохранились два подвига Геракла.');
+     copy('','Что изображено','на фреске?','На одном фрагменте сохранились сразу два сюжета.');
      main('Увидеть сюжеты','myths')
    }else if(scene==='art'){
      if(s.both){
-       copy('По публикации музея · 22 мая 2025 года','Два подвига','', 'Музей рассказал ещё об одном фрагменте из коллекции музея им. Е. Д. Фелицына. На нём — оба подвига.');
+       copy('','Два подвига','', 'Оба сюжета сохранились на одном фрагменте из собрания музея имени Е. Д. Фелицына.');
        main('Слово экскурсоводу','finish');
        secondary(narrow.matches?'Первый сюжет':'Скрыть второй','first')
      }else{
-       copy('По публикации музея · 22 мая 2025 года','Два подвига','',narrow.matches?'Листайте влево, чтобы увидеть второй сюжет.':'Сдвиньте завесу вправо. Что рядом с коровами Гериона?');
+       copy('','Два подвига','',narrow.matches?'Листайте влево, чтобы увидеть второй сюжет.':'Сдвиньте завесу вправо. Что рядом с коровами Гериона?');
        main('Открыть второй сюжет','unveil')
      }
    }else{
-     copy('Слово экскурсоводу','Что вы рассмотрели бы на подлиннике в первую очередь?','','');
+     copy('','Что вы захотели бы рассмотреть на самой фреске?','','');
      main('Начать заново','restart');secondary('Показать своё фото','photo')
    }
    if(isArt){
      $('reveal').hidden=scene==='final';
-     $('mythCaption').textContent=artOK?'Современная иллюстрация двух мифов · Не копия фрески':'Два сюжета по описанию музея · иллюстрация недоступна';
+     $('mythCaption').textContent=artOK?'ИИ-иллюстрация по мотивам мифов. Подлинник здесь не показан.':'Два сюжета по описанию музея · иллюстрация недоступна';
    }
    refreshControls();request();
    if(focus)$('title').focus({preventScroll:true})
@@ -150,7 +153,7 @@
    const cut=s.scene==='cut',n=cut?s.p:(s.e+s.yaw/85)/2;
    input.value=Math.round(100*n);
    slider.style.setProperty('--position',n);
-   $('cue').textContent=cut?s.opened?'К поверхности':'Потяните вниз':s.e<1?'Извлеките вправо':'Поверните камень';
+   $('cue').textContent=cut?s.opened?'К поверхности':'Потяните вниз':s.e<1?'Потяните вправо':'Поверните камень';
    input.setAttribute('aria-valuetext',cut?input.value+'%':s.e<1?'Извлечение '+Math.round(s.e*100)+'%':'Поворот '+Math.round(s.yaw)+'°');
    root.style.setProperty('--unveil',s.f);
    reveal.value=Math.round(s.f*100);
